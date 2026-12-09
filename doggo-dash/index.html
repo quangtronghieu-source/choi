@@ -1043,7 +1043,7 @@ function capNhat(dt){
       else if(d.cai&&!d.gian){d.tDich=(d.tDich||0)-dt;if(!d.dich||d.tDich<=0||Math.hypot(d.dich.x-d.x,d.dich.y-d.y)<40){d.dich=oToiNgauNhien(null)||{x:d.x,y:d.y};d.tDich=7}mx=d.dich.x;my=d.dich.y;theoBe=false;toc=70}
       else if(!d.cai&&!d.nguoi&&cai){
         if(d.me>0){d.me-=dt;mx=cai.x;my=cai.y;theoBe=false;toc=d.toc*.9}
-        else if(d.meCd<=0&&Math.hypot(cai.x-d.x,cai.y-d.y)<180){d.me=3.5;d.meCd=10;chuNoi(d.x,d.y-28,'💕','#ff6b9a')}
+        else if(d.meCd<=0&&Math.hypot(cai.x-d.x,cai.y-d.y)<180){d.me=3.5;d.meCd=10;chuNoi(d.x,d.y-28,'💕','#ff6b9a');if(QUAY)quayGhi('me')}
       }
       let tx=theoBe?dx:mx-d.x,ty=theoBe?dy:my-d.y;
       const thay=theoBe&&kcBe<230&&thong(d.x,d.y,be.x,be.y,7);
@@ -1596,6 +1596,10 @@ function ve(){
   let s=tiLe.s;if(S.toanCanh)s=Math.min(W/RONG,H/CAO);
   const vw=W/s,vh=H/s,be=S.be;
   let fx,fy;if(!be||S.che==='menu'){fx=600+Math.sin(S.tg*.07)*330;fy=960+Math.sin(S.tg*.045)*700}else{fx=be.x;fy=be.y}
+  if(QUAY&&be&&S.che!=='menu'&&QT.get('kich')==='henho'){   // quay cảnh hẹn hò: camera lướt tới cặp chó đực – chó cái lúc có 💕
+    const d=S.cho.find(c=>c.me>0&&!c.cai),cai=S.cho.find(e=>e.cai&&!e.gian),q=S.quay;let tx=be.x,ty=be.y;
+    if(d&&cai){tx=(d.x+cai.x)/2;ty=(d.y+cai.y)/2}
+    if(q.cx==null){q.cx=tx;q.cy=ty}q.cx+=(tx-q.cx)*.06;q.cy+=(ty-q.cy)*.06;fx=q.cx;fy=q.cy}
   let camX=S.toanCanh||vw>=RONG?(RONG-vw)/2:kep(fx-vw/2,0,RONG-vw),camY=S.toanCanh||vh>=CAO?(CAO-vh)/2:kep(fy-vh/2,0,CAO-vh);
   if(S.rung>0){camX+=(Math.random()-.5)*10;camY+=(Math.random()-.5)*10}
   g.setTransform(s,0,0,s,-camX*s,-camY*s);
@@ -1914,11 +1918,11 @@ function xemMan(n,toanCanh){
   return{khu:M.ten,soVat:M.vat.length,toi:+tiLeToi.toFixed(3)};
 }
 // ---------- Chế độ quay video (kênh Little Family Studio) ----------
-// Tham số: quay=1 · man=N · hat=hạt bản đồ · gio=giây còn lại lúc bắt đầu (mặc định 45) · kich=thuong|hoga|bat
+// Tham số: quay=1 · man=N · hat=hạt bản đồ · gio=giây còn lại lúc bắt đầu (mặc định 45) · kich=thuong|hoga|bat|henho (henho: dẫn chó đực đang rượt tới gần chó cái)
 //  · bat=giây (kich=bat: sau bao lâu thì bé chạy thẳng vào chó) · pit=1 (con chó đầu là Pitbull, hiện gần bé)
 //  · gan=1 (một con chó xuất phát sát sau bé) · ngu=vi|en · doi=1 (dựng màn rồi đứng chờ DD.quayChay(), cho công cụ quay)
 const QT=new URLSearchParams(location.search);
-S.quay={ket:null,tKet:0,hoGa:[],t0:0,chay:false};
+S.quay={ket:null,tKet:0,hoGa:[],me:[],t0:0,chay:false};
 function quayGhi(k){if(S.quay.chay)S.quay[k].push(+(S.tg-S.quay.t0).toFixed(2))}
 function quayKet(k){if(S.quay.ket)return;S.quay.ket=k;S.quay.tKet=+(S.tg-S.quay.t0).toFixed(2);S.tQua=0;S.che='quayHet';S.bang=null;S.be.vx=S.be.vy=0}
 function quayNhap(){
@@ -1933,6 +1937,12 @@ function quayNhap(){
     let gan=1e9;for(const d of S.cho)if(nguyHiem(d))gan=Math.min(gan,Math.hypot(d.x-be.x,d.y-be.y));
     let q=null,m=1e9;for(const h of S.hg){const k=Math.hypot(h.x-be.x,h.y-be.y);if(k<m){m=k;q=h}}
     if(q&&gan<260&&m<340)return huong(q.x,q.y)}
+  if(kich==='henho'){
+    // có chó đực đang rượt gần thì chạy về phía chó cái (không chạm vào nó) để chó đực bỏ bé, chạy theo chó cái 💕
+    const cai=S.cho.find(e=>e.cai&&!e.gian);
+    if(cai){let duoi=false;for(const d of S.cho)if(!d.cai&&!d.nguoi&&!(d.me>0)&&d.meCd<=0&&Math.hypot(d.x-be.x,d.y-be.y)<300)duoi=true;
+      const kc=Math.hypot(cai.x-be.x,cai.y-be.y);
+      if(duoi&&kc>110&&kc<700){const h=huong(cai.x,cai.y),b=botNhap();if(b.x*h.x+b.y*h.y>-0.3)return h}}}
   return botNhap();
 }
 function quayThemCho(pit,kc){
