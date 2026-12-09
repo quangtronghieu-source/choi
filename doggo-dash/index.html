@@ -178,7 +178,7 @@ B.luotHoi=function(khoa,{max,hoiPhut,hoiMs}){const L=B.L,ms=hoiMs||hoiPhut*60000
     day(){L.ghi(khoa,{n:max,t:Date.now()})},
     nhan(icon=''){const n=this.con(),c=this.cho();return `${icon} ${n}/${max}`+(c?` · +1 ${B.chu('sau','sau','in')} ${B.fmtT(c)}`:'')}}};
 })(window.BC);
-// ===== BC.do_luong v1 — đếm người chơi bằng GoatCounter (miễn phí, không cookie, không thu thông tin cá nhân) =====
+// ===== BC.do_luong v2 — đếm người chơi bằng GoatCounter (miễn phí, không cookie, không thu thông tin cá nhân) =====
 // Cần: tien_ich.js. Dùng để đo tiềm năng bản web: có bao nhiêu người chơi, chơi tới đâu, hôm sau có quay lại không.
 // Dùng: BC.doLuong.bat('vuacauca-games');   // mã trang GoatCounter (anh tạo tài khoản); để trống = không gửi gì
 //   BC.doLuong.suKien('qua-man-3') · BC.doLuong.suKien('het-van')   // tên ngắn, không dấu, không chứa thông tin cá nhân
@@ -189,6 +189,7 @@ B.luotHoi=function(khoa,{max,hoiPhut,hoiMs}){const L=B.L,ms=hoiMs||hoiPhut*60000
 // Trang chơi thử trong Claude chặn script ngoài → ở đó không đếm, chỉ đếm khi đã lên GitHub Pages / itch.io.
 (function(B){
 const D={ma:'',sanSang:false,cho:[]};
+try{D.ref=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)}catch(e){D.ref=''}
 const ngay=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000)/86400000);   // số ngày theo giờ máy
 function gui(ten){const g=B.tenGame||'game',p=g+'/'+ten;
   if(!D.ma)return;if(!D.sanSang||!window.goatcounter||!window.goatcounter.count){D.cho.push(p);return}
@@ -203,6 +204,7 @@ D.bat=function(ma){D.ma=ma;if(!ma)return;
   if(dau==null){L.ghi('dl_dau',nay);gui('moi')}
   else if(cuoi!==nay){const k=nay-dau;gui(k===1?'quay-lai-n1':k<=7?'quay-lai-n2-7':'quay-lai-n8+')}
   L.ghi('dl_cuoi',nay);gui('mo');
+  if(D.ref)gui('nguon-'+D.ref);
   let giay=0;const it=setInterval(()=>{if(document.hidden)return;giay+=10;if(giay===300)gui('choi-5p');if(giay===900){gui('choi-15p');clearInterval(it)}},10000)};
 B.doLuong=D;
 })(window.BC);

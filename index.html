@@ -1,7 +1,168 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game nhẹ</title>
-<style>body{font-family:system-ui,sans-serif;background:#1d2733;color:#fff;text-align:center;padding:40px 24px}a{display:block;margin:16px auto;max-width:320px;padding:16px;border-radius:12px;background:#f4b400;color:#222;font-size:20px;font-weight:700;text-decoration:none}</style>
-</head><body><h1>🎮 Game nhẹ</h1>
-<a href="doggo-dash/">🐶 Doggo Dash</a>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Family Studio – Game nhỏ</title>
+<meta name="description" content="Small Family. Big Dreams. Game nhỏ chơi miễn phí trên trình duyệt.">
+<style>
+:root{--troi:#24305E;--troi2:#1B2449;--vang:#FFC93C;--do:#FF6B5B}
+*{box-sizing:border-box}
+html,body{margin:0;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:linear-gradient(var(--troi2),var(--troi));color:#fff;font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;
+ padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));text-align:center}
+.khung{max-width:420px;margin:0 auto}
+.logo{width:112px;height:112px;border-radius:50%;overflow:hidden;margin:20px auto 12px;box-shadow:0 0 0 6px #ffffff14}
+.logo svg{width:100%;height:100%;display:block}
+h1{font-size:28px;line-height:1.1;margin:0;color:var(--vang);font-weight:900}
+.khau{margin:6px 0 28px;color:#fffc;font-weight:600}
+.the{display:flex;align-items:center;gap:14px;text-align:left;background:#ffffff12;border:1px solid #ffffff22;border-radius:16px;
+ padding:14px 16px;margin:0 0 14px;color:#fff;text-decoration:none;min-height:72px}
+.the:active{transform:scale(.98)}
+.the .bt{font-size:38px;line-height:1}
+.the b{display:block;font-size:19px}
+.the span.mt{display:block;font-size:14px;color:#fffb}
+.the .choi{margin-left:auto;background:var(--vang);color:var(--troi);font-weight:800;border-radius:999px;padding:8px 16px;white-space:nowrap}
+.sap{opacity:.55;border-style:dashed}
+.chan{margin-top:30px;font-size:14px;color:#fff9}
+.chan a{color:var(--vang)}
+</style></head><body>
+<div class="khung">
+<div class="logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" >
+<rect width="1024" height="1024" fill="#FFC93C"/>
+<g transform="translate(512 512) scale(0.97) translate(-512 -512)">
+  <circle cx="512" cy="210" r="230" fill="#FFE08A"/>
+  <path d="M285 216 Q285 250 319 250 Q285 250 285 284 Q285 250 251 250 Q285 250 285 216Z" fill="#FFFFFF"/><path d="M752 279 Q752 305 778 305 Q752 305 752 331 Q752 305 726 305 Q752 305 752 279Z" fill="#FFFFFF"/><path d="M700 102 Q700 120 718 120 Q700 120 700 138 Q700 120 682 120 Q700 120 700 102Z" fill="#FFFFFF"/>
+  <polygon points="512.0,72.0 544.9,154.7 633.7,160.4 565.3,217.3 587.2,303.6 512.0,256.0 436.8,303.6 458.7,217.3 390.3,160.4 479.1,154.7" fill="#FFFFFF" stroke="#24305E" stroke-width="22" stroke-linejoin="round"/>
+  <polygon points="282,560 512,350 742,560" fill="#24305E" stroke="#24305E" stroke-width="44" stroke-linejoin="round"/>
+  <rect x="322" y="520" width="380" height="310" rx="34" fill="#24305E"/>
+  <g fill="#FFC93C">
+    <rect x="408" y="628" width="64" height="160" rx="16" transform="rotate(90 440 708)"/>
+    <rect x="408" y="628" width="64" height="160" rx="16"/>
+  </g>
+  <circle cx="595" cy="668" r="34" fill="#FF6B5B"/>
+  <circle cx="645" cy="742" r="34" fill="#FFC93C"/>
+  <line x1="240" y1="868" x2="784" y2="868" stroke="#24305E" stroke-width="28" stroke-linecap="round"/>
+</g></svg>
+</div>
+<h1>Little Family Studio</h1>
+<p class="khau" data-t="khau">Một gia đình nhỏ – Những ước mơ lớn</p>
+<a class="the" data-game="doggo-dash/" href="doggo-dash/">
+ <span class="bt">🐶</span><span><b>Doggo Dash</b><span class="mt" data-t="doggo">Bị chó rượt quanh phố – 50 màn, 45 giây mỗi màn</span></span>
+ <span class="choi" data-t="choi">Chơi</span></a>
+<div class="the sap"><span class="bt">✨</span><span><b data-t="sapTen">Game mới mỗi tuần</b><span class="mt" data-t="sapMt">Theo dõi kênh để chơi sớm nhất</span></span></div>
+<p class="chan"><span data-t="chan">Miễn phí · chơi ngay trên trình duyệt</span><br>
+<a href="https://www.facebook.com/littlefamilystudiovn">Facebook</a></p>
+</div>
+<script>
+// ===== BC.tien_ich v1 — nền cho mọi module: lưu trong máy, số ngẫu nhiên có hạt, định dạng giờ, thông báo, hộp thoại =====
+// Dán TRƯỚC các module khác. Đầu game gọi BC.ten('tengame') để tách chỗ lưu giữa các game.
+window.BC=window.BC||{};
+(function(B){
+// --- Lưu trong máy: localStorage, dự phòng bộ nhớ tạm khi trình duyệt chặn (trang thử trong Claude, chế độ ẩn danh) ---
+B.taoLuu=function(tien){const mem={};return{
+  doc(k,mac){try{const v=localStorage.getItem(tien+k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?JSON.parse(mem[k]):mac},
+  ghi(k,v){mem[k]=JSON.stringify(v);try{localStorage.setItem(tien+k,mem[k])}catch(e){}},
+  xoa(k){delete mem[k];try{localStorage.removeItem(tien+k)}catch(e){}},
+  xoaHet(){for(const k in mem)delete mem[k];try{Object.keys(localStorage).filter(k=>k.startsWith(tien)).forEach(k=>localStorage.removeItem(k))}catch(e){}}}};
+B.L=B.taoLuu('game.');
+B.ten=function(ten){B.tenGame=ten;B.L=B.taoLuu(ten+'.');return B.L};
+// --- Số ngẫu nhiên có hạt giống (mulberry32) + tiện ích ---
+B.rng=function(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+B.kep=(v,a,b)=>v<a?a:v>b?b:v;
+B.chon=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
+// --- Giờ còn lại: 1g05 / 3p07 / 12s (tiếng Anh: 1h05 / 3m07 / 12s) ---
+B.fmtT=s=>{s=Math.max(0,Math.ceil(s));const en=B.N&&B.N.ngu==='en';
+  return s>=3600?Math.floor(s/3600)+(en?'h':'g')+String(Math.floor(s%3600/60)).padStart(2,'0'):s>=60?Math.floor(s/60)+(en?'m':'p')+String(s%60).padStart(2,'0'):s+'s'};
+// --- Chữ qua bảng dịch nếu đã có BC.t (module ngon_ngu), không thì dùng chữ tiếng Việt truyền vào ---
+B.chu=(k,vi,en)=>B.t&&B.t(k)!==k?B.t(k):(B.N&&B.N.ngu==='en'&&en?en:vi);
+// --- CSS chung cho thông báo + hộp thoại (game có thể ghi đè lớp .bc-*) ---
+const css=`.bc-toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:86vw;
+ background:#111c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:12px;pointer-events:none;text-align:center}
+.bc-nen{position:fixed;inset:0;z-index:10001;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center;background:#0009;padding:16px}
+.bc-hop{width:min(360px,100%);background:#1d2230;color:#f4f4f4;border-radius:16px;padding:20px;font:16px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px #0008}
+.bc-hop h3{margin:0 0 8px;font-size:20px}.bc-hop p{margin:0 0 14px}
+.bc-nut{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:#3b82f6;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+.bc-nut.phu{background:#3a4152}.bc-nut:disabled{opacity:.45}`;
+function chenCss(){if(document.getElementById('bcCss'))return;const s=document.createElement('style');s.id='bcCss';s.textContent=css;document.head.appendChild(s)}
+B.toast=function(m,ms=2600){chenCss();let t=document.getElementById('bcToast');
+  if(!t){t=document.createElement('div');t.id='bcToast';t.className='bc-toast';document.body.appendChild(t)}
+  t.innerHTML=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms)};
+// --- Hộp thoại: B.hop({tieuDe, chu(HTML), nut:[{chu, fn, phu}], dongNgoai}) → trả về {dong(), el} ---
+B.hop=function(o){chenCss();const nen=document.createElement('div');nen.className='bc-nen';
+  nen.innerHTML=`<div class="bc-hop">${o.tieuDe?`<h3>${o.tieuDe}</h3>`:''}${o.chu?`<p>${o.chu}</p>`:''}<div class="bc-ds"></div></div>`;
+  const h={el:nen,dong(){nen.remove()}};
+  (o.nut||[]).forEach(n=>{const b=document.createElement('button');b.className='bc-nut'+(n.phu?' phu':'');b.innerHTML=n.chu;b.disabled=!!n.tat;
+    b.onclick=()=>{if(n.giu!==true)h.dong();n.fn&&n.fn(h)};nen.querySelector('.bc-ds').appendChild(b)});
+  if(o.dongNgoai)nen.addEventListener('click',e=>{if(e.target===nen)h.dong()});
+  document.body.appendChild(nen);return h};
+})(window.BC);
+
+// ===== BC.ngon_ngu v1 — song ngữ Việt/Anh (DU_AN.md quy tắc 12) =====
+// Cần: tien_ich.js. Dán ở cuối <body> (cần document.body để gắn nút).
+// Dùng: const N=BC.ngonNgu({vi:{choi:'Chơi',man:'Màn {0}'}, en:{choi:'Play',man:'Level {0}'}}, {onDoi:ngu=>veLai()});
+//       BC.t('man',3) → "Màn 3"; phần tử HTML có data-t="choi" tự đổi chữ.
+// Nút "EN/VI" nổi góc trên phải, cách mép 32 px, bấm một chạm đổi ngay (không mất ván). Lần đầu: máy tiếng Việt → vi, còn lại en.
+(function(B){
+B.ngonNgu=function(bang,o={}){const L=B.L;
+  let ngu=L.doc('ngu',null)||(/^vi/i.test(navigator.language||'')?'vi':'en');
+  const t=(k,...a)=>String(bang[ngu]?.[k]??bang.vi?.[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]??'');
+  let nut=null;
+  function ap(){document.documentElement.lang=ngu;
+    document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));
+    if(nut)nut.textContent=ngu==='vi'?'EN':'VI';o.onDoi&&o.onDoi(ngu)}
+  function dat(n){ngu=n;L.ghi('ngu',n);ap()}
+  function ganNut(){if(o.nut===false)return;nut=document.createElement('button');nut.id='bcNgu';nut.setAttribute('aria-label','Đổi ngôn ngữ / Change language');
+    nut.style.cssText='position:fixed;top:max(8px,env(safe-area-inset-top));right:32px;z-index:9999;min-width:44px;height:32px;padding:0 10px;'+
+      'border-radius:16px;border:1px solid #fff6;background:#0008;color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer';
+    nut.onclick=e=>{e.stopPropagation();dat(ngu==='vi'?'en':'vi')};document.body.appendChild(nut)}
+  const N={t,ap,dat,get ngu(){return ngu},get nut(){return nut}};B.t=t;B.N=N;
+  if(document.body){ganNut();ap()}else addEventListener('DOMContentLoaded',()=>{ganNut();ap()});
+  return N};
+})(window.BC);
+
+// ===== BC.do_luong v2 — đếm người chơi bằng GoatCounter (miễn phí, không cookie, không thu thông tin cá nhân) =====
+// Cần: tien_ich.js. Dùng để đo tiềm năng bản web: có bao nhiêu người chơi, chơi tới đâu, hôm sau có quay lại không.
+// Dùng: BC.doLuong.bat('vuacauca-games');   // mã trang GoatCounter (anh tạo tài khoản); để trống = không gửi gì
+//   BC.doLuong.suKien('qua-man-3') · BC.doLuong.suKien('het-van')   // tên ngắn, không dấu, không chứa thông tin cá nhân
+// Tự ghi:  <game>/moi (người mới, lần đầu mở) · <game>/mo (mỗi lần mở) ·
+//          <game>/quay-lai-n1 (quay lại đúng hôm sau) · <game>/quay-lai-n2-7 (2–7 ngày sau) · <game>/quay-lai-n8+ ·
+//          <game>/choi-5p (một lần mở chơi đủ 5 phút) · <game>/choi-15p.
+// v2: link có ?ref=tiktok (fb, yt…) → ghi thêm <game>/nguon-tiktok mỗi lần mở; BC.doLuong.ref = nguồn (để chuyển tiếp sang link khác).
+// Tỷ lệ quay lại ngày 1 ≈ số "quay-lai-n1" hôm nay / số "moi" hôm qua (báo cáo tuần tính giúp).
+// Trang chơi thử trong Claude chặn script ngoài → ở đó không đếm, chỉ đếm khi đã lên GitHub Pages / itch.io.
+(function(B){
+const D={ma:'',sanSang:false,cho:[]};
+try{D.ref=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)}catch(e){D.ref=''}
+const ngay=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000)/86400000);   // số ngày theo giờ máy
+function gui(ten){const g=B.tenGame||'game',p=g+'/'+ten;
+  if(!D.ma)return;if(!D.sanSang||!window.goatcounter||!window.goatcounter.count){D.cho.push(p);return}
+  try{window.goatcounter.count({path:p,title:ten,event:true})}catch(e){}}
+D.suKien=gui;
+D.bat=function(ma){D.ma=ma;if(!ma)return;
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter=`https://${ma}.goatcounter.com/count`;s.dataset.goatcounterSettings='{"no_onload":true}';
+  s.onload=()=>{D.sanSang=true;D.cho.splice(0).forEach(p=>{try{window.goatcounter.count({path:p,title:p,event:true})}catch(e){}})};
+  document.head.appendChild(s);
+  const L=B.L,nay=ngay(Date.now()),dau=L.doc('dl_dau',null),cuoi=L.doc('dl_cuoi',null);
+  if(dau==null){L.ghi('dl_dau',nay);gui('moi')}
+  else if(cuoi!==nay){const k=nay-dau;gui(k===1?'quay-lai-n1':k<=7?'quay-lai-n2-7':'quay-lai-n8+')}
+  L.ghi('dl_cuoi',nay);gui('mo');
+  if(D.ref)gui('nguon-'+D.ref);
+  let giay=0;const it=setInterval(()=>{if(document.hidden)return;giay+=10;if(giay===300)gui('choi-5p');if(giay===900){gui('choi-15p');clearInterval(it)}},10000)};
+B.doLuong=D;
+})(window.BC);
+</script>
+<script>
+{
+BC.ten('choi');
+BC.ngonNgu({
+ vi:{khau:'Một gia đình nhỏ – Những ước mơ lớn',doggo:'Bị chó rượt quanh phố – 50 màn, 45 giây mỗi màn',choi:'Chơi',
+  sapTen:'Game mới mỗi tuần',sapMt:'Theo dõi kênh để chơi sớm nhất',chan:'Miễn phí · chơi ngay trên trình duyệt'},
+ en:{khau:'Small Family. Big Dreams.',doggo:'Chased by dogs around town – 50 levels, 45 seconds each',choi:'Play',
+  sapTen:'A new game every week',sapMt:'Follow us to play first',chan:'Free · play right in your browser'}});
+BC.doLuong.bat('hieu-games');   // ghi choi/moi, choi/mo, choi/nguon-<ref>
+// Chuyển tiếp nguồn sang trang game để game cũng biết khách từ kênh nào tới
+if(BC.doLuong.ref)document.querySelectorAll('[data-game]').forEach(a=>a.href=a.dataset.game+'?ref='+BC.doLuong.ref);
+}
+</script>
 </body></html>
