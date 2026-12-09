@@ -2,8 +2,8 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1f2a30">
-<title>Doggo Dash</title>
-<meta name="claude:search" content="Doggo Dash is a top-down arcade chase game where a kid runs from dogs around a colorful town for 45 seconds per level, across 50 levels with pitbulls and manholes to hide in. Drag anywhere to steer with a floating joystick, dodge lunges, slip dogs on banana peels, and use bones, shoes and spray. Lives refill over time, an easy break level shows up every 8–10 levels, and each cleared level shows a close-up of the kid. Vertical mobile layout, cheerful cartoon shapes, upbeat chiptune music, Vietnamese and English.">
+<title>Outrun the Woofs</title>
+<meta name="claude:search" content="Outrun the Woofs is a top-down arcade chase game where a kid runs from dogs around a colorful town for 45 seconds per level, across 50 levels with pitbulls and manholes to hide in. Drag anywhere to steer with a floating joystick, dodge lunges, slip dogs on banana peels, and use bones, shoes and spray. Lives refill over time, an easy break level shows up every 8–10 levels, and each cleared level shows a close-up of the kid. Vertical mobile layout, cheerful cartoon shapes, upbeat chiptune music, Vietnamese and English.">
 <style>
 html,body{margin:0;height:100%;background:#1f2a30;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
 #khung{position:fixed;inset:0;overflow:hidden;background:#1f2a30}
@@ -93,7 +93,7 @@ canvas{touch-action:none}
 </div>
 <div class="lop" id="lopMenu" style="display:flex">
   <button class="nutNho goc" id="nutNgu">EN</button>
-  <h1>Doggo<br>Dash</h1>
+  <h1>Outrun<br>the Woofs</h1>
   <p data-t="moTa"></p>
   <div class="so" id="mangMenu"></div>
   <button class="nut" id="nutChoi"></button>
@@ -161,7 +161,7 @@ B.hop=function(o){chenCss();const nen=document.createElement('div');nen.classNam
   document.body.appendChild(nen);return h};
 })(window.BC);
 // ===== BC.luot_hoi v1 — lượt hồi theo giờ thật (tính cả lúc tắt game) =====
-// Cần: tien_ich.js. Dùng chung cho: mạng chơi (Doggo Dash: 3 mạng, 20 phút/mạng), lượt xem quảng cáo (Kiến Vương: 5 lượt, 1,5 giờ/lượt),
+// Cần: tien_ich.js. Dùng chung cho: mạng chơi (Outrun the Woofs: 3 mạng, 20 phút/mạng), lượt xem quảng cáo (Kiến Vương: 5 lượt, 1,5 giờ/lượt),
 // năng lượng, lượt quay thưởng...
 // Dùng: const mang=BC.luotHoi('mang',{max:3,hoiPhut:20});
 //   mang.con() → số đang có · mang.dung() → true nếu trừ được 1 · mang.them(1) (có thể vượt max, vd mua/xem quảng cáo)
