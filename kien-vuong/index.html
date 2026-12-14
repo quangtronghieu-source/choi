@@ -133,7 +133,7 @@ canvas{touch-action:none}
 
 <script>
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.14.2';
+const PHIEN_BAN='0.15';
 const NGAY=20*60000, SANG=14*60000;       // 1 ngày game = 20 phút thật: 14 phút sáng, 6 phút đêm
 // cho: số chỗ trong hang mỗi con chiếm (kiến cấp cao chiếm nhiều chỗ) · m: giá mật 🍯
 const ANTS={
@@ -240,7 +240,7 @@ const HD={
  hangday:['🏠 Chạm trần hang','Cấp hang quyết định số chỗ tối đa. Nâng hang để đào thêm buồng và mở kỹ năng nấc cao.'],
  linh:['🪖 Kiến lính','Lính để đi đánh ở tab ⚔️ Tấn công, mỗi con chiếm 2 chỗ trong hang.'],
  chiaviec:['🐜 Chia việc kiến thợ','Kho đang thiếu. Kéo thanh chia việc ở tab Tổ để thêm thợ đi kiếm thứ đang thiếu, hoặc đổi 💧 ⇄ 🍖 (tỷ lệ thấp).'],
- yenon:['🛡️ Hết thời yên ổn','Hạ trùm xong, các loài bắt đầu để ý tới tổ của bạn: sẽ có lúc bị đánh trả, phá rối, tập kích. Quân về tới tổ sẽ tự xếp vào Đội gác tổ canh các cửa — xem và chỉnh ở tab Tổ.'],
+ yenon:['🛡️ Hết thời yên ổn','Hạ trùm xong, các loài bắt đầu để ý tới tổ của bạn: loài nào thù hận đầy 100% sẽ kéo tới đánh tổ. Quân về tới tổ sẽ tự xếp vào Đội gác tổ canh các cửa — xem và chỉnh ở tab Tổ.'],
  dem:['🌙 Ban đêm','Đêm kiếm ăn và lấy nước −50%. Đánh lén mạnh hơn; loài săn đêm thức dậy, loài ngủ đêm thì yếu đi.'],
  tt_mua:['🌧️ Trời mưa','Mưa thì kiến chỉ tha được ít thức ăn (30%, mưa to 10%) nhưng nước ×2. Vườn nấm vẫn sinh thức ăn; thiếu 🍖 thì đổi 💧 lấy 🍖 ở tab Tổ. Kiến bay không bay được, địch khó tìm ra tổ.'],
  tt_mua_to:['⛈️ Mưa to','Chưa học Hang sâu thì nửa dưới tổ bị ngập, trôi thức ăn và trứng.'],
@@ -252,11 +252,12 @@ const HD={
  ant_bay:['🪽 Kiến bay','Mạnh khi bao vây, cần để đánh thú biết bay. Trời mưa thì không bay được.'],ant_to:['🦾 Kiến khổng lồ','Rất mạnh, cần cho trùm cuối.'],
  bay_cat:['🕳️ Bẫy cát','Hố phễu cát: thú lớn sa vào là sụt xuống, không chạy được. Làm ở tab Tổ (mỗi cái mất vài phút, giữ tối đa 4 cái). Thú càng mạnh càng cần nhiều bẫy, mang thiếu thì quân yếu đi.'],
  bay_keo:['🕸️ Bẫy keo','Keo tơ nhện giăng sẵn: giữ được thú rất lớn và cả chim — chim đáp xuống là dính cánh.'],
- gac:['🛡️ Lính gác','Lính gác phát hiện địch sớm hơn: báo trước khi bị đánh trả, chặn tập kích ngay ở cửa.'],
- dat:['🚩 Chiếm đất','Thắng lần đầu là chiếm đất của nó: thu 🍖💧 đều mỗi phút. Bị đánh trả mà thua thì mất đất.'],
+ gac:['🛡️ Lính gác','Lính gác tinh mắt hơn: cả cửa bỏ trống cũng có lúc phát hiện địch đang kéo tới.'],
+ dat:['🚩 Chiếm đất','Thắng lần đầu là chiếm đất của nó: thu 🍖💧 đều mỗi phút. Giữ đất thì loài đó thù tăng dần; nó kéo tới mà lọt vào tổ thì mất đất.'],
+ thu:['😡 Thù hận','Mỗi loài có một thanh thù hận 0–100% (xem dưới ổ trên bản đồ). Thắng nó +40%, thua +25%, giữ đất của nó thì thù tăng 5% mỗi giờ; trả đất (hoặc chưa chiếm) thì thù nguôi 10% mỗi giờ. Đầy 100% thì nó kéo cả đàn tới đánh tổ: cửa có lính gác thì được báo trước, cửa trống thì bị đột nhập bất ngờ. Chọc giận nhiều loài cùng lúc thì nhiều loài cùng kéo tới! (Trước khi hạ 🔥 Tổ kiến lửa thanh dừng ở 90%.)'],
  danhtra:['⚠️ Bị đánh trả','Đánh thua thì chính kẻ thù đó tức giận kéo tới trả thù; đánh thắng thì đồng loại (hay tàn quân) của nó sẽ tìm tới báo thù. Giữ lính ở nhà để giữ tổ.'],
  pr:['⚠️ Phá rối','Lâu lâu một loài kéo tới phá tổ, trinh sát báo trước 10 phút. Đẩy lùi được vẫn mất lính; thua thì bị cướp kho.'],
- cua:['🚪 Cửa hang mới','Tổ lớn nên mở thêm lối xuống. Mỗi cửa cần 2 lính gác — cửa bỏ trống thì địch tập kích lọt thẳng vào tổ.'],
+ cua:['🚪 Cửa hang mới','Tổ lớn nên mở thêm lối xuống. Mỗi cửa cần 2 lính gác — cửa bỏ trống thì địch kéo tới không ai báo, lọt thẳng vào tổ.'],
  tk:['🚨 Tập kích','Địch có thể tập kích bất ngờ, không báo trước. Cửa có lính gác thì có cơ hội phát hiện kịp và chặn ở cửa; không thì chúng đột nhập vào trong tổ. Học Lính gác để phát hiện sớm hơn.'],
  mo:['⚰️ Nghĩa địa','Kiến chết được khiêng về nghĩa địa. Đông mộ là dấu vết những trận đã qua.'],
  doi:['🔁 Đổi 💧 ⇄ 🍖','Thiếu thịt mà thừa nước (hay ngược lại) thì đổi ở thẻ "🔁 Đổi" tab Tổ, hoặc bấm vào số 🍖 / 💧 trên thanh đầu. Tỷ lệ thấp: 3 đổi 1.'],
@@ -284,10 +285,10 @@ function moi(){return {v:2,clock:0,seed:Math.floor(Math.random()*1e9),food:60,wa
  ants:{tho:4,linh:0,ham:0,axit:0,bay:0,to:0,hb:0},ty:30,nest:1,sk:{},job:null,nestJob:null,eggs:[],
  traps:{cat:0,keo:0},bay:null,bayQ:[],won:[],hate:{},threat:null,ad:{n:5,t:0},king:0,last:Date.now(),rooms:[],dig:null,land:{},pr:null,
  ent:[500],hd:{},chet:0,tk:null,moc:0,
- mat:0,tm:0,gac:{},di:null,dis:[],links:[],qHurt:0,mo:{},rung:0,
+ mat:0,tm:0,gac:{},di:null,dis:[],thu:{},thuCho:[],links:[],qHurt:0,mo:{},rung:0,
  ten:'',vt:0,vtE:null,cv:0,tabMo:{},yen:0}}   // v0.13: tên đế chế, Việc tiếp theo, đã hiện thanh chia việc, tab đã mở, đã hết giờ an toàn   // v0.9: mật, % thợ lấy mật, đội gác, quân đang đi đánh, hầm nối, kiến chúa bị thương, thẻ đang mở
 // v0.13: bản lưu cũ (chưa có Việc tiếp theo): mở sẵn tab, thanh chia việc; bỏ qua các việc đã xong (không thưởng)
-function nangCap(s){if(!Array.isArray(S.dis))S.dis=[];if(S.di){S.di.goc=S.di.goc||{...S.di.army};S.dis.push(S.di);S.di=null}   // v0.14: 1 đoàn → danh sách đoàn
+function nangCap(s){if(!Array.isArray(S.dis))S.dis=[];if(!S.thu)S.thu={};if(!Array.isArray(S.thuCho))S.thuCho=[];if(S.threat){const e=EBY[S.threat.id];if(e&&!e.boss)S.thu[e.id]=Math.max(S.thu[e.id]||0,90);S.threat=null}S.pr=null;S.tk=null;if(S.di){S.di.goc=S.di.goc||{...S.di.army};S.dis.push(S.di);S.di=null}   // v0.14: 1 đoàn → danh sách đoàn
  if(s.vt==null){S.vtCu=1;S.cv=1;S.tabMo={tc:1,kn:1};S.chaoXong=1;if((s.won||[]).length)S.vt=99;S.yen=S.yenGac=(s.won||[]).includes('lua')?1:0}}
 let S=moi(),EV=[],LUU0=0;   // LUU0: S.last của bản lưu trên máy lúc mở game (0 = chưa có)
 const WW=1000,GYW=70;                     // thế giới cảnh tổ: rộng 1000 đơn vị (kéo ngang để xem), mặt đất ở y=GYW
@@ -506,21 +507,7 @@ function step(dt,off=0){
  if(!S.yen&&!anToan()){S.yen=1;EV.push({k:'yen'})}
  if(S.yen&&!S.yenGac&&!S.dis.length){S.yenGac=1;tuXepGac()}   // xếp gác lúc quân đánh trùm 1 đã về tổ
  if(!S.cv&&S.clock>90000&&(S.food<ANTS.tho.f||S.water<3||coMat())){S.cv=1;EV.push({k:'cv'})}
- // tập kích bất ngờ: không báo trước; cửa có lính gác thì có cơ hội phát hiện kịp, không thì địch đột nhập vào tổ
- if(S.won.length>=3&&conDanh){
-  if(!S.tk)S.tk={at:S.clock+tkGap()};
-  if(off)S.tk.at+=dt*1000;
-  else if(S.clock>=S.tk.at){if((S.pr&&S.pr.warn)||SC_BAN())S.tk.at+=60000;else{EV.push({k:'raid',r:ambush()});S.tk={at:S.clock+tkGap()}}}}
- // phá rối định kỳ: lâu lâu một loài đã mở kéo tới phá tổ (báo trước PR_WARN), bắt đầu sau khi hạ 2 mục tiêu
- if(S.won.length>=2&&conDanh){
-  if(!S.pr)S.pr={at:S.clock+prGap()};
-  if(off)S.pr.at+=dt*1000;
-  else{if(!S.pr.warn&&S.clock>=S.pr.at-PR_WARN){S.pr.warn=1;S.pr.ei=prEnemy();EV.push({k:'prwarn',i:S.pr.ei})}
-   if(S.clock>=S.pr.at){if(S.pr.ei==null)S.pr.ei=prEnemy();EV.push({k:'raid',r:harass()});S.pr={at:S.clock+prGap()}}}}
- if(S.threat){
-  if(off||rain())S.threat.at+=dt*1000;
-  else if(S.clock>=S.threat.at){const e=EBY[S.threat.id],a=fixAt(e,S.clock);
-   if(a!=S.clock)S.threat.at=a;else EV.push({k:'raid',r:raid()})}}
+ thuBuoc(dt,off);   // v0.15: thù hận 0–100% mỗi loài thay tập kích / phá rối / đánh trả
 }
 
 // ================= HÀNH ĐỘNG =================
@@ -623,7 +610,7 @@ function fight(i,army,tacs,trap,nb){
   else{const x=Math.round(e.str*1.5*m);cua.f+=x;res.xac=x}
   S.hate[e.id]=0;if(e.id=='ga'&&!S.king){S.king=1;res.king=1}if(e.id=='tete'&&!S.rung){S.rung=1;res.rung=1}}
  else{S.hate[e.id]=(S.hate[e.id]||0)+1;res.hate=S.hate[e.id]}
- if(!anToan()&&!S.threat&&Math.random()<(win?.25:.4)*(rain()?.5:1)){S.threat={id:e.id,thang:win?1:0,at:fixAt(e,S.clock+(120+Math.random()*120)*1000)};res.threat=1}
+ thuThem(e,win?40:25,res);
  return res;
 }
 // ---- xuất quân (v0.9): hành quân mất thời gian, tốn lương thảo; quân vắng nhà thì không giữ tổ
@@ -635,7 +622,6 @@ function xuatQuan(i,army,tacs,trap,nb){const e=ENEMIES[i];if(lyDoKhongDi(i))retu
  if(trap){const e0=ENEMIES[i];nb=Math.max(1,Math.min(nb||1,S.traps[trap],e0.trap?canBay(e0):1));S.traps[trap]-=nb}else nb=0;
  const t=diXa(e)*1000;S.dis.push({i,army:{...army},goc:{...army},tacs,trap,nb,di0:S.clock,den:S.clock+t,ve:S.clock+2*t,res:null});
  // tổ vắng quân: địch đang rình thì dễ nhân cơ hội đánh
- if(S.won.length>=3&&!S.rung&&!anToan()&&Math.random()<.35){if(!S.tk)S.tk={at:0};S.tk.at=Math.min(S.tk.at||1e18,S.clock+(20+Math.random()*1.6*t/1000)*1000)}
  return 'ok'}
 // ---- giữ tổ (v0.9): địch tràn vào từ một cửa, đi theo hầm vào sâu dần: cửa → kho → buồng trứng → kiến chúa
 const giuMul=()=>(has('to1')?1.3:1)*(has('mt1')?1.3:1)*(has('to8')?1.5:1)*(1+S.nest*.03);
@@ -664,6 +650,24 @@ function prCard(){if(!S.pr||!S.pr.warn||S.pr.ei==null)return '';const e=ENEMIES[
  return `<div class="card hate">⚠️ Trinh sát báo: ${e.ic} ${e.n} sắp kéo tới phá tổ sau ${fmtT(dt)}. Xếp thêm quân vào đội gác${S.dis.length?' — quân đang đi đánh chưa về!':''}.</div>`}
 const curE=()=>ENEMIES[Math.min(ENEMIES.length-1,S.won.length)];
 function harass(){const e=ENEMIES[S.pr.ei],ent=rndEnt();return xamNhap(e,curE().str*BAL.prK*rr(),'pr',ent,true)}   // báo trước 10 phút: đã sẵn sàng ở cửa
+// ---- v0.15: thù hận. Thắng +40%, thua +25%, giữ đất +5%/giờ, nguôi 10%/giờ. Đầy 100% → kéo tới tổ (mất đường đi), về 0.
+//      cửa có gác: lính gác báo trước; cửa trống: đột nhập bất ngờ. Trước khi hạ trùm 1 (và sau khi hạ trùm rừng) thanh dừng ở 90%.
+const thuTran=()=>anToan()||S.rung?90:100;
+function thuThem(e,x,res){if(e.boss)return;const v=Math.min(thuTran(),(S.thu[e.id]||0)+x);S.thu[e.id]=v;if(res)res.thu=Math.round(v)}
+function thuBuoc(dt,off){const h=dt/3600,tr=thuTran();
+ for(const e of ENEMIES){if(e.boss)continue;let v=S.thu[e.id]||0;if(!v&&!S.land[e.id])continue;
+  if(v<100)v+=S.land[e.id]?(off?0:5*h):-10*h;v=Math.max(0,Math.min(tr,v));   // giữ đất của nó: thù không nguôi mà tăng dần
+  if(v>=100&&!off&&!rain()&&fixAt(e,S.clock)==S.clock&&!S.thuCho.some(c=>c.id==e.id)){const ent=rndEnt(),seen=gateGuards(ent)>0||(has('to3')&&Math.random()<.3),t=Math.max(180,diXa(e))*1000;
+   S.thuCho.push({id:e.id,ent,seen:seen?1:0,t0:S.clock,at:S.clock+t});if(seen)EV.push({k:'thuBao',id:e.id,ent});v=0}
+  if(v>0)S.thu[e.id]=v;else delete S.thu[e.id]}
+ for(const c of S.thuCho.slice()){if(off){c.at+=dt*1000;c.t0+=dt*1000;continue}
+  if(S.clock>=c.at&&!rain()){S.thuCho.splice(S.thuCho.indexOf(c),1);EV.push({k:'raid',r:thuDanh(EBY[c.id],c.ent,c.seen)})}}}
+function thuDanh(e,ent,seen){const r=xamNhap(e,Math.max(e.str*.5*env(e),curE().str*.3)*rr(),'tra',ent,seen);r.thu=1;if(r.ok){const f=Math.round(e.lf*.2);S.food+=f;r.nhat=f}return r}
+function thuCard(){if(anToan())return '';let h='';
+ for(const c of S.thuCho){if(!c.seen)continue;const e=EBY[c.id];h+=`<div class="card hate">⚠️ Lính gác cửa ${c.ent+1} báo: ${e.ic} ${e.n} đang kéo tới đánh tổ, tới sau ${fmtT(Math.max(0,(c.at-S.clock)/1000))}${rain()?' (mưa, nó đang trú)':''}. Xếp thêm quân vào đội gác${S.dis.length?' — quân đang đi đánh chưa về!':''}.</div>`}
+ const g=ENEMIES.filter(e=>(S.thu[e.id]||0)>=70&&!S.thuCho.some(c=>c.id==e.id));
+ if(g.length)h+=`<div class="card hate">😡 Sắp nổi giận: ${g.map(e=>`${e.ic} ${e.n} ${Math.floor(S.thu[e.id])}%`).join(' · ')}<div class="small">Đầy 100% là kéo cả đàn tới đánh tổ. Đang giữ đất của nó thì thù tăng 5%/giờ; không giữ thì nguôi 10%/giờ.</div></div>`;
+ return h}
 function raid(){const e=EBY[S.threat.id],thang=S.threat.thang;S.threat=null;const ent=rndEnt(),seen=has('to3')||Math.random()<.5;
  const r=xamNhap(e,e.str*.45*env(e)*rr(),'tra',ent,seen);if(r.ok){const f=Math.round(e.lf*.2);S.food+=f;r.nhat=f}r.thang=thang;return r}
 // tập kích: chọn ngẫu nhiên một cửa; lính gác cửa đó (0–2 con) + kỹ năng Lính gác quyết định có phát hiện kịp không
@@ -698,6 +702,7 @@ function flush(){
   else if(e.k=='cv')hd('chiaviec');
   else if(e.k=='ngay'){toast(`📅 Ngày ${e.d+1}: ${WEA[e.w].ic} ${WEA[e.w].n}`);if(HD['tt_'+e.w])hd('tt_'+e.w)}
   else if(e.k=='ngap')openM(`<h3>⛈️ Mưa to — hang bị ngập!</h3><p>Nước tràn vào hang: trôi mất ${fmt(e.f)} 🍖${e.eg?` và ${e.eg} trứng`:''}.</p><p class="small">Học kỹ năng <b>Hang sâu</b> (nhánh Tổ & bẫy) để không bị ngập.</p>`);
+  else if(e.k=='thuBao'){if(SC.battle||SC.tranQ.length){EV.push(e);continue}const x=EBY[e.id];if(tab=='tc')setTimeout(bdCuon,50);sfx('baodong');toast(`⚠️ Lính gác cửa ${e.ent+1} báo: ${x.ic} ${x.n} đang kéo tới đánh tổ!`);hd('thu')}
   else if(e.k=='prwarn'){const x=ENEMIES[e.i];toast(`⚠️ Trinh sát báo: ${x.ic} ${x.n} sắp kéo tới phá tổ (còn 10 phút)!`);hd('pr')}
   else if(e.k=='tran'){SC.tranQ.push(e)}                      // quân tới nơi: chiếu trận đánh khi màn hình rảnh
   else if(e.k=='ve'){const c=e.cua;toast(c?`⚔️ Quân về tới tổ, khiêng về ${fw(c.f,c.w,c.m)}${c.tho?` + ${c.tho} 🐜`:''}`:'⚔️ Quân đã về tới tổ');marchBack(e.back)}
@@ -709,11 +714,12 @@ function flush(){
 }
 const DEPTH_TXT=['chặn được ngay ở cửa','lọt vào tới kho','lọt vào tới buồng trứng','lọt vào tận buồng kiến chúa'];
 function raidMsg(r){const lfs=SEL.filter(k=>r.lf&&r.lf[k]).map(k=>ANTS[k].ic+r.lf[k]).join(' ')||'không',cua=`cửa ${r.ent+1}`;
- const tieu=r.tk?(r.seen?'🛡️ Tập kích':'🚨 Đột nhập'):r.pr?'⚠️ Phá tổ':'🔥 Đánh trả';
- const cach=r.tk&&!r.seen?(r.g?'Lính gác không kịp báo động. ':'Cửa bỏ trống, không có lính gác. '):r.seen?'Đội gác phát hiện kịp, cả đàn ra chặn. ':'';
- let h=`<h3>${tieu}: ${r.e.ic} ${r.kind=='tra'?hoaTen(tenBaoThu(r.e,r.thang)):r.e.n} — ${DEPTH_TXT[r.depth]}</h3><p>${cach}Địch vào qua ${cua}${r.depth?`, theo đường hầm ${DEPTH_TXT[r.depth].replace('lọt vào ','')}`:''}.</p>`;
+ const tieu=r.thu?(r.seen?'😡 Báo thù':'🚨 Đột nhập'):r.tk?(r.seen?'🛡️ Tập kích':'🚨 Đột nhập'):r.pr?'⚠️ Phá tổ':'🔥 Đánh trả';
+ const cach=(r.tk||r.thu)&&!r.seen?(r.g?'Lính gác không kịp báo động. ':'Cửa bỏ trống, không có lính gác. '):r.seen?'Đội gác phát hiện kịp, cả đàn ra chặn. ':'';
+ let h=`<h3>${tieu}: ${r.e.ic} ${r.kind=='tra'&&!r.thu?hoaTen(tenBaoThu(r.e,r.thang)):r.e.n} — ${DEPTH_TXT[r.depth]}</h3><p>${cach}Địch vào qua ${cua}${r.depth?`, theo đường hầm ${DEPTH_TXT[r.depth].replace('lọt vào ','')}`:''}.</p>`;
  const mat=[];if(r.lt)mat.push(`🐜 ${r.lt} thợ`);if(r.f||r.w||r.m)mat.push('bị cướp '+fw(r.f,r.w,r.m));if(r.eg)mat.push(`🥚 ${r.eg} trứng bị phá`);
  h+=`<p>Mất lính: ${lfs}${mat.length?'; '+mat.join(', '):''}.</p>`;
+ if(r.thu)h+=`<p class="small">😡 Vì sao bị đánh: thù hận của ${r.e.n} đã đầy 100% (ta đánh nó${S.land[r.e.id]||r.matDat?', giữ đất của nó':''}). Muốn ít bị đánh: đừng đánh một loài liên tục, bớt giữ đất loài đang giận, gác đủ các cửa.</p>`;
  if(r.hurt)h+=`<p class="hate">👑 Kiến chúa bị thương — đẻ chậm một nửa trong 5 phút.</p>`;
  if(r.nhat)h+=`<p class="ok">Còn nhặt được ${fmt(r.nhat)} 🍖 xác địch.</p>`;
  if(r.matDat)h+=`<p class="hate">🏳️ Mất mảnh đất ${r.e.n} — phải đánh chiếm lại.</p>`;
@@ -793,7 +799,7 @@ function rTo(){
  const w=wea(),wt=wea(dayIdx()+1),r=rates(),n=night();
  const conLai=n?(NGAY-tday())/1000:(SANG-tday())/1000;
  // v0.13: Việc tiếp theo đứng đầu; thời tiết thu thành 1 dòng (bấm để xem chi tiết)
- let h=prCard()+vtThe();
+ let h=thuCard()+vtThe();
  S.dis.forEach(d=>h+=diCard(d));
  h+=`<div class="card thoitiet small" onclick="moThoiTiet()">${WEA[w].ic} Ngày ${dayIdx()+1} · ${WEA[w].n} · ${n?'🌙':'☀️'} ${Math.floor(gioGame())}h · ${n?'sáng':'tối'} sau ${fmtT(conLai)} · mai ${WEA[wt].ic} <span style="float:right">ⓘ</span></div>`;
  // đẻ kiến: luôn mở, chỉ liệt kê loài đã mở; gộp thông tin kiến chúa
@@ -835,8 +841,6 @@ function rTo(){
  for(const k in TRAPS){const t=TRAPS[k];if(!has(t.req))continue;
   const dem=bayDem(k),day=dem>=trapMax(),cho=(S.bayQ||[]).filter(x=>x==k).length,dl=S.bay&&S.bay.k==k;
   h+=`<div class="card"><div class="row"><div><b>${t.ic} ${t.n}</b> × ${S.traps[k]}<span class="small"> / tối đa ${trapMax()}</span><div class="small">Mang theo khi săn thú lớn · làm mỗi cái ${fmtT(bayT(k))}${cho?` · ${cho} cái đang chờ`:''}</div></div><button class="b" ${day||S.food<t.f||S.water<t.w?'disabled':''} onclick="buildTrap('${k}')">${day?`Đã đầy (${dem}/${trapMax()})`:`${bayOk(k)?'<i class="cham">!</i> ':''}Làm ${fw(t.f,t.w)}`}</button></div>${dl?`<div class="small" style="margin-top:6px">🔨 Đang làm… còn <span data-con="bay">${fmtT((S.bay.end-S.clock)/1000)}</span></div>${bar(S.bay,'bay')}${jobBtns('bay')}`:''}</div>`}
- if(S.threat&&has('to3')){const e=EBY[S.threat.id],dt=(S.threat.at-S.clock)/1000;
-  h+=`<div class="card hate">⚠️ Lính gác báo: ${e.ic} ${tenBaoThu(e,S.threat.thang)} sắp ${S.threat.thang?'kéo tới báo thù':'đánh trả'}${rain()?' (đang mưa, nó chưa tìm được tổ)':` sau khoảng ${fmtT(dt)}`}${e.dem?' — nó săn đêm':''}. Tăng đội gác!</div>`}
  h+=`<div class="small" style="text-align:center;margin-top:8px">Kiến Vương v${PHIEN_BAN}</div>`;
  datHtml('t-to',h);
 }
@@ -866,9 +870,9 @@ function rTc(){
   if(zoneMo(4))hd('rung');
   h+=BD_XEM>=0?theDich(BD_XEM):`<div class="small" style="margin:6px 2px">👆 Chạm một ổ trên bản đồ để xem lời trinh sát · vuốt lên xem vùng xa · đoàn quân ${S.dis.length}/${MAX_DOAN}</div>`;
   S.dis.forEach(d=>h+=diCard(d));
-  if(S.threat&&has('to3'))h+=`<div class="card hate">⚠️ ${hoaTen(tenBaoThu(EBY[S.threat.id],S.threat.thang))} sắp ${S.threat.thang?'kéo tới báo thù':'đánh trả'}. Đừng mang hết quân đi!</div>`;
+  h+=thuCard();
   const nl=Object.keys(S.land).length,LR=landRate();
-  h+=`<div class="card"><b>🚩 Đất của ta: ${nl} mảnh</b><div class="small">${nl?`Thu thêm +${(LR.f*60).toFixed(0)}🍖 +${(LR.w*60).toFixed(0)}💧${LR.m?` +${(LR.m*60).toFixed(0)}🍯`:''} mỗi phút. Bị đánh trả mà thua thì mất đất.`:'Thắng một mục tiêu là chiếm được đất của nó, đất cho thu nhập đều đặn.'}</div></div>`;
+  h+=`<div class="card"><b>🚩 Đất của ta: ${nl} mảnh</b><div class="small">${nl?`Thu thêm +${(LR.f*60).toFixed(0)}🍖 +${(LR.w*60).toFixed(0)}💧${LR.m?` +${(LR.m*60).toFixed(0)}🍯`:''} mỗi phút. Giữ đất thì loài đó thù tăng dần; nó kéo tới mà lọt vào tổ thì mất đất.`:'Thắng một mục tiêu là chiếm được đất của nó, đất cho thu nhập đều đặn.'}</div></div>`;
   datHtml('tcInfo',h);return;
  } else {
   const e=ENEMIES[sel.i],n=night(),w=wea();
@@ -879,7 +883,7 @@ function rTc(){
   if(w=='nang')notes.push('☀️ Nắng: lính +10%');if(w=='nang_gat')notes.push('🥵 Nắng gắt: lính −10%');
   if(rain())notes.push('🌧️ Mưa: kiến bay không bay được');
   h+=`<div class="card"><div class="row"><b>${e.boss?'👑 ':''}${e.ic} ${e.n}</b><button class="b" onclick="sel.i=-1;rTc()">← Quay lại</button></div>
-  <div class="small">🔎 Trinh sát: ${e.hint}</div>${S.hate[e.id]?`<div class="small hate">🔥 Hận thù ${S.hate[e.id]}: đàn kiến đánh hăng hơn</div>`:''}
+  <div class="small">🔎 Trinh sát: ${e.hint}</div>${S.hate[e.id]?`<div class="small ok">💢 Quân ta quyết phục thù (thua ${S.hate[e.id]} lần): đánh hăng hơn</div>`:''}
   ${notes.length?`<div class="small" style="margin-top:4px">${notes.join(' · ')}</div>`:''}</div><div class="card"><h3>Chọn quân</h3>`;
   if(lyDoKhongDi(sel.i))h+=`<div class="small hate" style="margin-bottom:6px">⚔️ ${lyDoKhongDi(sel.i)}.</div>`;
   const coQuan=SEL.some(k=>ranh(k)>0);
@@ -887,7 +891,7 @@ function rTc(){
   for(const k of SEL){if(ANTS[k].req&&!has(ANTS[k].req)&&!S.ants[k])continue;const g=gacK(k);
    h+=`<div class="row"><span>${ANTS[k].ic} ${ANTS[k].n} <span class="small">(rảnh ${ranh(k)}${g?` · gác ${g}`:''})</span></span>
    <div class="stepper"><button onclick="st('${k}',-10)" style="width:34px;font-size:11px">−10</button><button onclick="st('${k}',-1)">−</button><span>${sel.army[k]||0}</span><button onclick="st('${k}',1)">+</button><button onclick="st('${k}',10)" style="width:34px;font-size:11px">+10</button><button onclick="st('${k}',1e9)" style="width:36px;font-size:11px">Hết</button></div></div>`}
-  const lt=luongThao(sel.army,e),rinh=(S.pr&&S.pr.warn)||(S.threat&&has('to3'));
+  const lt=luongThao(sel.army,e),rinh=!anToan()&&(S.thuCho.some(c=>c.seen)||ENEMIES.some(e=>(S.thu[e.id]||0)>=80));
   h+=`<div class="small">🐜 Thợ ra trận được nhưng yếu, và lúc đi thì không kiếm ăn. Quân trong 🛡️ đội gác ở lại giữ tổ.</div>
   <div class="small" style="margin-top:4px">🚶 Hành quân ${fmtT(diXa(e))} mỗi chiều · 🎒 Lương thảo: <b>${fw(lt.f,lt.w)||'0'}</b></div>
   ${rinh?`<div class="small hate">⚠️ Địch đang rình tổ — quân đi rồi tổ dễ bị đánh!</div>`:''}</div>`;
@@ -957,7 +961,7 @@ function bdNen(){if(BD_NEN)return BD_NEN;const W=BD.W,o=[],R=k=>rnd(k*7919+13);
  o.push(`<path d="${bdMuot(BD_SONG)}" stroke="#5a4326" stroke-width="7" fill="none" stroke-linecap="round"/><path d="${bdMuot(BD_SONG)}" stroke="#b8956a" stroke-width="4" fill="none" stroke-linecap="round"/>`);
  return BD_NEN=o.join('')}
 let BD_KEY='',BD_XEM=-1;
-function bdKhoa(){return [S.won.join(),Object.keys(S.land).join(),BD_XEM,S.dis.map(d=>d.i+(daBiet(d)?'v':'d')).join(),S.ten,curE().id,Object.entries(S.hate).join()].join('|')}
+function bdKhoa(){return [S.won.join(),Object.keys(S.land).join(),BD_XEM,S.dis.map(d=>d.i+(daBiet(d)?'v':'d')).join(),S.ten,curE().id,ENEMIES.map(e=>Math.floor((S.thu[e.id]||0)/5)).join(),S.thuCho.map(c=>c.id+c.seen).join()].join('|')}
 const daBiet=d=>!!d.res&&!SC.tranQ.some(e=>e.r===d.res)&&!(SC.battle&&SC.battle.r===d.res);   // kết quả trận đã chiếu xong
 function bdVe(){const el=document.getElementById('bdSvg');if(!el)return;if(el.firstChild&&(SC.battle||SC.tranQ.length))return bdDoan();const k=bdKhoa();if(k===BD_KEY&&el.firstChild)return bdDoan();BD_KEY=k;
  const o=[bdNen()],tieu=ENEMIES.find(e=>!S.won.includes(e.id));
@@ -970,27 +974,28 @@ function bdVe(){const el=document.getElementById('bdSvg');if(!el)return;if(el.fi
   o.push(`<rect x="0" y="${y0}" width="${BD.W}" height="${y1-y0}" fill="#1d130b" opacity=".82"/>`);
   const tr=ENEMIES.filter(e=>e.z==z-1&&e.boss).pop();o.push(`<text x="150" y="${(y0+y1)/2}" fill="#f3e6d3" font-size="10" text-anchor="middle">❓ Vùng ${z+1}: ??? · ${dauKhoa&&tr?'hạ '+tr.ic+' '+tr.n+' để mở':'mở sau vùng '+z}</text>`);dauKhoa=0});
  // các ổ
- ENEMIES.forEach((e,i)=>{if(!hienTren(i))return;const [x,y]=bdXY(e),op=isOpen(i),done=S.won.includes(e.id),r=e.boss?15:12,ht=S.hate[e.id]||0;
+ ENEMIES.forEach((e,i)=>{if(!hienTren(i))return;const [x,y]=bdXY(e),op=isOpen(i),done=S.won.includes(e.id),r=e.boss?15:12,ht=Math.floor(S.thu[e.id]||0);
   const vien=BD_XEM==i?'#fff':tieu&&tieu.id==e.id?'#ffd27a':done?'#8fd18f':'#1d130b';
   const la=tieu&&tieu.id==e.id;o.push(`<g class="bdO${la?' toi':''}" onclick="xemDich(${i})" style="cursor:pointer">${la?`<circle class="bdSong" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffd27a" stroke-width="3"/><circle class="bdSong" style="animation-delay:.8s" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffd27a" stroke-width="3"/>`:''}${e.boss?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="#e0563f" opacity=".25"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${op?'#4a3216':'#2b1d12'}" stroke="${vien}" stroke-width="${BD_XEM==i||la?3:2}"/>
    <text x="${x}" y="${y+(e.boss?5.5:4.5)}" font-size="${e.boss?15:12}" text-anchor="middle">${op?e.ic:'❓'}</text>
    <text x="${x}" y="${y-r-4}" font-size="8" fill="#fff" stroke="#1d130b" stroke-width="2.5" paint-order="stroke" text-anchor="middle">${op?(e.boss?'👑 ':'')+e.n:'???'}</text>
-   ${done?`<circle cx="${x+r+8}" cy="${y-2}" r="10" fill="#1d130b" opacity=".7"/><text x="${x+r+8}" y="${y+4}" font-size="16" text-anchor="middle">${S.land[e.id]?'🚩':'🏳️'}</text>`:''}${la?`<text class="bdMui" x="${x}" y="${y-r-14}" font-size="15" fill="#ffd27a" stroke="#1d130b" stroke-width="2.5" paint-order="stroke" text-anchor="middle">▼</text>`:''}${ht&&op?`<text x="${x}" y="${y+r+10}" font-size="7.5" fill="#ff9a8a" stroke="#1d130b" stroke-width="2" paint-order="stroke" text-anchor="middle">🔥${ht}</text>`:''}</g>`)});
+   ${done?`<circle cx="${x+r+8}" cy="${y-2}" r="10" fill="#1d130b" opacity=".7"/><text x="${x+r+8}" y="${y+4}" font-size="16" text-anchor="middle">${S.land[e.id]?'🚩':'🏳️'}</text>`:''}${la?`<text class="bdMui" x="${x}" y="${y-r-14}" font-size="15" fill="#ffd27a" stroke="#1d130b" stroke-width="2.5" paint-order="stroke" text-anchor="middle">▼</text>`:''}${ht&&op?`<rect x="${x-16}" y="${y+r+4}" width="32" height="5" rx="2.5" fill="#1d130b"/><rect x="${x-16}" y="${y+r+4}" width="${(32*ht/100).toFixed(1)}" height="5" rx="2.5" fill="${ht>=80?'#ff3b2f':ht>=50?'#ff9a3c':'#ffd27a'}"/><text x="${x}" y="${y+r+17}" font-size="8" font-weight="bold" fill="${ht>=80?'#ff8a7a':'#fff'}" stroke="#1d130b" stroke-width="2.2" paint-order="stroke" text-anchor="middle">😡${ht}%</text>`:''}</g>`)});
  // tổ của ta
  const ny=BD_H-30;o.push(`<ellipse cx="150" cy="${ny+4}" rx="30" ry="15" fill="#6e4520"/><ellipse cx="150" cy="${ny}" rx="22" ry="11" fill="#9a6530"/><circle cx="142" cy="${ny-1}" r="3.2" fill="#2a190d"/><circle cx="158" cy="${ny+2}" r="3.2" fill="#2a190d"/>
   <text x="150" y="${BD_H-6}" font-size="9" fill="#ffd27a" stroke="#1d130b" stroke-width="2.5" paint-order="stroke" text-anchor="middle" font-weight="bold">🏠 ${esc(S.ten||'Tổ của ta')}</text>`);
  // đoàn quân (vị trí cập nhật liên tục ở bdDoan)
  S.dis.forEach((d,k)=>{o.push(`<path id="bdR${k}" d="${bdMuot(bdTuyen(ENEMIES[d.i]))}" fill="none" stroke="none"/><g id="bdD${k}"><circle r="8" fill="#1d130b" stroke="${daBiet(d)?'#6fc3d6':'#ffd27a'}" stroke-width="2"/><text y="3.5" font-size="9" text-anchor="middle">🐜</text><text x="10" y="3" font-size="7.5" fill="#fff" stroke="#1d130b" stroke-width="2" paint-order="stroke">${Object.values(d.army).reduce((a,b)=>a+b,0)}</text></g>`)});
+ S.thuCho.forEach((c,k)=>{if(!c.seen)return;const e=EBY[c.id];o.push(`<path d="${bdMuot(bdTuyen(e))}" stroke="#ff3b2f" stroke-width="2.4" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/><path id="bdKR${k}" d="${bdMuot(bdTuyen(e))}" fill="none" stroke="none"/><g id="bdK${k}"><circle r="10" fill="#b8321e" stroke="#ffd27a" stroke-width="2"/><text y="4.5" font-size="11" text-anchor="middle">${e.ic}</text></g>`)});
  el.innerHTML=`<svg viewBox="0 0 ${BD.W} ${BD_H}" width="100%" style="display:block">${o.join('')}</svg>`;bdDoan()}
 function bdTranDau(){const sv=document.querySelector('#bdSvg svg');if(!sv)return;let g=document.getElementById('bdTran');const B=SC.battle;
  if(!B){if(g)g.remove();return}
  if(!g||g.dataset.e!=B.e.id){if(g)g.remove();const [x,y]=bdXY(B.e);g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='bdTran';g.dataset.e=B.e.id;g.setAttribute('onclick','doiGoc()');g.style.cursor='pointer';
   g.innerHTML=`<circle class="bdSong" cx="${x}" cy="${y}" r="16" fill="none" stroke="#ff6a4a" stroke-width="3.5"/><circle cx="${x-27}" cy="${y}" r="12" fill="#b8321e" stroke="#ffd27a" stroke-width="2"/><text class="bdMui" x="${x-27}" y="${y+5}" font-size="14" text-anchor="middle">⚔️</text><rect x="${x-38}" y="${y+18}" width="76" height="15" rx="7" fill="#b8321e" stroke="#1d130b"/><text id="bdTranSo" x="${x}" y="${y+29}" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle"></text>`;sv.appendChild(g)}
  const al=B.ants.filter(a=>a.alive).length,fa=B.foes.filter(f=>f.alive).length;document.getElementById('bdTranSo').textContent=`🐜${al}${B.m>1?'×'+B.m:''}${B.col?' vs '+B.e.ic+fa:''}`}
-function bdDoan(){bdTranDau();S.dis.forEach((d,k)=>{const p=document.getElementById('bdR'+k),g=document.getElementById('bdD'+k);if(!p||!g)return;
+function bdDoan(){bdTranDau();S.thuCho.forEach((c,k)=>{const p=document.getElementById('bdKR'+k),g=document.getElementById('bdK'+k);if(!p||!g)return;const f=Math.min(1,Math.max(0,(c.at-S.clock)/Math.max(1,c.at-c.t0))),L=p.getTotalLength(),q=p.getPointAtLength(L*f);g.setAttribute('transform',`translate(${q.x.toFixed(1)} ${(q.y-12).toFixed(1)})`)});S.dis.forEach((d,k)=>{const p=document.getElementById('bdR'+k),g=document.getElementById('bdD'+k);if(!p||!g)return;
  const di0=d.di0!=null?d.di0:d.den-(d.ve-d.den),f=daBiet(d)?1-Math.min(1,Math.max(0,(S.clock-d.den)/Math.max(1,d.ve-d.den))):Math.min(1,Math.max(0,(S.clock-di0)/Math.max(1,d.den-di0)));
  const L=p.getTotalLength(),q=p.getPointAtLength(L*f);g.setAttribute('transform',`translate(${(q.x+(k-(S.dis.length-1)/2)*11).toFixed(1)} ${(q.y+12).toFixed(1)})`)})}
-function bdCuon(){const k=document.getElementById('bdKhung');if(!k)return;const t=ENEMIES.find(e=>!S.won.includes(e.id))||ENEMIES[ENEMIES.length-1];
+function bdCuon(){const k=document.getElementById('bdKhung');if(!k)return;if(S.thuCho.some(c=>c.seen)){k.scrollTop=k.scrollHeight;return}const t=ENEMIES.find(e=>!S.won.includes(e.id))||ENEMIES[ENEMIES.length-1];
  const sc=k.clientWidth/BD.W,y=bdXY(t)[1]*sc;k.scrollTop=Math.max(0,y-k.clientHeight*.55)}
 function xemDich(i){BD_XEM=BD_XEM==i?-1:i;sfx('bam');rTc();if(BD_XEM>=0){const el=document.getElementById('tcInfo');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 function ghiChuDich(e){const n=night(),w=wea(),notes=[];
@@ -1002,8 +1007,8 @@ function ghiChuDich(e){const n=night(),w=wea(),notes=[];
 function theDich(i){const e=ENEMIES[i],op=isOpen(i),done=S.won.includes(e.id),ht=S.hate[e.id]||0,ly=lyDoKhongDi(i),nt=ghiChuDich(e);
  if(!op)return `<div class="card"><b>❓ ???</b><div class="small">Hạ ${ENEMIES[i-1].ic} ${ENEMIES[i-1].n} trước để mở.</div></div>`;
  return `<div class="card enemy ${e.boss?'boss':''}"><div class="row"><b>${e.boss?'👑 Trùm: ':''}${e.ic} ${e.n}</b>${S.land[e.id]?'<span class="small ok">🚩 Đất của ta</span>':done?'<span class="small hate">🏳️ Mất đất — chiếm lại</span>':''}</div>
-  <div class="small">🔎 Trinh sát: ${e.hint}</div>${nt.length?`<div class="small" style="margin-top:3px">${nt.join(' · ')}</div>`:''}
-  <div class="row" style="margin-top:6px"><span class="small">🚶 ${fmtT(diXa(e))} mỗi chiều${ht?` · <span class="hate">🔥 Hận thù ${ht}</span>`:''}${ly?`<br><span class="hate">${ly}</span>`:''}</span><button class="b" ${ly?'disabled':''} onclick="pick(${i})">Chọn quân</button></div></div>`}
+  <div class="small">🔎 Trinh sát: ${e.hint}</div>${nt.length?`<div class="small" style="margin-top:3px">${nt.join(' · ')}</div>`:''}${e.boss?'':`<div class="small" style="margin-top:3px">😡 Thù hận: <b class="${(S.thu[e.id]||0)>=80?'hate':''}">${Math.floor(S.thu[e.id]||0)}%</b> · thắng +40%, thua +25%${S.land[e.id]?' · đang giữ đất của nó: +5%/giờ':' · nguôi 10%/giờ'} · đầy 100% là kéo tới đánh tổ</div>`}
+  <div class="row" style="margin-top:6px"><span class="small">🚶 ${fmtT(diXa(e))} mỗi chiều${ht?` · <span class="ok">💢 Phục thù ×${ht}</span>`:''}${ly?`<br><span class="hate">${ly}</span>`:''}</span><button class="b" ${ly?'disabled':''} onclick="pick(${i})">Chọn quân</button></div></div>`}
 function pick(i){BD_XEM=-1;sel={i,army:{},tacs:['thang','thang'],trap:''};if(ENEMIES[i].boss)hd('trum');hd('hanhquan');rTc();window.scrollTo(0,0)}
 function st(k,d){sel.army[k]=Math.max(0,Math.min(ranh(k),d>=1e9?ranh(k):(sel.army[k]||0)+d));rTc()}
 function attack(){
@@ -1024,20 +1029,21 @@ function showResult(r){
  let h=r.log.map((l,p)=>`<div class="small">${phaseLine(l,p,r)}</div>`).join('');
  if(e.seq&&r.log.length==1)h+='<div class="small">Đợt 2 không kịp diễn ra.</div>';
  let msg=r.win?`<span class="ok">🏆 THẮNG!</span> Cướp được ${fw(r.lf,r.lw)}${r.gem?` và ${r.gem} 💎`:''}`
-  :`<span class="hate">💀 THUA.</span> Cả đàn đã ngã xuống. Hận thù với ${e.n} tăng lên ${r.hate} 🔥`;
+  :`<span class="hate">💀 THUA.</span> Cả đàn đã ngã xuống. Quân ta quyết phục thù: lần sau đánh hăng hơn 💢`;
  if(r.xac)msg+=`<br>🍖 ${e.id=='ong'?'Khuân sáp và nhộng ong':'Kéo xác '+e.n} về tổ: +${fmt(r.xac)} thức ăn`;
  if(r.mat)msg+=`<br>🍯 Khiêng sáp mật về: +${r.mat} mật`;
  if(r.batTrung)msg+=`<br>🥚 Bắt trứng về: +${r.batTrung} kiến thợ`;
  if(r.hetCho)msg+=`<br>🥚 Hang đầy — không mang được trứng về`;
  if(r.land)msg+=`<br><span class="ok">🚩 Chiếm được đất ${e.n}${e.id=='ong'?': kiến thợ đi lấy 🍯 mật được rồi (thẻ chia việc)':''}</span>`;
- if(r.threat)msg+=r.win?`<br><span class="hate">🔥 Hận thù với loài ${thuongTen(e.n)} — ${TO_KIEN.includes(e.id)?'tàn quân':'đồng loại'} của nó sắp kéo tới báo thù!</span>`:`<br><span class="hate">⚠️ ${e.n} đang tức giận… có thể sẽ đánh trả!</span>`;
+ if(r.thu!=null)msg+=`<br><span class="hate">😡 Thù hận của ${e.n}: ${r.thu}%${r.thu>=100?' — đầy rồi, nó sẽ kéo cả đàn tới đánh tổ!':anToan()&&r.thu>=90?' (chưa hạ 🔥 Tổ kiến lửa thì chưa kéo tới)':''}</span>`;
+ if(0&&r.threat)msg+=r.win?`<br><span class="hate">🔥 Hận thù với loài ${thuongTen(e.n)} — ${TO_KIEN.includes(e.id)?'tàn quân':'đồng loại'} của nó sắp kéo tới báo thù!</span>`:`<br><span class="hate">⚠️ ${e.n} đang tức giận… có thể sẽ đánh trả!</span>`;
  const back=Object.values(r.back).reduce((a,b)=>a+b,0);
  if(back&&r.ve>S.clock)msg+=`<br>🚶 ${back} con đang trên đường về (còn ${fmtT((r.ve-S.clock)/1000)})${r.win?' — về tới tổ mới cộng chiến lợi phẩm vào kho':''}`;
  if(!r.win)msg+=`<div class="small" style="margin-top:6px">Gợi ý: đọc lại lời trinh sát — chọn đúng chiến thuật, đúng loại kiến, đúng lúc ngày/đêm, mang bẫy nếu cần.</div>`;
  const top=r.rung?'<div class="top">🌲👑</div><p><b>Hạ được tê tê — '+tenTa('đàn kiến của bạn')+' là CHÚA TỂ RỪNG XANH!</b></p>':r.king?'<div class="top">👑</div><p><b>'+tenTa('Đàn kiến của bạn')+' đã lên đầu chuỗi thức ăn. Bạn là KIẾN VƯƠNG!</b></p><p class="ok">🌲 Nhưng xa kia còn cả một khu rừng…</p>':'';
  const zoneDone=r.win&&r.gem&&!r.rung&&ZONES[e.z+1]?`<p class="ok">🗺️ Đã mở vùng mới: ${ZONES[e.z+1].ic} ${ZONES[e.z+1].n}</p>`:'';
  openM(`<h3>⚔️ ${e.ic} ${e.n}</h3>${h}<div style="margin-top:10px"><b>${msg}</b></div><div class="small">Mất: ${ls}</div>${zoneDone}${top}`,()=>{ui()});
- if(r.land)hd('dat');if(r.threat)hd('danhtra');
+ if(r.land)hd('dat');if(r.thu!=null)hd('thu');
 }
 // ---- v0.13 (Q4): tab Tấn công / Kỹ năng khóa tới khi đủ điều kiện, ghi rõ điều kiện mở
 const TAB_DK={tc:{ok:()=>FIGHT.reduce((a,k)=>a+S.ants[k],0)>=3||S.won.length>0,txt:'🔒 Có 3 kiến lính để mở tab ⚔️ Tấn công'},
@@ -1826,7 +1832,8 @@ window.KV={
  danh(id,army,tacs,trap='',nb){const i=EBY[id].i;for(const k in army)if(S.ants[k]<army[k])S.ants[k]=army[k];nb=trap?(nb||canBay(EBY[id])||1):0;if(trap)S.traps[trap]=Math.max(0,S.traps[trap]-nb);const r=fight(i,army,tacs,trap,nb);nhanTien(r.cua);ui();return {thang:r.win,dot:r.log.map(l=>({tac:l.tac,ok:l.ok,tiLe:+l.ratio.toFixed(2)})),mat:r.lost}},
  moHet(){S.won=ENEMIES.slice(0,-1).map(e=>e.id);ui()},
  xoaLuu(){localStorage.removeItem('kienvuong2');S=moi();ensureRooms();modalQ=[];hdQ=[];document.getElementById('modal').style.display='none';SC.wk=[];SC.ft={};SC.raid=null;SC.corpse=[];veTo();ui()},
- tapKich(){if(anToan())S.won=ENEMIES.slice(0,5).map(e=>e.id);S.tk={at:S.clock+1000};return KV.tua(0.1)},
+ tapKich(id){if(anToan())S.won=ENEMIES.slice(0,5).map(e=>e.id);const e=id?EBY[id]:ENEMIES[prEnemy()];S.thu[e.id]=100;return KV.tua(0.1)},
+  thu(id,v){S.thu[id]=v;return S.thu},
  phongTo(z,x){ZM=z;if(x!=null)PX=x;return {ZM,PX}},
  hd:()=>({daXem:Object.keys(S.hd),cho:hdQ.slice()}),
  ve(){if(!S.dis.length)return 'khong co quan di';for(const d of S.dis){if(!d.res){d.ve=S.clock+(d.ve-d.den);d.den=S.clock}else d.ve=S.clock}return KV.tua(0.05)},
