@@ -133,7 +133,7 @@ canvas{touch-action:none}
 
 <script>
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.15.1';
+const PHIEN_BAN='0.15.2';
 const NGAY=20*60000, SANG=14*60000;       // 1 ngày game = 20 phút thật: 14 phút sáng, 6 phút đêm
 // cho: số chỗ trong hang mỗi con chiếm (kiến cấp cao chiếm nhiều chỗ) · m: giá mật 🍯
 const ANTS={
@@ -254,6 +254,7 @@ const HD={
  bay_keo:['🕸️ Bẫy keo','Keo tơ nhện giăng sẵn: giữ được thú rất lớn và cả chim — chim đáp xuống là dính cánh.'],
  gac:['🛡️ Lính gác','Lính gác tinh mắt hơn: cả cửa bỏ trống cũng có lúc phát hiện địch đang kéo tới.'],
  dat:['🚩 Chiếm đất','Thắng lần đầu là chiếm đất của nó: thu 🍖💧 đều mỗi phút. Giữ đất thì loài đó thù tăng dần; nó kéo tới mà lọt vào tổ thì mất đất.'],
+ kho:['📦 Kho đầy','Kho chỉ chứa được có hạn, theo cấp hang và số buồng kho. Đầy rồi thì kiếm thêm hay cướp thêm cũng bỏ phí. Tiêu vào đẻ quân, học kỹ năng, nâng hang.'],
  doi:['😫 Thiếu ăn','Mọi con kiến đều ăn mỗi phút (lính ăn nhiều hơn thợ, loài càng to càng ăn nhiều). Kho hết 🍖 hoặc 💧 thì mỗi phút vài lính bỏ tổ ra đi. Thêm thợ đi kiếm ăn, chiếm đất để có thu nhập, đừng đẻ quân quá sức nuôi.'],
  don:['🛡️ Quân đồn','Mỗi mảnh đất chiếm được cần quân đồn ở lại giữ. Đồn đủ thì loài đó bị kiềm chế, thù hận đứng yên. Thiếu đồn thì thù hận tăng dần, đầy 100% là nó kéo tới đánh tổ. Quân đồn ở ngoài: không giữ tổ, không đi đánh được, nhưng vẫn phải nuôi.'],
  thu:['😡 Thù hận','Mỗi loài có một thanh thù hận 0–100% (xem dưới ổ trên bản đồ). Thắng nó +40%, thua +25%, đất của nó mà thiếu quân đồn thì thù tăng dần (đồn đủ thì đứng yên); không giữ đất thì thù nguôi 10% mỗi giờ. Đầy 100% thì nó kéo cả đàn tới đánh tổ: cửa có lính gác thì được báo trước, cửa trống thì bị đột nhập bất ngờ. Chọc giận nhiều loài cùng lúc thì nhiều loài cùng kéo tới! (Trước khi hạ 🔥 Tổ kiến lửa thanh dừng ở 90%.)'],
@@ -461,7 +462,7 @@ function rates(){
  return {f,w:wa,m};
 }
 const MAT_TL=.03;                          // 1 thợ đi lấy mật mang về ~3% so với đi kiếm ăn (mật quý)
-var BAL={kiem:1,dat:.7,ng:1.8,prMin:1.6,prVar:1.2,prK:.55};
+var BAL={kiem:1,dat:.8,ng:1.8,prMin:1.6,prVar:1.2,prK:.55};
 const nestCost=()=>({f:Math.round(50*BAL.ng**S.nest),w:Math.round(70*BAL.ng**S.nest),m:S.nest+1>=HANG_MAT?(S.nest+1-HANG_MAT+1)*300:0});
 const nestT=()=>S.nest*180;
 const SK_LV=[1,3,5,7,9,10,11,13],SK_LV_MT=[12,14,15,16,17];   // nấc kỹ năng cần hang cấp mấy (nhánh Rừng xanh riêng)
@@ -666,7 +667,9 @@ function donDay(id,im){const e=EBY[id];if(!S.land[id])return 0;let thieu=donCan(
 function donRut(id){delete S.don[id];sfx('bam');ui()}
 function donDayHet(){let n=0;for(const id in S.land)if(donDay(id,1))n++;sfx('bam');ui();toast(`🛡️ Đồn đủ ${n}/${Object.keys(S.land).length} mảnh đất`)}
 const anPhut=()=>{let f=0,w=0;for(const k in ANTS){const n=S.ants[k]||0;if(!n)continue;if(k=='tho'){f+=n*BAL.anTho}else{f+=n*ANTS[k].f*BAL.anK;w+=n*(ANTS[k].w||0)*BAL.anK}}return{f,w}};
-function anBuoc(dt,off){const a=anPhut(),m=dt/60;S.food-=a.f*m;S.water-=a.w*m;
+BAL.kho=1.5;   // v0.15.2: sức chứa kho theo cấp hang (đủ cho lần nâng hang kế tiếp ×1,5) + mỗi buồng kho +15%
+const khoF=()=>Math.round(Math.max(3000,BAL.kho*nestCost().f)*(1+.15*roomsOf('food').length)),khoW=()=>Math.round(Math.max(2000,BAL.kho*nestCost().w)*(1+.15*roomsOf('water').length));
+function anBuoc(dt,off){const a=anPhut(),m=dt/60;S.food-=a.f*m;S.water-=a.w*m;{const kf=khoF(),kw=khoW();if(S.food>kf){S.food=kf;if(!S.khoDay){S.khoDay=1;EV.push({k:'khoDay'})}}else if(S.food<kf*.9)S.khoDay=0;if(S.water>kw)S.water=kw}
  if(S.food>=0&&S.water>=0){S.doiT=0;return}S.food=Math.max(0,S.food);S.water=Math.max(0,S.water);if(off)return;
  S.doiT+=dt;if(S.doiT<60)return;S.doiT=0;let bo=0;
  for(const k of FIGHT){const x=Math.min(oNha(k),Math.ceil(oNha(k)*.03));if(x>0){S.ants[k]-=x;bo+=x}}if(bo){S.chet+=bo;EV.push({k:'doi',n:bo})}}
@@ -721,6 +724,7 @@ function flush(){
   else if(e.k=='cv')hd('chiaviec');
   else if(e.k=='ngay'){toast(`📅 Ngày ${e.d+1}: ${WEA[e.w].ic} ${WEA[e.w].n}`);if(HD['tt_'+e.w])hd('tt_'+e.w)}
   else if(e.k=='ngap')openM(`<h3>⛈️ Mưa to — hang bị ngập!</h3><p>Nước tràn vào hang: trôi mất ${fmt(e.f)} 🍖${e.eg?` và ${e.eg} trứng`:''}.</p><p class="small">Học kỹ năng <b>Hang sâu</b> (nhánh Tổ & bẫy) để không bị ngập.</p>`);
+  else if(e.k=='khoDay'){toast('📦 Kho ăn đầy — phần dư bỏ phí. Nâng hang để kho lớn hơn, hoặc tiêu bớt');hd('kho')}
   else if(e.k=='doi'){toast(`😫 Thiếu ăn! ${e.n} lính bỏ tổ ra đi`);hd('doi')}
   else if(e.k=='thuBao'){if(SC.battle||SC.tranQ.length){EV.push(e);continue}const x=EBY[e.id];if(tab=='tc')setTimeout(bdCuon,50);sfx('baodong');toast(`⚠️ Lính gác cửa ${e.ent+1} báo: ${x.ic} ${x.n} đang kéo tới đánh tổ!`);hd('thu')}
   else if(e.k=='prwarn'){const x=ENEMIES[e.i];toast(`⚠️ Trinh sát báo: ${x.ic} ${x.n} sắp kéo tới phá tổ (còn 10 phút)!`);hd('pr')}
@@ -758,7 +762,7 @@ let tab='to',sel={i:-1,army:{},tacs:['thang','thang'],trap:''};
 const bar=(j,ty)=>`<div class="bar"><i ${ty?`data-bar="${ty}"`:''} style="width:${Math.min(100,100-(j.end-S.clock)/j.tot*100)}%"></i></div>`;
 function jobBtns(type){const j=S[type];return `<div class="btns"><button class="b g" data-skip="${type}" onclick="skip('${type}')">Xong ngay ${skipCost(j)}💎</button><button class="b g" data-ad="1" ${adLeft()<=0?'disabled':''} onclick="adCut('${type}')">${adNhan()}</button></div>`}
 function hdr(){const ai=document.getElementById('amic');if(ai&&ai.textContent!='⚙️')ai.textContent='⚙️';
- document.getElementById('food').textContent=fmt(S.food);
+ document.getElementById('food').textContent=fmt(S.food);{const ef=document.getElementById('food'),ew=document.getElementById('water');ef.style.color=S.food>=khoF()*.98?'#ff9a3c':'';if(ew)ew.style.color=S.water>=khoW()*.98?'#ff9a3c':''}
  document.getElementById('water').textContent=fmt(S.water);
  const mw=document.getElementById('matW');if(mw){const on=S.mat>0||moNhanhMat();mw.style.display=on?'':'none';if(on)document.getElementById('mat').textContent=fmt(S.mat)}
  document.getElementById('gem').textContent=S.gem;
@@ -821,7 +825,7 @@ function rTo(){
  // v0.13: Việc tiếp theo đứng đầu; thời tiết thu thành 1 dòng (bấm để xem chi tiết)
  let h=thuCard()+vtThe();
  S.dis.forEach(d=>h+=diCard(d));
- h+=`<div class="card thoitiet small" onclick="moThoiTiet()">${WEA[w].ic} Ngày ${dayIdx()+1} · ${WEA[w].n} · ${n?'🌙':'☀️'} ${Math.floor(gioGame())}h · ${n?'sáng':'tối'} sau ${fmtT(conLai)} · mai ${WEA[wt].ic} <span style="float:right">ⓘ</span><div class="${S.food<anPhut().f*5||S.water<anPhut().w*5?'hate':''}" style="margin-top:3px">${anDong()}</div></div>`;
+ h+=`<div class="card thoitiet small" onclick="moThoiTiet()">${WEA[w].ic} Ngày ${dayIdx()+1} · ${WEA[w].n} · ${n?'🌙':'☀️'} ${Math.floor(gioGame())}h · ${n?'sáng':'tối'} sau ${fmtT(conLai)} · mai ${WEA[wt].ic} <span style="float:right">ⓘ</span><div class="${S.food<anPhut().f*5||S.water<anPhut().w*5?'hate':''}" style="margin-top:3px">${anDong()} · 📦 kho ${fmt(khoF())}🍖 ${fmt(khoW())}💧</div></div>`;
  // đẻ kiến: luôn mở, chỉ liệt kê loài đã mở; gộp thông tin kiến chúa
  {const q=S.eggs.map((e,i)=>`${ANTS[e.k].ic}×${e.n}${i==0?` (${fmtT(e.left)})`:''}`).join(' · ');
   let b=`<div class="card" id="the-de"><h3>👑 Kiến chúa đẻ kiến</h3><div class="small">Tổ còn <b>${conCho()}</b> chỗ · ${pop()} con${q?` · 🥚 ${q}`:''}</div>${S.water<1?'<div class="small hate">💧 Hết nước: kiến chúa đẻ chậm!</div>':''}${S.clock<S.qHurt?`<div class="small hate">🤕 Kiến chúa bị thương: đẻ chậm một nửa (còn ${fmtT((S.qHurt-S.clock)/1000)})</div>`:''}`;
