@@ -21,6 +21,7 @@ body.bdMo #scene,body.bdMo #qs{display:none}
 #bdKhung{height:62vh;overflow-y:auto;border-bottom:2px solid #5a3d22;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .bdSong{transform-box:fill-box;transform-origin:center;animation:bdSong 1.6s ease-out infinite;pointer-events:none}@keyframes bdSong{0%{transform:scale(1);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .bdMui{animation:bdMui .7s ease-in-out infinite alternate;pointer-events:none}@keyframes bdMui{to{transform:translateY(-6px)}}
+body.tranMo #bdKhung,body.tranMo #tcInfo{display:none}
 #nutGoc{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:8;font-size:17px;padding:12px 24px;border-radius:26px;border:3px solid #1d130b;box-shadow:0 3px 12px #000a;white-space:nowrap}
 #cv{width:100%;height:60vh;display:block;touch-action:none}
 #zb{position:absolute;left:8px;bottom:10px;display:flex;gap:5px;z-index:3}
@@ -132,7 +133,7 @@ canvas{touch-action:none}
 
 <script>
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.14.1';
+const PHIEN_BAN='0.14.2';
 const NGAY=20*60000, SANG=14*60000;       // 1 ngày game = 20 phút thật: 14 phút sáng, 6 phút đêm
 // cho: số chỗ trong hang mỗi con chiếm (kiến cấp cao chiếm nhiều chỗ) · m: giá mật 🍯
 const ANTS={
@@ -981,7 +982,12 @@ function bdVe(){const el=document.getElementById('bdSvg');if(!el)return;if(el.fi
  // đoàn quân (vị trí cập nhật liên tục ở bdDoan)
  S.dis.forEach((d,k)=>{o.push(`<path id="bdR${k}" d="${bdMuot(bdTuyen(ENEMIES[d.i]))}" fill="none" stroke="none"/><g id="bdD${k}"><circle r="8" fill="#1d130b" stroke="${daBiet(d)?'#6fc3d6':'#ffd27a'}" stroke-width="2"/><text y="3.5" font-size="9" text-anchor="middle">🐜</text><text x="10" y="3" font-size="7.5" fill="#fff" stroke="#1d130b" stroke-width="2" paint-order="stroke">${Object.values(d.army).reduce((a,b)=>a+b,0)}</text></g>`)});
  el.innerHTML=`<svg viewBox="0 0 ${BD.W} ${BD_H}" width="100%" style="display:block">${o.join('')}</svg>`;bdDoan()}
-function bdDoan(){S.dis.forEach((d,k)=>{const p=document.getElementById('bdR'+k),g=document.getElementById('bdD'+k);if(!p||!g)return;
+function bdTranDau(){const sv=document.querySelector('#bdSvg svg');if(!sv)return;let g=document.getElementById('bdTran');const B=SC.battle;
+ if(!B){if(g)g.remove();return}
+ if(!g||g.dataset.e!=B.e.id){if(g)g.remove();const [x,y]=bdXY(B.e);g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='bdTran';g.dataset.e=B.e.id;g.setAttribute('onclick','doiGoc()');g.style.cursor='pointer';
+  g.innerHTML=`<circle class="bdSong" cx="${x}" cy="${y}" r="16" fill="none" stroke="#ff6a4a" stroke-width="3.5"/><circle cx="${x-27}" cy="${y}" r="12" fill="#b8321e" stroke="#ffd27a" stroke-width="2"/><text class="bdMui" x="${x-27}" y="${y+5}" font-size="14" text-anchor="middle">⚔️</text><rect x="${x-38}" y="${y+18}" width="76" height="15" rx="7" fill="#b8321e" stroke="#1d130b"/><text id="bdTranSo" x="${x}" y="${y+29}" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle"></text>`;sv.appendChild(g)}
+ const al=B.ants.filter(a=>a.alive).length,fa=B.foes.filter(f=>f.alive).length;document.getElementById('bdTranSo').textContent=`🐜${al}${B.m>1?'×'+B.m:''}${B.col?' vs '+B.e.ic+fa:''}`}
+function bdDoan(){bdTranDau();S.dis.forEach((d,k)=>{const p=document.getElementById('bdR'+k),g=document.getElementById('bdD'+k);if(!p||!g)return;
  const di0=d.di0!=null?d.di0:d.den-(d.ve-d.den),f=daBiet(d)?1-Math.min(1,Math.max(0,(S.clock-d.den)/Math.max(1,d.ve-d.den))):Math.min(1,Math.max(0,(S.clock-di0)/Math.max(1,d.den-di0)));
  const L=p.getTotalLength(),q=p.getPointAtLength(L*f);g.setAttribute('transform',`translate(${(q.x+(k-(S.dis.length-1)/2)*11).toFixed(1)} ${(q.y+12).toFixed(1)})`)})}
 function bdCuon(){const k=document.getElementById('bdKhung');if(!k)return;const t=ENEMIES.find(e=>!S.won.includes(e.id))||ENEMIES[ENEMIES.length-1];
@@ -1772,6 +1778,7 @@ function doiGoc(){BD_TRAN=BD_TRAN?0:1;sfx('bam');if(BD_TRAN){BD_KEY='';rTc()}}
 function frame(t){requestAnimationFrame(frame);if(t-lf<28)return;const dt=Math.min(.1,(t-lf)/1000);lf=t;
  const dg=SC.battle||SC.raid;if(!dg)BD_TRAN=0;const coBd=tab=='tc'&&sel.i<0,m=coBd&&(!dg||BD_TRAN);
  if(m!=document.body.classList.contains('bdMo'))document.body.classList.toggle('bdMo',m);
+ const tm=coBd&&dg&&!BD_TRAN;if(tm!=document.body.classList.contains('tranMo'))document.body.classList.toggle('tranMo',tm);
  const ng=coBd&&dg?(BD_TRAN?'⚔️ Xem trận':'🗺️ Bản đồ'):'';if(ng!=nutG){nutG=ng;const b=document.getElementById('nutGoc');b.textContent=ng;b.style.display=ng?'block':'none'}
  if(m&&t-lfD>100){lfD=t;bdDoan()}
  if(window.DUNG)return;if(!m)draw(dt);else if(SC.battle)updBattle(dt);else if(SC.raid)draw(dt)}   // DUNG: kiểm thử dừng hoạt cảnh để chụp
