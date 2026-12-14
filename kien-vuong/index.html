@@ -105,7 +105,7 @@ canvas{touch-action:none}
 </script>
 </head>
 <body>
-<header><b>🐜 Kiến Vương</b><div class="res"><span onclick="if(coDoi())moDoi()" style="cursor:pointer">🍖<span id="food">0</span></span><span onclick="if(coDoi())moDoi()" style="cursor:pointer">💧<span id="water">0</span></span><span id="matW" style="display:none">🍯<span id="mat">0</span></span><span onclick="shop()" style="cursor:pointer;background:#5a3d22;border-radius:6px;padding:2px 6px">💎<span id="gem">0</span> ➕</span><span id="clk"></span><span id="amic" onclick="amCaiDat()" style="cursor:pointer;font-size:15px">🔊</span><span id="fsb" onclick="toanMan()" style="display:none;cursor:pointer;font-size:15px">⛶</span></div></header>
+<header><b>🐜 Kiến Vương</b><div class="res"><span onclick="if(coDoi())moDoi()" style="cursor:pointer">🍖<span id="food">0</span></span><span onclick="if(coDoi())moDoi()" style="cursor:pointer">💧<span id="water">0</span></span><span id="matW" style="display:none">🍯<span id="mat">0</span></span><span onclick="shop()" style="cursor:pointer;background:#5a3d22;border-radius:6px;padding:2px 6px">💎<span id="gem">0</span> ➕</span><span id="clk"></span><span id="amic" onclick="amCaiDat()" style="cursor:pointer;font-size:15px">⚙️</span><span id="fsb" onclick="toanMan()" style="display:none;cursor:pointer;font-size:15px">⛶</span></div></header>
 <div id="fbx" style="display:none;background:#e0563f;color:#fff;font-size:13px;padding:8px 34px 8px 10px;position:relative;line-height:1.35"><span id="fbt"></span><b onclick="this.parentNode.style.display='none'" style="position:absolute;right:10px;top:6px;font-size:18px;cursor:pointer">✕</b></div>
 <div id="scene" style="position:relative"><canvas id="cv"></canvas><div id="zb"><button onclick="zoomBy(1/1.25)">−</button><button onclick="zoomBy(1.25)">＋</button><button onclick="veTo()" style="font-size:14px">🏠</button></div><button id="skip" class="b" style="display:none;position:absolute;right:8px;bottom:10px;z-index:3" onclick="endBattle()">Bỏ qua ⏭</button></div>
 
@@ -127,7 +127,7 @@ canvas{touch-action:none}
 
 <script>
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.13';
+const PHIEN_BAN='0.13.1';
 const NGAY=20*60000, SANG=14*60000;       // 1 ngày game = 20 phút thật: 14 phút sáng, 6 phút đêm
 // cho: số chỗ trong hang mỗi con chiếm (kiến cấp cao chiếm nhiều chỗ) · m: giá mật 🍯
 const ANTS={
@@ -255,8 +255,8 @@ const HD={
  mo:['⚰️ Nghĩa địa','Kiến chết được khiêng về nghĩa địa. Đông mộ là dấu vết những trận đã qua.'],
  doi:['🔁 Đổi 💧 ⇄ 🍖','Thiếu thịt mà thừa nước (hay ngược lại) thì đổi ở thẻ "🔁 Đổi" tab Tổ, hoặc bấm vào số 🍖 / 💧 trên thanh đầu. Tỷ lệ thấp: 3 đổi 1.'],
  nang:['❗ Chấm than đỏ','Chấm đỏ trên tab nghĩa là có thứ nâng cấp được ngay: kỹ năng học được, nâng hang, làm bẫy. Dải trên các tab là quân số — bấm vào để xem chi tiết.'],
- cuu:['👑 Kiến chúa gắng sức','Tổ còn quá ít kiến thợ mà kho hết 🍖 thì kiến chúa tự đẻ lại thợ miễn phí, mỗi 20 giây một con, cho đủ 4 thợ. Thợ kiếm ăn trở lại rồi mới đẻ lính được. Muốn làm lại từ đầu: bấm 🔊 → Chơi lại.'],
- am:['🔊 Nhạc và tiếng trận đánh','Game có nhạc nền (đổi theo ngày, đêm, lúc đánh nhau) và tiếng trận đánh. Bấm 🔊 trên thanh đầu để bật / tắt, chỉnh âm lượng nhạc và hiệu ứng riêng.'],
+ cuu:['👑 Kiến chúa gắng sức','Tổ còn quá ít kiến thợ mà kho hết 🍖 thì kiến chúa tự đẻ lại thợ miễn phí, mỗi 20 giây một con, cho đủ 4 thợ. Thợ kiếm ăn trở lại rồi mới đẻ lính được. Muốn làm lại từ đầu: bấm ⚙️ → Chơi lại.'],
+ am:['🔊 Nhạc và tiếng trận đánh','Game có nhạc nền (đổi theo ngày, đêm, lúc đánh nhau) và tiếng trận đánh. Bấm ⚙️ trên thanh đầu để bật / tắt, chỉnh âm lượng nhạc và hiệu ứng riêng.'],
  cho:['📦 Sức chứa tính theo chỗ','Mỗi loại kiến chiếm số chỗ khác nhau trong hang: thợ 1, lính 2, hàm to / axit / bay 3, khổng lồ 8. Kiến mạnh tốn chỗ, nên phải tính đẻ con gì.'],
  hanhquan:['🚶 Hành quân','Quân phải đi tới nơi, đánh xong mới quay về (vài phút) và tốn lương thảo theo số con mang theo. Lúc quân vắng nhà tổ yếu đi (sau trùm đầu tiên, địch hay nhân lúc đó mà đánh). Mang vừa đủ quân thôi!'],
  doigac:['🛡️ Đội gác tổ','Xếp quân vào đội gác ở tab Tổ: đội gác đứng ở các cửa (2 con mỗi cửa) và quanh kiến chúa, không bị mang đi đánh. Địch tràn vào mà cửa yếu thì chúng đi sâu vào hầm: cướp kho, phá trứng, đánh cả kiến chúa.'],
@@ -416,7 +416,10 @@ function weaTn(d){   // thời tiết tự nhiên: không mưa quá 2 ngày li�
  if(d==0)return WCACHE.m[d]='nang';   // v0.13: ngày đầu luôn nắng
  let w=weaGoc(d);if(laMua(w)&&d>=3&&laMua(weaTn(d-1))&&laMua(weaTn(d-2)))w='ram';
  return WCACHE.m[d]=w}
-function wea(d=dayIdx()){if(S.ep&&d==dayIdx())return S.ep;return weaTn(d)}
+const MUA_NGAN=5*60000;   // v0.13.1: trước khi hạ trùm 1, mưa chỉ 5 phút đầu ngày rồi tạnh, không mưa to
+const muaNgan=()=>!S.won.includes('lua');
+function wea(d=dayIdx()){if(S.ep&&d==dayIdx())return S.ep;let w=weaTn(d);
+ if(laMua(w)&&muaNgan()){w='mua';if(d==dayIdx()&&tday()>=MUA_NGAN)w='ram'}return w}
 const rain=()=>{const w=wea();return w=='mua'||w=='mua_to'};
 function gioGame(){const t=tday();return t<SANG?6+t/SANG*12:(18+(t-SANG)/(NGAY-SANG)*12)%24}
 const fmt=n=>n>=1e5?Math.round(n/1e3)+'k':n>=1e4?(n/1e3).toFixed(1)+'k':Math.floor(n);
@@ -461,8 +464,9 @@ function fixAt(e,at){const t=at%NGAY,b=at-t;
  return at}
 
 function step(dt,off=0){
- const d0=dayIdx(),n0=night();
+ const d0=dayIdx(),n0=night(),t0=tday();
  S.clock+=dt*1000;
+ if(dayIdx()==d0&&t0<MUA_NGAN&&tday()>=MUA_NGAN&&muaNgan()&&laMua(weaTn(d0))&&!S.ep)EV.push({k:'tanh'});
  const d1=dayIdx();
  if(d1!=d0){S.ep=null;const w=wea(d1);
   if(w=='mua_to'&&!has('to1')){const f=Math.round(S.food*.15),eg=queued();S.food-=f;S.eggs=[];EV.push({k:'ngap',f,eg})}
@@ -680,6 +684,7 @@ function flush(){
   else if(e.k=='ngoc')toast('🐞 Đàn rệp cho thêm 1 💎');
   else if(e.k=='dem'){toast('🌙 Trời tối. Kiếm ăn chậm lại, loài săn đêm thức dậy');hd('dem')}
   else if(e.k=='sang')toast('🌅 Trời sáng');
+  else if(e.k=='tanh')toast('🌤️ Tạnh mưa — kiến lại đi kiếm ăn bình thường');
   else if(e.k=='yen'){toast('🛡️ Hết thời yên ổn — quân về tổ sẽ tự xếp gác các cửa');hd('yenon')}
   else if(e.k=='cv')hd('chiaviec');
   else if(e.k=='ngay'){toast(`📅 Ngày ${e.d+1}: ${WEA[e.w].ic} ${WEA[e.w].n}`);if(HD['tt_'+e.w])hd('tt_'+e.w)}
@@ -717,7 +722,7 @@ function closeM(){const m=modalQ.shift();if(m&&m.onClose)m.onClose();if(modalQ.l
 let tab='to',sel={i:-1,army:{},tacs:['thang','thang'],trap:''};
 const bar=(j,ty)=>`<div class="bar"><i ${ty?`data-bar="${ty}"`:''} style="width:${Math.min(100,100-(j.end-S.clock)/j.tot*100)}%"></i></div>`;
 function jobBtns(type){const j=S[type];return `<div class="btns"><button class="b g" data-skip="${type}" onclick="skip('${type}')">Xong ngay ${skipCost(j)}💎</button><button class="b g" data-ad="1" ${adLeft()<=0?'disabled':''} onclick="adCut('${type}')">${adNhan()}</button></div>`}
-function hdr(){const ai=document.getElementById('amic');if(ai)ai.textContent=AM.cf.nhac||AM.cf.hieu?'🔊':'🔇';
+function hdr(){const ai=document.getElementById('amic');if(ai&&ai.textContent!='⚙️')ai.textContent='⚙️';
  document.getElementById('food').textContent=fmt(S.food);
  document.getElementById('water').textContent=fmt(S.water);
  const mw=document.getElementById('matW');if(mw){const on=S.mat>0||moNhanhMat();mw.style.display=on?'':'none';if(on)document.getElementById('mat').textContent=fmt(S.mat)}
