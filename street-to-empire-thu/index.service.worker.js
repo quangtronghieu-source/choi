@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797319279|5156077';
+const CACHE_VERSION = '1797320478|6255956';
 /** @type {string} */
 const CACHE_PREFIX = 'Street to Empire-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
