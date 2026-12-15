@@ -97,7 +97,7 @@ body {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Street to Empire">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;function moi(w){if(w&&navigator.serviceWorker.controller)w.postMessage('update');}if(r.waiting)moi(r.waiting);r.addEventListener('updatefound',function(){var w=r.installing;w.addEventListener('statechange',function(){if(w.state==='installed')moi(w);});});r.update();});}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;function moi(w){if(w&&navigator.serviceWorker.controller)w.postMessage('update');}if(r.waiting)moi(r.waiting);r.addEventListener('updatefound',function(){var w=r.installing;w.addEventListener('statechange',function(){if(w.state==='installed')moi(w);});});r.update();});}window.addEventListener('orientationchange',function(){[300,800].forEach(function(t){setTimeout(function(){window.dispatchEvent(new Event('resize'));},t);});});</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -116,7 +116,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":210636,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":214252,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
