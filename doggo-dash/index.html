@@ -66,6 +66,8 @@ ol#dsTop li.cach{background:none;justify-content:center;padding:0;opacity:.6}
 ol#dsTop li span:last-child{opacity:.75;font-weight:600;white-space:nowrap}
 .hangTuan{font-size:17px;background:rgba(122,211,255,.2)}
 .thach{font-size:19px!important;font-weight:800;color:#ffd23f;max-width:340px!important}
+.oTen{flex-wrap:nowrap;width:100%;max-width:340px}#oTen{flex:1;min-width:0;font:700 16px system-ui,sans-serif;border:0;border-radius:12px;padding:11px 12px;background:#fff;color:#2b2f36}
+.datTen{background:none;color:#7ad3ff;text-decoration:underline;font-size:15px}
 .nut.to{font-size:24px;padding:16px 30px;min-width:260px}
 #shopBao{min-height:20px;color:#9ff0b0;font-weight:700}
 body.quay #hud,body.quay .lop{display:none!important}
@@ -122,12 +124,12 @@ canvas{touch-action:none}
   <div id="phienBan"></div>
 </div>
 <div class="lop" id="lopQua"><canvas id="quaHinh" width="220" height="220"></canvas><h2 id="quaTieuDe"></h2><p id="quaChu"></p><div class="so" id="quaKC"></div><button class="nut" id="nutTiep"></button><div class="goiY" id="goiYTMH" style="display:none"></div></div>
-<div class="lop" id="lopBiBat"><h2 data-t="biBat"></h2><div class="timTo" id="bbTim"></div><p id="bbChu"></p><div class="so hangTuan" id="bbHang"></div><p class="thach" id="bbThach"></p><button class="nut to" id="nutLai"></button></div>
+<div class="lop" id="lopBiBat"><h2 data-t="biBat"></h2><div class="timTo" id="bbTim"></div><p id="bbChu"></p><div class="so hangTuan" id="bbHang"></div><p class="thach" id="bbThach"></p><button class="nutNho datTen" id="nutDatTen" data-t="datTen"></button><button class="nut to" id="nutLai"></button></div>
 <div class="lop" id="lopQC"><h2 data-t="qc"></h2><p data-t="qcChu"></p><h1 id="qcDem">30</h1><button class="nut phu" id="nutBoQuaQC" data-t="qcBoQua"></button></div>
 <div class="lop" id="lopHet"><h2 id="hetTieuDe"></h2><p id="hetChu"></p><div class="so" id="hetMoi"></div>
   <div class="so" id="hetMang"></div>
   <button class="nut" id="nutLai1"></button><button class="nut qc" id="nutQC"></button><button class="nut kc" id="nutDoiKC"></button><button class="nut kc" id="nutDoiKC3"></button><button class="nut phu" id="nutVeMenu1" data-t="veMenu"></button></div>
-<div class="lop" id="lopTop"><h2 data-t="topTieuDe"></h2><p id="topLamMoi"></p><ol id="dsTop"></ol><div class="so" id="topTen"></div><div class="hang"><button class="nut phu be" id="nutDoiTen" data-t="doiTen"></button><button class="nut be" id="nutDongTop" data-t="dong"></button></div></div>
+<div class="lop" id="lopTop"><h2 data-t="topTieuDe"></h2><p id="topLamMoi"></p><ol id="dsTop"></ol><div class="hang oTen"><input id="oTen" maxlength="14" autocomplete="off" enterkeyhint="done"><button class="nut phu be" id="nutLuuTen" data-t="luuTen"></button></div><div class="hang"><button class="nut be" id="nutDongTop" data-t="dong"></button></div></div>
 <div class="lop" id="lopKyLuc"><h2 data-t="kyLucTieuDe"></h2><ol id="dsKyLuc"></ol><button class="nut phu" id="nutDongKL" data-t="dong"></button></div>
 <div class="lop" id="lopShop"><h2 data-t="cuaHangTieuDe"></h2><p data-t="shopChu"></p><div class="so" id="kcShop"></div><div id="dsGoi" style="display:flex;flex-direction:column;gap:8px;align-items:center;width:100%"></div><div id="shopBao"></div><button class="nut phu" id="nutDongShop" data-t="dong"></button></div>
 <div class="lop" id="lopHD"><div class="the"><canvas id="hdHinh" width="260" height="140"></canvas><h3 id="hdTieuDe"></h3><p id="hdChu"></p><div id="hdCham"></div><button class="nut" id="nutHDTiep"></button></div></div>
@@ -230,7 +232,7 @@ B.doLuong=D;
 </script>
 <script>
 {
-const PHIEN_BAN='v0.8';
+const PHIEN_BAN='v0.8.1';
 BC.ten('doggo');BC.N={get ngu(){return ngu}};
 const MA_GOATCOUNTER='hieu-games';   // mã trang GoatCounter (anh Hiếu tạo), để trống = không đếm
 // Chế độ quay video cho kênh (?quay=1&man=35…): ẩn nút, chữ to, bot tự chơi, không đếm, không lưu, không trừ mạng
@@ -348,7 +350,7 @@ Object.assign(NGU.vi,{toanMH:'Toàn màn hình',
  keoDeChay:'Đè ngón và kéo để chạy',song45:'Sống sót 45 giây là qua màn!',phimDeChay:'(máy tính: WASD / mũi tên)',
  tipCho:'Chó tới! Kéo ngón để chạy tránh!',tipLao:'Dấu ❗ = chó sắp lao — né sang ngang!',tipChuoi:'Vỏ chuối trơn — dụ chó dẫm vào!',
  topTuan:'🏆 Top tuần',topTieuDe:'🏆 Top 1 tuần này là ai?',topLamMoi:'Bảng làm mới sau {0} ngày',topLamMoiNay:'Bảng làm mới vào thứ Hai',
- tenBan:'Tên bạn: <b>{0}</b>',doiTen:'🎲 Đổi tên',ban:'bạn',topChuaCo:'Chơi một ván để lên bảng nào!',
+ nhapTen:'Gõ tên của bạn',luuTen:'Lưu tên',datTen:'✏️ Đặt tên để lên bảng',ban:'Bạn',topChuaCo:'Chơi một ván để lên bảng nào!',
  hangTuan:'Bạn đang hạng <b>{0}</b> tuần này',diemTuan:'{0} · {1} giây',
  th1:'Bạn đang là Top 1 tuần! Giữ ngôi đi, {0} đang bám sát.',thMoi10:'Kỷ lục tuần mới! Top 10 chỉ còn cách {0} màn.',thMoi1:'Kỷ lục tuần mới! Top 1 chỉ còn cách {0} màn.',
  thMoiSat:'Kỷ lục tuần mới! Chỉ còn chút xíu nữa là vượt {0}!',thGan:'Chỉ còn {0} giây nữa thôi! Thử lại là qua!',thVuot:'Sống thêm {0} giây là vượt {1} (hạng {2})!',
@@ -360,7 +362,7 @@ Object.assign(NGU.en,{toanMH:'Full screen',
  keoDeChay:'Touch and drag to run',song45:'Survive 45 seconds to clear the level!',phimDeChay:'(PC: WASD / arrow keys)',
  tipCho:'Dogs! Drag to run away!',tipLao:'❗ = the dog is about to lunge — dodge sideways!',tipChuoi:'Banana peels are slippery — lure dogs onto them!',
  topTuan:'🏆 Weekly top',topTieuDe:"🏆 Who's #1 this week?",topLamMoi:'New board in {0} days',topLamMoiNay:'New board on Monday',
- tenBan:'Your name: <b>{0}</b>',doiTen:'🎲 New name',ban:'you',topChuaCo:'Play a round to get on the board!',
+ nhapTen:'Type your name',luuTen:'Save',datTen:'✏️ Set your name for the board',ban:'You',topChuaCo:'Play a round to get on the board!',
  hangTuan:'You are <b>#{0}</b> this week',diemTuan:'{0} · {1} s',
  th1:'You are #1 this week! Hold on — {0} is right behind you.',thMoi10:'New weekly best! Top 10 is just {0} levels away.',thMoi1:'New weekly best! #1 is just {0} levels away.',
  thMoiSat:'New weekly best! You are this close to passing {0}!',thGan:'Only {0} seconds to go! Try again and you have it!',thVuot:'Survive {0} more seconds to pass {1} (#{2})!',
@@ -1202,36 +1204,38 @@ function themKyLuc(rec){
 // Chưa có máy chủ: bảng có ~30 đối thủ ảo, điểm tăng dần trong tuần (thứ Hai làm lại), mỗi máy lệch nhau một chút.
 // Thành tích thật của người chơi (lần tốt nhất trong tuần) xếp chen vào. Chỉ ở trên máy, không gửi đi đâu.
 // Khi có máy chủ (Supabase) và người chơi thật: thay dần đối thủ ảo bằng người thật.
-const TEN_DV={vi:['Bé Thỏ','Cún','Mèo','Gấu','Sóc','Cáo','Hổ','Vịt','Nai','Rùa','Khỉ','Ong'],en:['Bunny','Pup','Kitty','Bear','Squirrel','Fox','Tiger','Duck','Deer','Turtle','Monkey','Bee']};
-const TEN_TT={vi:['Nhanh','Lửa','Gió','Sấm','Lém','Liều','Lanh','Tia Chớp','Siêu','Mập'],en:['Swift','Fire','Wind','Thunder','Sly','Bold','Quick','Flash','Super','Chubby']};
-const tenChu=n=>ngu==='en'?TEN_TT.en[n[1]]+' '+TEN_DV.en[n[0]]+' '+n[2]:TEN_DV.vi[n[0]]+' '+TEN_TT.vi[n[1]]+' '+n[2];
-const taoTen=(r=Math.random)=>[r()*12|0,r()*10|0,1000+(r()*9000|0)];
-if(!doc('ten',null))ghi('ten',taoTen());
+// ~150 biệt danh viết tay đủ kiểu như người thật hay đặt (anh góp ý 18/12: tên theo khuôn nhìn là biết máy tạo)
+const BIET_DANH='Bảo Ngọc|Minh Khoa|Tuấn Anh|Hà Vy|Gia Huy|Khánh Linh|Thảo My|Đức Anh|Ngọc Hân|Quang Minh|Phương Anh|Hoàng Long|Bảo Anh|Nhật Nam|Thu Trang|Anh Thư|Gia Bảo|Minh Châu|Đăng Khoa|Yến Nhi|Trung Kiên|Mai Anh|Hải Đăng|Kim Ngân|Thanh Tâm|Quốc Bảo|Lan Chi|Phúc An|Diệu Linh|Tiến Dũng|Như Ý|Bảo Châu|Minh Thư|Khôi Nguyên|Hồng Nhung|Văn Toàn|Thùy Dương|Anh Khoa|Tường Vy|Huy Hoàng|khanhlinh|tuananh2k|ngocanh.09|hoangphuc_|minhkhoa12|baongoc.nguyen|thanhhuyen|duc.anh|giahuy2014|vyvy.ha|trungkien97|linhlinh|quangvinh_|mainguyen|kimngan.08|phamtuan|lehoang|tranbaoan|nguyenvu99|hieupham|thaovy_|anhthu.le|longvu|nhinhi2k12|bichngoc|Bin|Su Su|Bé Na|Tôm|Mít|Bơ|Cún Con|Bống|Sóc Nâu|Kem|Gạo|Nấm|Bi Bo|Xu Xu|Cốm|Mèo Ú|Na Na|Bắp|Ken|Mon|Tũn|Bông|Sữa|Đậu|Heo Hồng|KhangPro|Rồng Đen|NoobMaster|xX_Huy_Xx|ThanhPro99|SiêuNhân|BóngĐêm|ChóSóiNhỏ|Tia Chớp|Vua Né|ProChạy|SpeedyHải|Ninja Vịt|Bá Đạo|ĐạiCaBin|TrùmChợ|Gió Lốc|Sấm Sét|Lốc Xoáy|Rùa Thần|Ma Tốc Độ|ZzKhoazZ|TieuLong|HoangTuSoc|jake_77|Mia|Lucas K|sofi|Ethan|lily.p|noah22|Emma W|oliver_|ava.j|Leo|zoe99|Max R|chloe|Ryan T|kai_|Ella|benji|Nora|sam.k|Aiden|ruby_|Jack|Ivy|Theo'.split('|');
+const tenChu=x=>typeof x==='string'?x:t('ban');
+// tên người chơi tự gõ (anh chốt 18/12), mặc định "Bạn"; bảng chỉ ở trên máy nên chưa lọc từ tục — có máy chủ thì thêm lọc
+const tenToi=()=>doc('tenRieng','')||'';
+const thoatHTML=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let maMay=doc('maMay',0);if(!maMay){maMay=1+(Math.random()*1e9|0);ghi('maMay',maMay)}
 const MUC_TUAN=[24,21,19,17,16,14,13,12,11,10,9,8,8,7,6,6,5,5,4,4,4,3,3,3,2,2,2,1,1,1];
 function tuanNay(){const df=(Date.now()-new Date().getTimezoneOffset()*6e4)/864e5,w=Math.floor((df+3)/7);return{w,f:(df-(w*7-3))/7}}
 const diemTuan=e=>e.m*100+e.s;
 function doiThu(){const {w,f}=tuanNay(),r=taoRng(w*7919+13),rm=taoRng(w*31+maMay),ds=[];
-  MUC_TUAN.forEach((F0,i)=>{const F=Math.max(1,Math.round(F0*(.85+r()*.3))),a=r()*.55+(rm()-.5)*.08,ten=taoTen(r),p=Math.max(0,Math.min(1,(f+.04-a)/(.96-a)));
+  const tron=BIET_DANH.map((x,i)=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  MUC_TUAN.forEach((F0,i)=>{const F=Math.max(1,Math.round(F0*(.85+r()*.3))),a=r()*.55+(rm()-.5)*.08,ten=tron[i],p=Math.max(0,Math.min(1,(f+.04-a)/(.96-a)));
     r();if(p<=0)return;const m=Math.max(1,Math.ceil(F*Math.pow(p,.8))),s=1+((w*13+i*7+m*29)%44);ds.push({ten,m,s,ao:1})});
   return ds}
 function tuanToi(){const e=doc('tuan',null);return e&&e.w===tuanNay().w?e:null}
 // lưu thành tích tuần nếu tốt hơn; trả về {moi:true} khi vừa phá kỷ lục tuần
 function capNhatTuan(m,s){if(QUAY||S.bot)return{moi:false};const cu=tuanToi(),e={w:tuanNay().w,m,s};
   if(cu&&diemTuan(cu)>=diemTuan(e))return{moi:false};ghi('tuan',e);return{moi:!!cu}}
-function bangTuan(){const ds=doiThu(),toi=tuanToi();if(toi)ds.push({ten:doc('ten',[0,0,1000]),m:toi.m,s:toi.s,toi:1});
+function bangTuan(){const ds=doiThu(),toi=tuanToi();if(toi)ds.push({ten:tenToi()||null,m:toi.m,s:toi.s,toi:1});
   ds.sort((a,b)=>diemTuan(b)-diemTuan(a)||(a.toi?-1:b.toi?1:0));return ds}
 function hangTuan(){const ds=bangTuan(),i=ds.findIndex(e=>e.toi);return i<0?0:i+1}
 const chuDiemTuan=e=>e.m>SO_MAN?t('hoanThanh'):e.s?t('diemTuan',t('man',e.m),e.s):t('man',e.m);
-function moTop(){
+function moTop(ve){if(ve)S.topVe=ve;
   const ds=bangTuan(),i=ds.findIndex(e=>e.toi),ol=$('dsTop'),{f}=tuanNay(),con=Math.ceil(7-f*7);
   $('topLamMoi').textContent=con<=1?t('topLamMoiNay'):t('topLamMoi',con);
-  $('topTen').innerHTML=t('tenBan',tenChu(doc('ten',[0,0,1000])));
+  $('oTen').value=tenToi();$('oTen').placeholder=t('nhapTen');
   const hien=new Set();for(let k=0;k<Math.min(10,ds.length);k++)hien.add(k);if(i>=10)[i-1,i,i+1].forEach(k=>k<ds.length&&hien.add(k));
   ol.innerHTML='';let truoc=-1;
   for(const k of [...hien].sort((a,b)=>a-b)){if(k>truoc+1){const li=document.createElement('li');li.className='cach';li.textContent='⋯';ol.appendChild(li)}truoc=k;
     const e=ds[k],li=document.createElement('li');if(e.toi)li.className='toi';
-    li.innerHTML='<span>'+(k<3?['🥇','🥈','🥉'][k]:(k+1)+'.')+' '+tenChu(e.ten)+(e.toi?' ('+t('ban')+')':'')+'</span><span>'+chuDiemTuan(e)+'</span>';ol.appendChild(li)}
+    li.innerHTML='<span>'+(k<3?['🥇','🥈','🥉'][k]:(k+1)+'.')+' '+thoatHTML(tenChu(e.ten))+(e.toi&&e.ten?' ('+t('ban')+')':'')+'</span><span>'+chuDiemTuan(e)+'</span>';ol.appendChild(li)}
   if(i<0){const li=document.createElement('li');li.className='cach';li.textContent=t('topChuaCo');ol.appendChild(li)}
   doiChe('top')}
 // câu động viên + thách thức khi bị bắt (chọn theo tình huống, không lặp loại câu với lần trước)
@@ -1246,7 +1250,7 @@ function chonThach(m,s,th){
   ub.push(['thChung',()=>[Math.min(SO_MAN,ds[0].m)]]);
   let c=ub[0];if(c[0]===S.thachCu&&ub.length>1)c=ub[1];S.thachCu=c[0];return{r,c}}
 function hienThach(){const k=S.thachKQ;if(!k)return;const e=$('bbHang');e.innerHTML=k.r?t('hangTuan',k.r):'';e.style.display=k.r?'':'none';
-  $('bbThach').textContent=t(k.c[0],...k.c[1]())}
+  $('bbThach').textContent=t(k.c[0],...k.c[1]());$('nutDatTen').style.display=tenToi()?'none':''}
 // Màn hết mạng: đồng hồ hồi mạng + xem quảng cáo / đổi 💎 / chơi tiếp khi đã có mạng
 function capNhatHet(){
   if(S.hetXong){['hetMang','nutQC','nutDoiKC','nutDoiKC3'].forEach(id=>$(id).style.display='none');$('nutLai1').style.display='';$('nutLai1').textContent=t('choiLai1');return}
@@ -1396,8 +1400,10 @@ $('nutBoQuaQC').onclick=()=>huyQC();
 $('nutLai1').onclick=()=>{batTMH();cuonAnThanh();batDauVan()};
 $('nutVeMenu1').onclick=()=>veMenu();
 $('nutKyLuc').onclick=()=>moKyLuc();
-$('nutTop').onclick=()=>moTop();$('nutDongTop').onclick=()=>doiChe('menu');
-$('nutDoiTen').onclick=()=>{ghi('ten',taoTen());moTop()};
+$('nutTop').onclick=()=>moTop('menu');$('nutDongTop').onclick=()=>{doiChe(S.topVe||'menu');if(S.che==='bibat')hienThach()};
+function luuTen(){const v=$('oTen').value.replace(/\s+/g,' ').trim().slice(0,14);ghi('tenRieng',v);$('oTen').blur();moTop(S.topVe)}
+$('nutLuuTen').onclick=luuTen;$('oTen').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')luuTen()});
+$('nutDatTen').onclick=()=>moTop('bibat');
 $('nutDongKL').onclick=()=>doiChe('menu');
 $('nutShop').onclick=()=>moShop('menu');
 $('nutDongShop').onclick=()=>doiChe(S.cheTruoc);
@@ -1417,7 +1423,7 @@ function apNgu(){
   document.documentElement.lang=ngu;
   document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));
   $('nutNgu').textContent=$('nutNguHud').textContent=ngu==='vi'?'EN':'VI';capNhatMenu();capNhatAm();capNhatTMH();
-  if(S.che==='top')moTop();
+  if(S.che==='top')moTop();if(S.che==='bibat')hienThach();
   // đổi chữ ngay khi đang chơi / đang ở màn khác, không mất ván
   if(S.trongVan&&S.be&&M){capNhatHUD();if(S.bang)S.bang.chu=t('man',S.man)+' · '+tenKhu()}
   if(S.che==='het'){if($('hetTieuDe').textContent)capNhatHet()}
