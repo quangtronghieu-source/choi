@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Kiến Vương</title>
 <meta name="theme-color" content="#1d130b">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,11 +11,12 @@
 <meta name="claude:search" content="Game nhẹ nuôi đàn kiến trên điện thoại: kiến chúa đẻ kiến, kiến thợ kiếm ăn và lấy nước, nâng hang, học kỹ năng rồi đi đánh các loài khác để lên đầu chuỗi thức ăn. Cảnh tổ kiến cắt ngang dưới đất có ngày đêm, mưa nắng. Kiểu game nhàn rỗi kết hợp chiến thuật.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#2b1d12;color:#f3e6d3;max-width:480px;margin:auto;min-height:100vh;padding-bottom:70px}
-header{position:sticky;top:0;background:#1d130b;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;z-index:5;border-bottom:2px solid #5a3d22}
+html{background:#1d130b}   /* v0.17.2: nền ngoài cùng trùng màu thanh trên/dưới của game → thanh trình duyệt (theme-color) liền một màu */
+body{background:#2b1d12;color:#f3e6d3;max-width:480px;margin:auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;background:#1d130b;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;z-index:5;border-bottom:2px solid #5a3d22}
 header b{font-size:15px;white-space:nowrap}
 .res{display:flex;gap:6px;font-size:12.5px;align-items:center}.res>span{white-space:nowrap}
-@media(max-width:440px){header{padding:6px 6px;gap:4px}header b{font-size:13px}.res{gap:4px;font-size:11.5px}}
+@media(max-width:440px){header{padding:6px 6px;padding-top:max(6px,env(safe-area-inset-top));gap:4px}header b{font-size:13px}.res{gap:4px;font-size:11.5px}}
 #scene{line-height:0;border-bottom:2px solid #5a3d22}
 body.bdMo #scene,body.bdMo #qs{display:none}
 #bdKhung{height:62vh;overflow-y:auto;border-bottom:2px solid #5a3d22;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -27,7 +28,7 @@ body.tranMo #bdKhung,body.tranMo #tcInfo{display:none}
 #zb{position:absolute;left:8px;bottom:10px;display:flex;gap:5px;z-index:3}
 #zb button{width:34px;height:34px;border-radius:8px;border:0;background:#1d130bcc;color:#ffd27a;font-size:17px;font-weight:bold}
 .tab{display:none;padding:10px}.tab.on{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:#1d130b;border-top:2px solid #5a3d22;z-index:6}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:#1d130b;border-top:2px solid #5a3d22;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;padding:14px 0;background:none;border:0;color:#c9b39a;font-size:14px}
 nav button.on{color:#ffd27a;font-weight:bold}
 .card{background:#3d2a1a;border-radius:12px;padding:10px 12px;margin-bottom:9px}
@@ -78,6 +79,10 @@ nav button{position:relative}nav button i.cham{position:absolute;top:6px;margin-
 #qs .sm{font-size:11px;color:#c9b39a}#qs .ct{margin-left:auto;font-size:11px;color:#c9b39a}
 .doi button{flex:1}
 .gon{cursor:pointer;margin:0}
+/* v0.17.2: chế độ quay video cho kênh (?quay=1): chỉ còn canvas, phủ kín khung */
+body.quay{max-width:none;padding:0;min-height:0;overflow:hidden;background:#000}
+body.quay header,body.quay nav,body.quay #qs,body.quay .tab,body.quay #fbx,body.quay #zb,body.quay #tranNut,body.quay #nutGoc,body.quay #modal,body.quay #toast,body.quay #chao,body.quay #bdKhung{display:none!important}
+body.quay #scene{border:0}body.quay #cv{height:100vh}
 table.qt{width:100%;font-size:12px;border-collapse:collapse;text-align:left}table.qt td,table.qt th{padding:4px 3px;border-bottom:1px solid #4a3520;vertical-align:top}
 </style>
 <!-- Chống vuốt nhầm (DU_AN.md quy tắc 13) -->
@@ -113,7 +118,7 @@ canvas{touch-action:none}
 </head>
 <body>
 <header><b>🐜 Kiến Vương</b><div class="res"><span onclick="if(coDoi())moDoi()" style="cursor:pointer">🍖<span id="food">0</span></span><span onclick="if(coDoi())moDoi()" style="cursor:pointer">💧<span id="water">0</span></span><span id="matW" style="display:none">🍯<span id="mat">0</span></span><span onclick="shop()" style="cursor:pointer;background:#5a3d22;border-radius:6px;padding:2px 6px">💎<span id="gem">0</span> ➕</span><span id="clk"></span><span id="amic" onclick="amCaiDat()" style="cursor:pointer;font-size:15px">⚙️</span><span id="fsb" onclick="toanMan()" style="display:none;cursor:pointer;font-size:15px">⛶</span></div></header>
-<div id="fbx" style="display:none;background:#e0563f;color:#fff;font-size:13px;padding:8px 34px 8px 10px;position:relative;line-height:1.35"><span id="fbt"></span><b onclick="this.parentNode.style.display='none'" style="position:absolute;right:10px;top:6px;font-size:18px;cursor:pointer">✕</b></div>
+<div id="fbx" style="display:none;background:#e0563f;color:#fff;font-size:12.5px;padding:5px 32px 5px 10px;position:relative;line-height:1.35"><span id="fbt"></span><b onclick="this.parentNode.style.display='none'" style="position:absolute;right:10px;top:6px;font-size:18px;cursor:pointer">✕</b></div>
 <div id="scene" style="position:relative"><canvas id="cv"></canvas><div id="zb"><button onclick="zoomBy(1/1.25)">−</button><button onclick="zoomBy(1.25)">＋</button><button onclick="veTo()" style="font-size:14px">🏠</button></div><div id="tranNut" style="display:none;position:absolute;right:8px;bottom:10px;z-index:3;gap:6px"><button class="b" id="nutRut" onclick="rutTran()" style="background:#8a2a1a;color:#fff">🏳️ Rút lui</button><button class="b" onclick="doiGocTran()">🔄 Góc nhìn</button><button class="b" id="nutTua" onclick="doiTua()">▶️ ×1</button></div></div>
 
 <div id="qs" onclick="bangQuan()"></div><button id="nutGoc" class="b" onclick="doiGoc()"></button>
@@ -133,8 +138,91 @@ canvas{touch-action:none}
 <div id="toast"></div>
 
 <script>
+// ===== bo_chung (D:/du-an/mau/bo_chung): tien_ich v1, do_luong v2 — v0.17.2 =====
+// ===== BC.tien_ich v1 — nền cho mọi module: lưu trong máy, số ngẫu nhiên có hạt, định dạng giờ, thông báo, hộp thoại =====
+// Dán TRƯỚC các module khác. Đầu game gọi BC.ten('tengame') để tách chỗ lưu giữa các game.
+window.BC=window.BC||{};
+(function(B){
+// --- Lưu trong máy: localStorage, dự phòng bộ nhớ tạm khi trình duyệt chặn (trang thử trong Claude, chế độ ẩn danh) ---
+B.taoLuu=function(tien){const mem={};return{
+  doc(k,mac){try{const v=localStorage.getItem(tien+k);if(v!=null)return JSON.parse(v)}catch(e){}return k in mem?JSON.parse(mem[k]):mac},
+  ghi(k,v){mem[k]=JSON.stringify(v);try{localStorage.setItem(tien+k,mem[k])}catch(e){}},
+  xoa(k){delete mem[k];try{localStorage.removeItem(tien+k)}catch(e){}},
+  xoaHet(){for(const k in mem)delete mem[k];try{Object.keys(localStorage).filter(k=>k.startsWith(tien)).forEach(k=>localStorage.removeItem(k))}catch(e){}}}};
+B.L=B.taoLuu('game.');
+B.ten=function(ten){B.tenGame=ten;B.L=B.taoLuu(ten+'.');return B.L};
+// --- Số ngẫu nhiên có hạt giống (mulberry32) + tiện ích ---
+B.rng=function(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+B.kep=(v,a,b)=>v<a?a:v>b?b:v;
+B.chon=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
+// --- Giờ còn lại: 1g05 / 3p07 / 12s (tiếng Anh: 1h05 / 3m07 / 12s) ---
+B.fmtT=s=>{s=Math.max(0,Math.ceil(s));const en=B.N&&B.N.ngu==='en';
+  return s>=3600?Math.floor(s/3600)+(en?'h':'g')+String(Math.floor(s%3600/60)).padStart(2,'0'):s>=60?Math.floor(s/60)+(en?'m':'p')+String(s%60).padStart(2,'0'):s+'s'};
+// --- Chữ qua bảng dịch nếu đã có BC.t (module ngon_ngu), không thì dùng chữ tiếng Việt truyền vào ---
+B.chu=(k,vi,en)=>B.t&&B.t(k)!==k?B.t(k):(B.N&&B.N.ngu==='en'&&en?en:vi);
+// --- CSS chung cho thông báo + hộp thoại (game có thể ghi đè lớp .bc-*) ---
+const css=`.bc-toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:86vw;
+ background:#111c;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:12px;pointer-events:none;text-align:center}
+.bc-nen{position:fixed;inset:0;z-index:10001;user-select:none;-webkit-user-select:none;display:flex;align-items:center;justify-content:center;background:#0009;padding:16px}
+.bc-hop{width:min(360px,100%);background:#1d2230;color:#f4f4f4;border-radius:16px;padding:20px;font:16px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px #0008}
+.bc-hop h3{margin:0 0 8px;font-size:20px}.bc-hop p{margin:0 0 14px}
+.bc-nut{display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:#3b82f6;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+.bc-nut.phu{background:#3a4152}.bc-nut:disabled{opacity:.45}`;
+function chenCss(){if(document.getElementById('bcCss'))return;const s=document.createElement('style');s.id='bcCss';s.textContent=css;document.head.appendChild(s)}
+B.toast=function(m,ms=2600){chenCss();let t=document.getElementById('bcToast');
+  if(!t){t=document.createElement('div');t.id='bcToast';t.className='bc-toast';document.body.appendChild(t)}
+  t.innerHTML=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms)};
+// --- Hộp thoại: B.hop({tieuDe, chu(HTML), nut:[{chu, fn, phu}], dongNgoai}) → trả về {dong(), el} ---
+B.hop=function(o){chenCss();const nen=document.createElement('div');nen.className='bc-nen';
+  nen.innerHTML=`<div class="bc-hop">${o.tieuDe?`<h3>${o.tieuDe}</h3>`:''}${o.chu?`<p>${o.chu}</p>`:''}<div class="bc-ds"></div></div>`;
+  const h={el:nen,dong(){nen.remove()}};
+  (o.nut||[]).forEach(n=>{const b=document.createElement('button');b.className='bc-nut'+(n.phu?' phu':'');b.innerHTML=n.chu;b.disabled=!!n.tat;
+    b.onclick=()=>{if(n.giu!==true)h.dong();n.fn&&n.fn(h)};nen.querySelector('.bc-ds').appendChild(b)});
+  if(o.dongNgoai)nen.addEventListener('click',e=>{if(e.target===nen)h.dong()});
+  document.body.appendChild(nen);return h};
+})(window.BC);
+// ===== BC.do_luong v2 — đếm người chơi bằng GoatCounter (miễn phí, không cookie, không thu thông tin cá nhân) =====
+// Cần: tien_ich.js. Dùng để đo tiềm năng bản web: có bao nhiêu người chơi, chơi tới đâu, hôm sau có quay lại không.
+// Dùng: BC.doLuong.bat('vuacauca-games');   // mã trang GoatCounter (anh tạo tài khoản); để trống = không gửi gì
+//   BC.doLuong.suKien('qua-man-3') · BC.doLuong.suKien('het-van')   // tên ngắn, không dấu, không chứa thông tin cá nhân
+// Tự ghi:  <game>/moi (người mới, lần đầu mở) · <game>/mo (mỗi lần mở) ·
+//          <game>/quay-lai-n1 (quay lại đúng hôm sau) · <game>/quay-lai-n2-7 (2–7 ngày sau) · <game>/quay-lai-n8+ ·
+//          <game>/choi-5p (một lần mở chơi đủ 5 phút) · <game>/choi-15p.
+// v2: link có ?ref=tiktok (fb, yt…) → ghi thêm <game>/nguon-tiktok mỗi lần mở; BC.doLuong.ref = nguồn (để chuyển tiếp sang link khác).
+// Tỷ lệ quay lại ngày 1 ≈ số "quay-lai-n1" hôm nay / số "moi" hôm qua (báo cáo tuần tính giúp).
+// Trang chơi thử trong Claude chặn script ngoài → ở đó không đếm, chỉ đếm khi đã lên GitHub Pages / itch.io.
+(function(B){
+const D={ma:'',sanSang:false,cho:[]};
+try{D.ref=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)}catch(e){D.ref=''}
+const ngay=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000)/86400000);   // số ngày theo giờ máy
+function gui(ten){const g=B.tenGame||'game',p=g+'/'+ten;
+  if(!D.ma)return;if(!D.sanSang||!window.goatcounter||!window.goatcounter.count){D.cho.push(p);return}
+  try{window.goatcounter.count({path:p,title:ten,event:true})}catch(e){}}
+D.suKien=gui;
+D.bat=function(ma){D.ma=ma;if(!ma)return;
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.dataset.goatcounter=`https://${ma}.goatcounter.com/count`;s.dataset.goatcounterSettings='{"no_onload":true}';
+  s.onload=()=>{D.sanSang=true;D.cho.splice(0).forEach(p=>{try{window.goatcounter.count({path:p,title:p,event:true})}catch(e){}})};
+  document.head.appendChild(s);
+  const L=B.L,nay=ngay(Date.now()),dau=L.doc('dl_dau',null),cuoi=L.doc('dl_cuoi',null);
+  if(dau==null){L.ghi('dl_dau',nay);gui('moi')}
+  else if(cuoi!==nay){const k=nay-dau;gui(k===1?'quay-lai-n1':k<=7?'quay-lai-n2-7':'quay-lai-n8+')}
+  L.ghi('dl_cuoi',nay);gui('mo');
+  if(D.ref)gui('nguon-'+D.ref);
+  let giay=0;const it=setInterval(()=>{if(document.hidden)return;giay+=10;if(giay===300)gui('choi-5p');if(giay===900){gui('choi-15p');clearInterval(it)}},10000)};
+B.doLuong=D;
+})(window.BC);
+</script>
+<script>
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.17.1';
+const PHIEN_BAN='0.17.2';
+// v0.17.2: đo lường (GoatCounter, chỉ trên GitHub Pages) + chế độ quay video cho kênh (?quay=1)
+const QT=new URLSearchParams(location.search),QUAY=QT.get('quay')==='1';
+const DEM=!QUAY&&/github\.io$/.test(location.hostname);   // localhost / trang thử claude.ai / bot: không đếm
+BC.ten('kien');if(DEM)BC.doLuong.bat('hieu-games');
+const REF=BC.doLuong.ref||'';
+const dl=k=>{if(DEM&&!IM)BC.doLuong.suKien(k)};
+const QTOC=Math.max(.5,Math.min(4,+QT.get('toc')||3)),QF=QUAY?1.9:1,QY=QUAY?.3:.2;   // quay: tốc độ trận, cỡ chữ, vị trí chữ giữa trận
 const NGAY=20*60000, SANG=14*60000;       // 1 ngày game = 20 phút thật: 14 phút sáng, 6 phút đêm
 // cho: số chỗ trong hang mỗi con chiếm (kiến cấp cao chiếm nhiều chỗ) · m: giá mật 🍯
 const ANTS={
@@ -231,7 +319,7 @@ const DH_SEQ=['dau','sau','canh'],TAC_VT={thang:'dau',vay:'canh',len:'sau'},LOSS
 const VAI={tho:'dau',linh:'*',ham:'dau',axit:'sau',bay:'canh',to:'dau',hb:'canh'};
 const VAI_TXT={tho:'hàng đầu, rẻ',linh:'đa năng, đứng đâu cũng được',ham:'hàng đầu, phá giáp',axit:'hàng sau, phá giáp, đánh lan',bay:'cánh, đánh thú bay',to:'hàng đầu, chịu đòn',hb:'cánh, hất văng'};
 const vtOf=(k,vt)=>(vt&&vt[k])||(VAI[k]=='*'?'dau':VAI[k]);
-const DD={giap:{ic:'🛡️',n:'Giáp cứng',d:'kiến thường cắn không thủng; 🦷 hàm to ở hàng đầu và 🧪 axit ở hàng sau phá được giáp'},
+const DACDIEM={giap:{ic:'🛡️',n:'Giáp cứng',d:'kiến thường cắn không thủng; 🦷 hàm to ở hàng đầu và 🧪 axit ở hàng sau phá được giáp'},
  doc:{ic:'☠️',n:'Độc, phun xa',d:'bắn vào hàng sau; cần hàng đầu dày (từ 1/3 quân) che chắn'},
  bay:{ic:'🪽',n:'Biết bay',d:'chỉ 🪽 kiến bay và 🧪 axit ở hàng sau đánh tới được'},
  nhanh:{ic:'💨',n:'Chạy nhanh',d:'hai cánh yếu (dưới 1/5 sức) thì nó chạy thoát: không chiếm được đất'},
@@ -243,7 +331,7 @@ const DD_CUA={den:['dong'],do:['nhanh'],moi:['dong'],sau:['doc'],lua:['dong','do
 const thuc=e=>e.dem?night():e.ngay?!night():true;   // địch đang thức
 const ddBiet=e=>{const a=DD_CUA[e.id]||[];return a.slice(0,Math.min(a.length,S.lo[e.id]||1))};
 function ddHtml(e){const a=DD_CUA[e.id]||[],b=ddBiet(e);if(!a.length)return '';
- return `<div class="small" style="margin-top:3px">${b.map(t=>`<b>${DD[t].ic} ${DD[t].n}</b>: ${DD[t].d}`).join('<br>')}${a.length>b.length?`<br>❓ Còn ${a.length-b.length} đặc điểm chưa rõ — đánh một trận sẽ lộ`:''}</div>`}
+ return `<div class="small" style="margin-top:3px">${b.map(t=>`<b>${DACDIEM[t].ic} ${DACDIEM[t].n}</b>: ${DACDIEM[t].d}`).join('<br>')}${a.length>b.length?`<br>❓ Còn ${a.length-b.length} đặc điểm chưa rõ — đánh một trận sẽ lộ`:''}</div>`}
 function canhTi(c,vt){let a=0,t=0;for(const k in c){const p=(c[k]||0)*powK(k);t+=p;if(vtOf(k,vt)=='canh')a+=p}return t?a/t:0}
 function dauTi(c,vt){let a=0,t=0;for(const k in c){const x=c[k]||0;t+=x;if(vtOf(k,vt)=='dau')a+=x}return t?a/t:0}
 const WEA={
@@ -318,12 +406,12 @@ function nangCap(s){if(!Array.isArray(S.dis))S.dis=[];if(!S.vtDH)S.vtDH={};if(!S
  if(s.vt==null){S.vtCu=1;S.cv=1;S.tabMo={tc:1,kn:1};S.chaoXong=1;if((s.won||[]).length)S.vt=99;S.yen=S.yenGac=(s.won||[]).includes('lua')?1:0}}
 let S=moi(),EV=[],LUU0=0;   // LUU0: S.last của bản lưu trên máy lúc mở game (0 = chưa có)
 const WW=1000,GYW=70;                     // thế giới cảnh tổ: rộng 1000 đơn vị (kéo ngang để xem), mặt đất ở y=GYW
-try{const s=JSON.parse(localStorage.getItem('kienvuong2'));if(s&&s.v==2){
+try{const s=QUAY?null:JSON.parse(localStorage.getItem('kienvuong2'));if(s&&s.v==2){
  if(!s.ent){const dx=(WW-460)/2;(s.rooms||[]).forEach(r=>r.x+=dx);if(s.dig&&s.dig.room)s.dig.room.x+=dx;s.ent=[WW/2]}
  if(!s.hd){s.hd={};for(const k in HD)if(!HD_MOI.includes(k))s.hd[k]=1}
  S=Object.assign(moi(),s);S.ants=Object.assign(moi().ants,s.ants||{});nangCap(s);LUU0=s.last||1}}catch(e){}
 let IM=false; // chế độ im (bot): không toast, không hộp thoại
-const save=()=>{if(IM||NAP)return;S.last=Date.now();try{localStorage.setItem('kienvuong2',JSON.stringify(S))}catch(e){}DB.ban=1};
+const save=()=>{if(IM||NAP||QUAY)return;S.last=Date.now();try{localStorage.setItem('kienvuong2',JSON.stringify(S))}catch(e){}DB.ban=1};
 // ---- v0.12: lưu ván theo tài khoản Claude khi chạy trong trang claude.ai (app Claude trên iPhone hay xóa bộ nhớ khung con).
 // Bộ nhớ máy (localStorage) vẫn là chỗ lưu chính và dự phòng; ngoài claude.ai (GitHub Pages) thì chỉ có bộ nhớ máy.
 const DB={doc:null,ban:0,dang:0,t:0};let NAP=0;   // NAP: đang nạp ván khác rồi tải lại trang, không tự lưu đè
@@ -643,7 +731,7 @@ function apTran(res){if(res.ap)return res;res.ap=1;const e=res.e,D=DD_CUA[e.id]|
  if(win&&D.includes('nhanh')&&canhTi(army0,vt)<.2){res.thoat=1;const lf=Math.round(e.lf*.3),lw=Math.round(e.lw*.3);res.lf=lf;res.lw=lw;res.cua={f:lf,w:lw,m:0,tho:0}}
  else if(win){const first=!S.won.includes(e.id),m=first?1:.5;res.lf=Math.round(e.lf*m);res.lw=Math.round(e.lw*m);
   const cua={f:res.lf,w:res.lw,m:0,tho:0};res.cua=cua;   // chiến lợi phẩm: quân khiêng về, về tới tổ mới cộng (nhanTien)
-  if(first){S.won.push(e.id);if(e.boss){S.gem+=10;res.gem=10}}
+  if(first){S.won.push(e.id);if(e.boss){S.gem+=10;res.gem=10;dl('trum-'+e.id)}if(S.won.length==1)dl('thang-tran-1')}
   if(!S.land[e.id]){S.land[e.id]=1;res.land=1}
   if(e.id=='ong'){const x=first?120:40;cua.m+=x;res.mat=x}
   if(TO_KIEN.includes(e.id)){const n=Math.round(e.str/6*m);if(conCho()>0){cua.tho=n;res.batTrung=n}else res.hetCho=1}
@@ -1097,6 +1185,7 @@ function attack(){
  if(sel.trap&&S.traps[sel.trap]<1)sel.trap='';
  const e=ENEMIES[sel.i],kq=xuatQuan(sel.i,army,sel.tacs.slice(0,e.seq?2:1),sel.trap,sel.nb,S.vtDH);
  if(kq=='thieu'){const lt=luongThao(army,e);return toast(`Thiếu lương thảo: cần ${fw(lt.f,lt.w)}`)}
+ if(!S.dlTran){S.dlTran=1;dl('tran-1')}   // v0.17.2: lần đầu xuất quân
  sfx('ken');toast(`🚶 Xuất quân tới ${e.ic} ${e.n} — tới nơi sau ${fmtT(diXa(e))}`);marchOut(army);
  sel={i:-1,army:{},tacs:['thang','thang'],trap:''};save();ui();window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1161,7 +1250,7 @@ const thTxt=th=>[th.f?`${fmt(th.f)} 🍖`:'',th.w?`${fmt(th.w)} 💧`:'',th.gem?
 function vtKiem(){if(IM)return;let g=0;
  while(g++<40){const v=vtHienTai();if(!v||!v.xong())break;
   if(!S.vtCu&&!(S.vtBo||[]).includes(S.vt<VT.length?S.vt:-1)){const th=v.th;S.food+=th.f||0;S.water+=th.w||0;S.gem+=th.gem||0;sfx('ding');toast(`✅ Xong việc: ${v.t} · thưởng ${thTxt(th)}`)}
-  if(S.vt<VT.length)S.vt++;else S.vtE=null}
+  if(S.vt<VT.length){S.vt++;if(!S.vtCu)dl('viec-'+S.vt)}else S.vtE=null}   // v0.17.2: phễu người mới viec-1 … viec-11 (viec-11 = hạ trùm 1)
  if(S.vtCu){S.vtBo=VT.map((x,j)=>j>S.vt&&x.xong()?j:-1).filter(j=>j>=0)}   // ván cũ: việc đã làm từ trước thì không thưởng
  S.vtCu=0}
 function vtLam(){const v=vtHienTai();if(v){sfx('bam');v.lam()}}
@@ -1197,7 +1286,7 @@ function amBat(){
  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;let ac;try{ac=new C()}catch(e){return}AM.ac=ac;
  try{const o=ac.createBufferSource();o.buffer=ac.createBuffer(1,1,22050);o.connect(ac.destination);o.start(0)}catch(e){}   // "mồi" tiếng cho iOS
  if(ac.state!='running'){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}
- const comp=ac.createDynamicsCompressor();comp.connect(ac.destination);
+ const comp=ac.createDynamicsCompressor();comp.connect(ac.destination);AM.comp=comp;
  AM.mg=ac.createGain();AM.sg=ac.createGain();AM.mg.gain.value=0;AM.sg.gain.value=0;AM.mg.connect(comp);AM.sg.connect(comp);amVol();
  const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AM.noise=b;
  AM.next=ac.currentTime+.1;setInterval(amNhac,60)}
@@ -1271,9 +1360,12 @@ const tenTa=d=>S.ten?esc(S.ten):d;
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TEN_GOI=['Lá Xanh','Hạt Dẻ','Rễ Sâu','Sương Mai','Đá Đỏ','Cỏ May','Mật Vàng'];
 function moChao(){document.getElementById('chao').style.display='flex'}
-function batDau(){const v=(document.getElementById('tenChao').value||'').trim().slice(0,22);
- S.ten=v||'Đế chế '+TEN_GOI[Math.floor(Math.random()*TEN_GOI.length)];S.chaoXong=1;
- document.getElementById('chao').style.display='none';amBat();sfx('ding');save();ui();toast(`👑 ${esc(S.ten)} bắt đầu từ một ổ nhỏ!`)}
+// v0.17.2: tuDong = mở từ link có ?ref= (video kênh): bỏ màn chào, tự đặt tên (đổi trong ⚙️ Cài đặt)
+function batDau(tuDong){const v=tuDong?'':(document.getElementById('tenChao').value||'').trim().slice(0,22);
+ S.ten=v||'Đế chế '+TEN_GOI[Math.floor(Math.random()*TEN_GOI.length)];S.chaoXong=1;dl('vao-choi');
+ if(!MOI_VAO_DL){MOI_VAO_DL=1;addEventListener('pointerdown',()=>dl('cham-dau'),{once:true,capture:true})}
+ document.getElementById('chao').style.display='none';if(!tuDong){amBat();sfx('ding')}save();ui();toast(`👑 ${esc(S.ten)} bắt đầu từ một ổ nhỏ!${tuDong?' · đổi tên trong ⚙️':''}`)}
+let MOI_VAO_DL=0;
 function doiTen(){const v=(document.getElementById('tenMoi').value||'').trim().slice(0,22);if(!v)return toast('Chưa nhập tên');S.ten=v;save();sfx('bam');toast(`🏷️ Đổi tên: ${esc(v)}`)}
 function choiLai(b){if(b&&b.dataset&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Bấm lần nữa: xóa ván';setTimeout(()=>{delete b.dataset.ok;b.textContent='Chơi lại'},4000);return}
  S=moi();save();location.reload()}
@@ -1427,6 +1519,7 @@ function view(dt){let maxY=GYW+150;for(const r of S.rooms)maxY=Math.max(maxY,r.y
  if(SC.cam){const q=Math.min(1,dt*2.5);PX+=(SC.cam.x-PX)*q;if(PY!=null&&bot>vh)PY+=(SC.cam.y-PY)*q}
  PX=vw>=WW+60?WW/2:Math.max(vw/2-30,Math.min(WW+30-vw/2,PX));
  if(PY==null)PY=vh/2;PY=bot<=vh?vh/2:Math.max(vh/2,Math.min(bot-vh/2,PY));
+ if(QUAY&&bot<=vh)PY=H*.28/VS+GYW;   // quay: mặt đất ở 22% chiều cao, chừa trời cho chữ to
  VX=W/2-PX*VS;VY=H/2-PY*VS}
 function zoomBy(f){ZM*=f;SC.cam=null}
 function veTo(){SC.cam=null;PX=S.ent[0];PY=null;ZM=1}
@@ -1723,7 +1816,7 @@ function setupPhase(B,p){const l=B.r.log[p],k=B.k;B.ph=p;B.phT=0;B.tac=l.tac;B.s
  sfx('ken');B.banner=(B.r.log.length>1||B.e.seq?`Đợt ${p+1}: `:'')+TACS[l.tac];B.bannerT=1.8;
  if(p>0){B.shake=.45;if(B.cr)B.cr.hurt=.6}
 }
-function updBattle(dt){const B=SC.battle,k=B.k;dt*=S.tua>1?2:1;B.t+=dt;
+function updBattle(dt){const B=SC.battle,k=B.k;dt*=QUAY?QTOC:S.tua>1?2:1;B.t+=dt;
  if(B.rut){B.rutT+=dt;for(const a of B.ants){if(!a.alive){a.a=Math.max(0,a.a-dt*.4);continue}a.carry=0;mv(a,-80,a.y,230*k,dt)}for(const f of B.foes)if(f.alive&&f.vis)mv(f,f.hx,f.hy,60*k,dt);
   B.fx=B.fx.filter(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=f.g*dt;f.l-=dt;return f.l>0});if(B.bannerT>0)B.bannerT-=dt;B.shake=0;if(B.rutT>2.4)endBattle();return}
  B.phT+=dt;
@@ -1786,7 +1879,7 @@ function updBattle(dt){const B=SC.battle,k=B.k;dt*=S.tua>1?2:1;B.t+=dt;
  B.fx=B.fx.filter(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=f.g*dt;f.l-=dt;return f.l>0});
  B.shake=Math.max(0,B.shake-dt);B.flash=Math.max(0,B.flash-dt);
  if(B.bannerT>0)B.bannerT-=dt;
- if(B.phT>=B.PT){const l=B.r.log[B.ph];if(!B.kq&&!(l.ok&&B.ph+1<B.r.log.length)){B.kq=1;sfx(B.r.win?'thang':'thua')}
+ if(B.phT>=B.PT){const l=B.r.log[B.ph];if(!B.kq&&!(l.ok&&B.ph+1<B.r.log.length)){B.kq=1;sfx(B.r.win?'thang':'thua');if(QUAY)quayKet(B.r.win?'thang':'thua')}
   if(l.ok&&B.ph+1<B.r.log.length)setupPhase(B,B.ph+1);
   else if(B.phT>=B.PT+EPI)endBattle()}
 }
@@ -1794,7 +1887,8 @@ function nutTran(){const B=SC.battle,el=document.getElementById('tranNut');el.st
 function doiTua(){S.tua=S.tua>1?1:2;sfx('bam');nutTran();save()}
 function doiGocTran(){S.gocT=S.gocT=='tren'?'ngang':'tren';sfx('bam');save()}
 function rutTran(){const B=SC.battle;if(!B||!B.d||B.r.ap||B.rut||B.het)return;B.r.daXem=1;const ph=B.e.seq?2:1,q=Math.min(B.r.log.length/ph,(B.ph+Math.min(1,B.phT/B.PT))/ph);rutLui(B.d,q);B.rut=1;B.rutT=0;B.banner='🏳️ RÚT LUI!';B.bannerT=2;sfx('bam');for(const a of B.ants)if(a.alive)a.dieAt=-1;nutTran();save()}
-function endBattle(){const B=SC.battle;if(!B)return;SC.battle=null;B.r.daXem=1;if(B.d&&B.d.res===B.r&&!B.r.ap){ketTran(B.d);save()}nutTran();document.getElementById('zb').style.display='';showResult(B.r)}
+function endBattle(){const B=SC.battle;if(!B||QUAY)return;   // chế độ quay: giữ cảnh cuối (quân khiêng chiến lợi phẩm về)
+SC.battle=null;B.r.daXem=1;if(B.d&&B.d.res===B.r&&!B.r.ap){ketTran(B.d);save()}nutTran();document.getElementById('zb').style.display='';showResult(B.r)}
 // v0.11: trùm vẽ mượt — không dùng cx.filter mỗi khung (rất nặng trên điện thoại); nháy đỏ bằng lớp phủ trên canvas phụ
 const OFC=document.createElement('canvas'),OFX=OFC.getContext('2d');
 function veDo(c,ve,sz,st,fl){const m=c.getTransform(),sc=Math.min(4,Math.hypot(m.a,m.b)||1),hw=sz*1.7,px=Math.ceil(hw*2*sc);
@@ -1879,19 +1973,23 @@ function drawBattle(dt){updBattle(dt);const B=SC.battle;if(!B)return;
  if(L<1){cx.fillStyle=`rgba(5,8,30,${(1-L)*.3})`;cx.fillRect(0,0,W,H)}
  drawRain(gy,true)}
  const alive=B.ants.filter(a=>a.alive).length,fa=B.foes.filter(f=>f.alive).length;
- cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(0,0,W,30);cx.fillStyle='#ffd27a';cx.font='bold 14px system-ui';cx.textBaseline='middle';cx.textAlign='left';
+ if(QUAY)veQuayTran(B,alive,fa);else{cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(0,0,W,30);cx.fillStyle='#ffd27a';cx.font='bold 14px system-ui';cx.textBaseline='middle';cx.textAlign='left';
  cx.fillText(`⚔️ ${e.ic} ${e.n}`,10,15);cx.textAlign='right';cx.fillText(`🐜 ${alive}${B.m>1?'×'+B.m:''}${B.col?`  vs  ${e.ic} ${fa}`:''}`,W-10,15);
  {const ph=e.seq?2:1,q=Math.min(B.r.log.length/ph,(B.ph+Math.min(1,B.phT/B.PT))/ph),hp=B.rut?(B.r.hp??1):hpAt(B.r,q);   // v0.17: thanh máu địch
   cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(10,34,W-20,10);cx.fillStyle=hp>.5?'#e04a3a':hp>.2?'#ff8a3a':'#ffd23a';cx.fillRect(11,35,(W-22)*hp,8);
   cx.font='bold 11px system-ui';cx.textAlign='left';cx.fillStyle='#fff';cx.fillText(`❤️ ${e.n} ${Math.round(hp*100)}%`,12,54);
-  if(B.d&&!B.r.ap&&!B.rut&&B.t<6){cx.textAlign='left';cx.font='12px system-ui';cx.fillStyle='rgba(255,255,255,.9)';cx.fillText('Thấy thua thì bấm 🏳️ Rút lui để giữ quân',10,72)}}
- if(B.bannerT>0){cx.textAlign='center';cx.globalAlpha=Math.min(1,B.bannerT);cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,H*.2-22,W,44);cx.fillStyle='#fff';cx.font='bold 22px system-ui';cx.fillText(B.banner,W/2,H*.2);cx.globalAlpha=1}
- if(last){cx.textAlign='center';cx.font='bold 30px system-ui';cx.fillStyle=B.r.win?'#8fd18f':'#ff7a6b';cx.fillText(B.r.win?'🏆 THẮNG!':'💀 THUA',W/2,H*.2);
-  cx.font='13px system-ui';cx.fillStyle='#fff';cx.fillText(B.r.win?(c?'Kéo xác về tổ…':'Khiêng trứng về tổ…'):'Đàn kiến bị đánh tan…',W/2,H*.2+26)}
+  if(B.d&&!B.r.ap&&!B.rut&&B.t<6){cx.textAlign='left';cx.font='12px system-ui';cx.fillStyle='rgba(255,255,255,.9)';cx.fillText('Thấy thua thì bấm 🏳️ Rút lui để giữ quân',10,72)}}}
+ if(B.bannerT>0){cx.textAlign='center';cx.globalAlpha=Math.min(1,B.bannerT);cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,H*QY-22*QF,W,44*QF);cx.fillStyle='#fff';cx.font=`bold ${22*QF}px system-ui`;cx.fillText(B.banner,W/2,H*QY);cx.globalAlpha=1}
+ if(last&&QUAY){const st=B.r.win?(c?'Kéo xác về tổ…':'Khiêng trứng về tổ…'):'Đàn kiến bị đánh tan…';qChu(B.r.win?'🏆 THẮNG!':'💀 THUA',W/2,H*QY,30*QF,B.r.win?'#8fd18f':'#ff7a6b');qChu(st,W/2,H*QY+34*QF,13*QF,'#fff')}
+ else if(last){cx.textAlign='center';cx.font=`bold ${30*QF}px system-ui`;cx.fillStyle=B.r.win?'#8fd18f':'#ff7a6b';cx.fillText(B.r.win?'🏆 THẮNG!':'💀 THUA',W/2,H*QY);
+  cx.font=`${13*QF}px system-ui`;cx.fillStyle='#fff';cx.fillText(B.r.win?(c?'Kéo xác về tổ…':'Khiêng trứng về tổ…'):'Đàn kiến bị đánh tan…',W/2,H*QY+26*QF)}
  cx.textBaseline='alphabetic';cx.textAlign='center';
 }
-function resize(){if(!cv.clientWidth&&W)return;DPR=devicePixelRatio||1;W=cv.clientWidth||400;
- H=Math.max(260,Math.round((innerHeight||720)*.6));cv.style.height=H+'px';
+// v0.17.2: thanh địa chỉ co/giãn khi cuộn làm chiều cao đổi liên tục → chỉ đo lại khi đổi chiều ngang hoặc cao đổi trên 25% (cảnh tổ không giật, kiến không biến mất)
+let W0=0,H0=0;
+function resize(){if(!cv.clientWidth&&W)return;DPR=devicePixelRatio||1;const w=cv.clientWidth||400,vh=Math.round(QUAY?innerHeight:(window.visualViewport&&visualViewport.height)||innerHeight||720);
+ if(!QUAY&&W0&&w==W0&&Math.abs(vh-H0)<H0*.25)return;W0=w;H0=vh;W=w;
+ H=QUAY?vh:Math.max(260,Math.round(vh*.6));cv.style.height=H+'px';
  cv.width=W*DPR;cv.height=H*DPR;SC.wk=[];SC.ft={};SC.army=[]}
 addEventListener('resize',resize);resize();
 let lf=performance.now();
@@ -1903,7 +2001,7 @@ function frame(t){requestAnimationFrame(frame);if(t-lf<28)return;const dt=Math.m
  const tm=coBd&&dg&&!BD_TRAN;if(tm!=document.body.classList.contains('tranMo'))document.body.classList.toggle('tranMo',tm);
  const ng=coBd&&dg?(BD_TRAN?'⚔️ Xem trận':'🗺️ Bản đồ'):'';if(ng!=nutG){nutG=ng;const b=document.getElementById('nutGoc');b.textContent=ng;b.style.display=ng?'block':'none'}
  if(m&&t-lfD>100){lfD=t;bdDoan()}
- if(window.DUNG)return;if(!m)draw(dt);else if(SC.battle)updBattle(dt);else if(SC.raid)draw(dt)}   // DUNG: kiểm thử dừng hoạt cảnh để chụp
+ if(window.DUNG)return;if(QUAY&&QQ.chon&&!SC.battle){veChon(dt);return}if(!m)draw(QUAY&&QQ.canh=='tapkich'?dt*QTOC_R:dt);else if(SC.battle)updBattle(dt);else if(SC.raid)draw(dt);if(QUAY)veQuay()}   // DUNG: kiểm thử dừng hoạt cảnh để chụp
 requestAnimationFrame(frame);
 
 // ================= VÒNG LẶP =================
@@ -1913,10 +2011,11 @@ requestAnimationFrame(frame);
  const df=S.food-f0,dw=S.water-w0;
  openM(`<h3>👋 Chào mừng trở lại</h3><p>Bạn đi vắng ${fmtT(el)}.</p>${has('an3')?`<p>Nhờ <b>Đường mùi</b>, kiến vẫn đi làm: ${df>=0?'+':''}${fmt(df)} 🍖, ${dw>=0?'+':''}${fmt(dw)} 💧.</p>`:'<p class="small">Kiến chỉ ngồi trong hang khi bạn tắt game. Học <b>Đường mùi</b> (nhánh Kiếm ăn) để kiến vẫn đi kiếm ăn.</p>'}<p class="small">Việc đang học / đào hang vẫn chạy khi bạn đi vắng.</p>`);
 })();
-PX=S.ent[0];if(!S.ten&&!S.chaoXong)moChao();else hd('xem');S.hd.xem=1;for(const k of['chao','am','cho','dao','dem','mo','nang'])S.hd[k]=1;moTabKiem();   // v0.13: màn chào thay hộp chào; bỏ hộp nhạc / sức chứa
+PX=S.ent[0];if(QUAY){}else if(!S.ten&&!S.chaoXong){if(REF)batDau(1);else moChao()}else hd('xem');   // v0.17.2: link từ video (?ref=) vào thẳng tổ
+S.hd.xem=1;for(const k of['chao','am','cho','dao','dem','mo','nang'])S.hd[k]=1;moTabKiem();   // v0.13: màn chào thay hộp chào; bỏ hộp nhạc / sức chứa
 flush();
 let lastT=performance.now(),acc=0;
-setInterval(()=>{
+setInterval(()=>{if(QUAY)return;   // chế độ quay: dừng mô phỏng, không sự kiện, không lưu
  const nt=performance.now();let dt=(nt-lastT)/1000;lastT=nt;
  if(dt>600){for(let t=dt;t>0;t-=10)step(Math.min(10,t),1);dt=0}
  while(dt>0){const d=Math.min(5,dt);step(d);dt-=d}
@@ -1924,7 +2023,7 @@ setInterval(()=>{
  acc+=.25;capNhatNhanh();if(acc>=1){acc=0;if(!tayDang()&&document.getElementById('modal').style.display!='flex')ui()}
  save();dbGhi();
 },250);
-dbMo();
+if(!QUAY)dbMo();
 // ---- v0.12: toàn màn hình + nhắc khi mở trong trình duyệt của Facebook / Messenger / Instagram / Zalo
 const UA=navigator.userAgent||'',TRONG_KHUNG=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const DA_CAI=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
@@ -1932,9 +2031,108 @@ const IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform=='MacIntel'&&navigato
 function toanMan(){const d=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'})}catch(e){}}
 if(!DA_CAI&&!TRONG_KHUNG&&document.fullscreenEnabled&&!IOS)document.getElementById('fsb').style.display='';
 if(/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Zalo/i.test(UA)){document.getElementById('fbx').style.display='block';
- document.getElementById('fbt').textContent='Đang mở trong ứng dụng '+(/Zalo/i.test(UA)?'Zalo':/Instagram/i.test(UA)?'Instagram':'Facebook')+': ván chơi dễ bị mất và không toàn màn hình. Bấm ⋯ ở góc màn hình → "Mở bằng trình duyệt" ('+(IOS?'Safari':'Chrome')+').'}
-else if(IOS&&!DA_CAI&&!TRONG_KHUNG)hd('pwa');
+ document.getElementById('fbt').textContent='📱 Bấm ⋯ → "Mở bằng trình duyệt" để giữ ván + toàn màn hình'}   // v0.17.2: gọn 1 dòng
+else if(IOS&&!DA_CAI&&!TRONG_KHUNG&&!QUAY){const t0=Date.now(),hen=setInterval(()=>{if(S.won.length||Date.now()-t0>180000){clearInterval(hen);hd('pwa')}},5000)}   // v0.17.2: hộp Thêm vào MH chính dời tới sau trận thắng đầu / 3 phút chơi
 ui();
+
+// ================= CHẾ ĐỘ QUAY VIDEO (kênh Little Family Studio, v0.17.2) =================
+// index.html?quay=1&canh=trum|tapkich|chonquan — chỉ còn canvas phủ kín khung, chữ to vẽ trên canvas, không đếm, không lưu, không đụng ván thật.
+// toc: trận mặc định ×3, tapkich mặc định ×1,4. Tham số: dich=<id loài> (trum: mặc định cap 🦂; chonquan: ret 🪱; tapkich: lua 🔥) · ket=thang|thua (trận) · sau=0..3 (tapkich: 0 giữ được cửa,
+//  1 cướp kho, 2 phá trứng, 3 đánh tới kiến chúa; mặc định 2) · goc=ngang|tren (góc nhìn trận) · toc=2.5 (tốc độ trận, 0.5–4) · nhac=0 (tắt nhạc nền)
+//  · doi=1 (dựng cảnh rồi đứng chờ DD.quayChay(), cho công cụ quay). Kết quả: DD.quayKQ() → {ket:'thang'|'thua', tKet:giây, canh, dich}.
+const QTOC_R=Math.max(.5,Math.min(3,+QT.get('toc')||1.4));   // tapkich: tốc độ cả cảnh tổ (mặc định ×1,4)
+const QQ={ket:null,tKet:0,t0:0,chay:false,canh:'',e:null,chon:null,r:null};
+function quayKet(k){if(QQ.ket||!QQ.chay)return;QQ.ket=k;QQ.tKet=+((performance.now()-QQ.t0)/1000).toFixed(2)}
+function quayTo(cap,an,won){S=moi();S.nest=cap;Object.assign(S.ants,an);S.won=ENEMIES.slice(0,won).map(e=>e.id);
+ S.chaoXong=1;S.yen=S.yenGac=1;S.vt=99;S.tabMo={tc:1,kn:1};S.cv=1;S.ep='nang';S.clock=3/12*SANG;   // ngày 1, 9 giờ sáng, nắng
+ ensureRooms();thuDoi();xepCua();S.gac={linh:Math.round((an.linh||0)*.3)};EV=[];SC.wk=[];SC.ft={};SC.army=[];PX=S.ent[0];PY=null}
+function quayQuan(e){const b=[60,160,380,720,1100][e.z]*(e.boss?1.4:1),a={linh:Math.round(b*.5),ham:Math.round(b*.16)};
+ if(e.z>=1){a.axit=Math.round(b*.12);a.bay=Math.round(b*.1)}if(e.z>=3)a.to=Math.round(b*.03);if(e.id=='tete')a.hb=Math.round(b*.06);
+ if(FLY[e.id]||e.id=='ga')a.bay=Math.max(a.bay||0,Math.round(b*.14));return a}
+function quayVt(e){const t=e.seq||[e.weak];return{linh:t.includes('vay')||(DD_CUA[e.id]||[]).includes('nhanh')?'canh':'dau'}}
+// kết quả trận dựng sẵn: thắng sát nút (mất ~55% quân) hoặc thua sát nút (địch còn ít máu)
+function quayKetQua(e,army,vt,ket){const tacs=e.seq?e.seq.slice():[e.weak],ph=tacs.length,back={...army},lost={},log=[];for(const k in army)lost[k]=0;
+ for(let p=0;p<ph;p++){const cuoi=p==ph-1,ok=ket=='thang'||!cuoi,fr=!ok?1:cuoi?.42:.22,pl={};
+  for(const k in back){const l=Math.round(back[k]*fr);back[k]-=l;lost[k]+=l;pl[k]=l}
+  log.push({tac:tacs[p],ok,ratio:ok?1.06:.8,dung:true,lost:pl})}
+ return{e,win:ket=='thang',lost,log,back,army0:{...army},vt:{...vt},hp0:1}}
+function quayDanh(){const e=QQ.e,army=quayQuan(e),vt=quayVt(e);QQ.r=quayKetQua(e,army,vt,QT.get('ket')==='thua'?'thua':'thang');startBattle(QQ.r,army,e.trap||'')}
+function quayDung(){document.body.classList.add('quay');resize();
+ const canh=['trum','tapkich','chonquan'].includes(QT.get('canh'))?QT.get('canh'):'trum';QQ.canh=canh;
+ const e=EBY[QT.get('dich')]||EBY[{trum:'cap',tapkich:'lua',chonquan:'ret'}[canh]];QQ.e=e;
+ if(QT.get('nhac')==='0')AM.cf.nhac=0;
+ if(canh=='tapkich')quayTo(9,{tho:70,linh:46,ham:12,axit:8},5);
+ else quayTo(Math.min(17,3+e.z*3),{tho:40+e.z*20,linh:30+e.z*15},Math.max(0,e.i));
+ S.gocT=QT.get('goc')==='tren'?'tren':'ngang';
+ if(canh=='tapkich'){let maxY=GYW+150;for(const r of S.rooms)maxY=Math.max(maxY,r.y);const bot=maxY+38;ZM=Math.min(2.6,H/bot*.8/Math.min(W/460,H/bot))}   // phóng to cho tổ đầy khung dọc
+ window.DD={quayChay,quayKQ:()=>({ket:QQ.ket,tKet:QQ.tKet,canh:QQ.canh,dich:QQ.e.id}),quayAm,S:()=>S};
+ if(QT.get('doi')!=='1')setTimeout(quayChay,400)}
+function quayChay(){if(QQ.chay)return{canh:QQ.canh,dich:QQ.e.id};QQ.chay=true;QQ.t0=performance.now();amBat();
+ if(QQ.canh=='trum')quayDanh();
+ else if(QQ.canh=='chonquan'){const army=quayQuan(QQ.e),ks=Object.keys(army).slice(0,4),a={};ks.forEach(k=>a[k]=army[k]);QQ.chon={t:0,army:a,ks,tap:-1,tacs:QQ.e.seq||[QQ.e.weak]}}
+ else{const e=QQ.e,sau=Math.max(0,Math.min(3,+(QT.get('sau')??2)|0)),k=S.ent.length>1?1:0;
+  const r=xamNhap(e,1e9,'tk',k,true);r.depth=sau;r.ok=sau==0?1:0;r.hurt=sau==3?1:0;QQ.r=r;
+  startRaid(r,()=>quayKet(r.ok?'thang':'thua'))}
+ return{canh:QQ.canh,dich:QQ.e.id}}
+function quayAm(){amBat();if(!AM.ac||!AM.comp)return null;if(!AM.dst){AM.dst=AM.ac.createMediaStreamDestination();AM.comp.connect(AM.dst)}return AM.dst.stream}
+// chữ to có viền (đọc rõ trên video điện thoại)
+function qChu(t,x,y,px,mau,can='center'){cx.font=`900 ${px}px system-ui`;cx.textAlign=can;cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=px*.18;cx.strokeStyle='rgba(0,0,0,.75)';cx.strokeText(t,x,y);cx.fillStyle=mau;cx.fillText(t,x,y)}
+function qHop(x,y,w,h,r,nen,vien){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath();if(nen){cx.fillStyle=nen;cx.fill()}if(vien){cx.strokeStyle=vien;cx.lineWidth=3;cx.stroke()}}
+// thanh trên cùng khi quay trận: tên địch to, thanh máu rộng, quân số hai bên (đặt dưới vùng chữ của TikTok)
+function veQuayTran(B,alive,fa){const e=B.e,y0=H*.075,h=H*.13,s=W/540;
+ cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(0,y0,W,h);
+ qChu(`${e.boss?'👑 TRÙM ':'⚔️ '}${e.ic} ${e.n.toUpperCase()}`,W/2,y0+h*.24,34*s,'#ffd23f');
+ const ph=e.seq?2:1,q=Math.min(B.r.log.length/ph,(B.ph+Math.min(1,B.phT/B.PT))/ph),hp=hpAt(B.r,q),bx=24*s,bw=W-48*s,by=y0+h*.48,bh=20*s;
+ qHop(bx,by,bw,bh,bh/2,'rgba(0,0,0,.6)');if(hp>0)qHop(bx+2,by+2,Math.max(bh,(bw-4)*hp),bh-4,(bh-4)/2,hp>.5?'#e04a3a':hp>.2?'#ff8a3a':'#ffd23a');
+ qChu(`❤️ ${Math.round(hp*100)}%`,W/2,by+bh/2,16*s,'#fff');
+ qChu(`🐜 ${fmt(alive*B.m)}`,bx,y0+h*.86,24*s,'#fff','left');if(B.col)qChu(`${e.ic} ${fa}`,bx+bw,y0+h*.86,24*s,'#fff','right')}
+// chữ to cho cảnh tổ bị đánh úp
+const QUAY_SAU=['🛡️ GIỮ ĐƯỢC TỔ!','💰 BỊ CƯỚP KHO!','🥚 MẤT TRỨNG!','👑 KIẾN CHÚA BỊ THƯƠNG!'];
+function veQuay(){if(QQ.canh!='tapkich'||!QQ.chay)return;const R=SC.raid,s=W/540,t=(performance.now()-QQ.t0)/1000,e=QQ.e;
+ cx.setTransform(DPR,0,0,DPR,0,0);
+ if(!QQ.ket){const nh=1+.06*Math.abs(Math.sin(t*5));cx.fillStyle='rgba(120,0,0,.45)';cx.fillRect(0,H*.075,W,H*.12);
+  qChu('⚠️ TỔ BỊ ĐÁNH ÚP!',W/2,H*.115,40*s*nh,'#ff5a4a');qChu(`${e.ic} ${e.n} tràn vào cửa hang`,W/2,H*.165,22*s,'#fff');
+  if(R&&R.txtT>0)qChu(R.txt,W/2,H*.27,36*s,'#ffd23f')}
+ else{const a=Math.min(1,(t-QQ.tKet)*3);cx.globalAlpha=a;cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(0,H*.22,W,H*.12);
+  qChu(QUAY_SAU[QQ.r.depth],W/2,H*.28,(QQ.r.depth==3?30:38)*s,QQ.r.ok?'#8fd18f':'#ff7a6b');cx.globalAlpha=1}}
+// màn chọn quân vẽ trên canvas (màn thật là HTML, công cụ quay chỉ ghi được canvas): ngón tay bấm + từng loài, chọn chiến thuật, Xuất quân
+function veChon(dt){const C=QQ.chon,e=QQ.e,s=W/540,t=(performance.now()-QQ.t0)/1000,n=C.ks.length,tR=.8+n*1.1,nt=C.tacs.length,tG=tR+.35+nt*.55+.5,tDi=tG+.5;
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#2b1d12';cx.fillRect(0,0,W,H);
+ qChu('⚔️ CHỌN QUÂN ĐI ĐÁNH',W/2,H*.11,36*s,'#ffd27a');
+ // thẻ địch
+ const ey=H*.15,eh=H*.15;qHop(18*s,ey,W-36*s,eh,16*s,e.boss?'#47291c':'#3d2a1a');cx.fillStyle=e.boss?'#e0563f':'#8b5a2b';cx.fillRect(18*s,ey+10*s,6*s,eh-20*s);
+ cx.font=`${74*s}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(e.ic,80*s,ey+eh/2);
+ qChu(`${e.boss?'👑 ':''}${e.n}`,140*s,ey+eh*.25,30*s,'#fff','left');
+ cx.font=`${19*s}px system-ui`;cx.fillStyle='#e8d6bd';cx.textAlign='left';const ws=e.hint.split(' ');let dong='',yy=ey+eh*.55;
+ for(const w of ws){if(cx.measureText(dong+w).width>W-180*s){cx.fillText(dong,140*s,yy);dong='';yy+=24*s;if(yy>ey+eh-8*s)break}dong+=w+' '}if(yy<=ey+eh-8*s)cx.fillText(dong,140*s,yy);
+ // từng loài: số tăng dần, ngón tay bấm ＋
+ let fx=W*.8,fy=H*.9,tap=0;const ry0=H*.32,rh=H*.088;let tong=0;
+ C.ks.forEach((k,i)=>{const y=ry0+i*(rh+8*s),a=.8+i*1.1,q=Math.max(0,Math.min(1,(t-a)/.9)),v=Math.round(C.army[k]*q*q*(3-2*q));tong+=v;
+  qHop(18*s,y,W-36*s,rh,14*s,'#3d2a1a',q>0&&q<1?'#ffd27a':null);
+  cx.font=`${40*s}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText(ANTS[k].ic,60*s,y+rh/2);
+  qChu(ANTS[k].n,96*s,y+rh/2,24*s,'#f3e6d3','left');
+  const bx=W-70*s,by=y+rh/2;qHop(bx-24*s,by-24*s,48*s,48*s,10*s,'#c98a2e');qChu('＋',bx,by,30*s,'#1d130b');qHop(W-230*s,by-24*s,48*s,48*s,10*s,'#5a3d22');qChu('−',W-206*s,by,30*s,'#fff');
+  qChu(fmt(v),W-138*s,by,30*s,'#fff');
+  if(t>=a-.35&&t<a+.9){fx=bx;fy=by;tap=q>0&&q<1?1:0}});
+ // chiến thuật (trùm: 2 đợt)
+ const ty=ry0+n*(rh+8*s)+18*s;qChu(nt>1?'Chiến thuật (trùm đánh 2 đợt)':'Chiến thuật',W/2,ty+6*s,22*s,'#c9b39a');
+ for(let p=0;p<nt;p++){const yb=ty+30*s+p*64*s,chon=t>=tR+.35+p*.55;['thang','vay','len'].forEach((tc,j)=>{const bw=(W-60*s)/3,x=18*s+j*(bw+12*s),on=chon&&tc==C.tacs[p];
+   qHop(x,yb,bw,52*s,12*s,'#2b1d12',on?'#ffd27a':'#5a3d22');qChu((nt>1?`${p+1}: `:'')+TACS[tc],x+bw/2,yb+26*s,(nt>1?17:19)*s,on?'#ffd27a':'#f3e6d3');
+   if(on&&t<tR+.35+p*.55+.5){fx=x+bw/2;fy=yb+26*s;tap=1}});
+  if(chon&&C.tap<100+p){C.tap=100+p;sfx('bam')}}
+ // nút Xuất quân
+ const gy=H*.86,nhan=t>=tDi&&t<tDi+.25?.94:1;cx.save();cx.translate(W/2,gy);cx.scale(nhan,nhan);qHop(-W*.42,-38*s,W*.84,76*s,20*s,'#c98a2e','#ffd27a');qChu(`⚔️ XUẤT QUÂN · 🐜 ${fmt(tong)}`,0,0,30*s,'#1d130b');cx.restore();
+ if(t>=tG){fx=W/2;fy=gy;tap=t>=tDi?1:0}
+ // ngón tay
+ const cy0=Math.floor(t/.18);if(tap&&cy0!=C.tap&&C.tap<100){C.tap=cy0;sfx('bam')}
+ C.fx=C.fx==null?fx:C.fx+(fx-C.fx)*Math.min(1,dt*10);C.fy=C.fy==null?fy:C.fy+(fy-C.fy)*Math.min(1,dt*10);
+ if(tap){const g=(t%.18)/.18;cx.strokeStyle=`rgba(255,255,255,${.8*(1-g)})`;cx.lineWidth=4*s;cx.beginPath();cx.arc(C.fx,C.fy,(14+g*26)*s,0,Math.PI*2);cx.stroke()}
+ cx.font=`${54*s}px serif`;cx.textAlign='center';cx.textBaseline='top';cx.fillText('👆',C.fx+6*s,C.fy-4*s);
+ if(t>=tDi&&!C.di){C.di=1;C.tap=999;sfx('ken')}
+ if(t>=tDi+.6){cx.fillStyle=`rgba(255,240,200,${Math.min(1,(t-tDi-.6)/.3)})`;cx.fillRect(0,0,W,H)}
+ if(t>=tDi+.9){QQ.chon=null;quayDanh()}}
+if(QUAY)quayDung();
+
 
 // ================= KIỂM THỬ (KV) =================
 window.KV={
