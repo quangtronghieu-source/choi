@@ -2,11 +2,20 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1f2a30">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Outrun Woofs">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Outrun%20the%20Woofs%22%2C%22short_name%22%3A%22Outrun%20Woofs%22%2C%22display%22%3A%22fullscreen%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%231f2a30%22%2C%22theme_color%22%3A%22%231f2a30%22%7D">
 <title>Outrun the Woofs</title>
 <meta name="claude:search" content="Outrun the Woofs is a top-down arcade chase game where a kid runs from dogs around a colorful town for 45 seconds per level, across 50 levels with pitbulls and manholes to hide in. Drag anywhere to steer with a floating joystick, dodge lunges, slip dogs on banana peels, and use bones, shoes and spray. Lives refill over time, an easy break level shows up every 8–10 levels, and each cleared level shows a close-up of the kid. Vertical mobile layout, cheerful cartoon shapes, upbeat chiptune music, Vietnamese and English.">
 <style>
 html,body{margin:0;height:100%;background:#1f2a30;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
-#khung{position:fixed;inset:0;overflow:hidden;background:#1f2a30}
+#khung{position:fixed;left:0;right:0;top:0;height:100%;height:100dvh;overflow:hidden;background:#1f2a30}
+#khung::before,#khung::after{content:"";position:absolute;left:0;right:0;height:22px;pointer-events:none;z-index:1}
+#khung::before{top:0;background:linear-gradient(#1f2a30,rgba(31,42,48,0))}#khung::after{bottom:0;background:linear-gradient(rgba(31,42,48,0),#1f2a30)}
+body.quay #khung::before,body.quay #khung::after{display:none}
+#hud{z-index:2}
+#nutTMH.chu{background:#ffd23f;color:#2b2f36;font-weight:900;box-shadow:0 2px 0 #c79a00;padding:0 10px}
+.goiY{font-size:14px;font-weight:700;background:rgba(255,210,63,.18);border:1px solid rgba(255,210,63,.5);color:#ffe27a;padding:8px 12px;border-radius:12px;max-width:320px}
 canvas{display:block;width:100%;height:100%}
 #hud{position:absolute;left:0;right:0;top:0;display:none;justify-content:space-between;align-items:flex-start;padding:calc(8px + env(safe-area-inset-top)) 24px 0;pointer-events:none;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.5)}
 .cot{display:flex;flex-direction:column;gap:5px;min-width:112px}
@@ -19,7 +28,7 @@ canvas{display:block;width:100%;height:100%}
 @keyframes dap{to{transform:scale(1.13)}}
 .hang{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .nutNho{pointer-events:auto;border:0;background:rgba(0,0,0,.42);color:#fff;font:700 16px system-ui,sans-serif;min-width:36px;height:36px;border-radius:10px;cursor:pointer;padding:0 8px}
-.lop{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(14,20,26,.78);color:#fff;text-align:center;padding:24px;overflow:auto;box-sizing:border-box}
+.lop{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(14,20,26,.78);color:#fff;text-align:center;padding:24px;overflow:auto;box-sizing:border-box}
 #lopMenu{background:linear-gradient(rgba(14,20,26,.45),rgba(14,20,26,.8))}
 #lopHD{background:rgba(14,20,26,.55)}
 .lop h1{font-size:54px;margin:0;line-height:.95;color:#ffd23f;text-shadow:0 4px 0 #b9770e,0 8px 18px rgba(0,0,0,.5);letter-spacing:1px}
@@ -50,6 +59,14 @@ ol#dsKyLuc li.moi{background:rgba(255,210,63,.3)}
 ol#dsKyLuc li span:last-child{opacity:.6;font-weight:500}
 .goi{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;width:100%;max-width:320px;box-sizing:border-box;font-size:19px;font-weight:800}
 .goi .nut{min-width:0;font-size:15px;padding:9px 14px}
+ol#dsTop{margin:0;padding:0;list-style:none;width:100%;max-width:340px;display:flex;flex-direction:column;gap:5px}
+ol#dsTop li{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.1);border-radius:10px;padding:7px 12px;font-weight:700;font-size:15px;text-align:left}
+ol#dsTop li.toi{background:rgba(255,210,63,.35);outline:2px solid #ffd23f}
+ol#dsTop li.cach{background:none;justify-content:center;padding:0;opacity:.6}
+ol#dsTop li span:last-child{opacity:.75;font-weight:600;white-space:nowrap}
+.hangTuan{font-size:17px;background:rgba(122,211,255,.2)}
+.thach{font-size:19px!important;font-weight:800;color:#ffd23f;max-width:340px!important}
+.nut.to{font-size:24px;padding:16px 30px;min-width:260px}
 #shopBao{min-height:20px;color:#9ff0b0;font-weight:700}
 body.quay #hud,body.quay .lop{display:none!important}
 #baoCao{position:absolute;inset:0;display:none;overflow:auto;background:#111;color:#cfe;font:12px/1.4 monospace;padding:12px;white-space:pre-wrap;margin:0;z-index:9}
@@ -97,19 +114,20 @@ canvas{touch-action:none}
   <p data-t="moTa"></p>
   <div class="so" id="mangMenu"></div>
   <button class="nut" id="nutChoi"></button>
-  <div class="hang"><button class="nut phu be" id="nutKyLuc" data-t="kyLuc"></button><button class="nut kc be" id="nutShop" data-t="cuaHang"></button></div>
+  <div class="hang"><button class="nut kc be" id="nutTop" data-t="topTuan"></button><button class="nut phu be" id="nutKyLuc" data-t="kyLuc"></button><button class="nut kc be" id="nutShop" data-t="cuaHang"></button></div>
   <button class="nut phu be" id="nutHD" data-t="xemLaiHD"></button>
   <div class="hang"><button class="nut phu be nutNhac"></button><button class="nut phu be nutTieng"></button></div>
   <div class="hang"><div class="so" id="kcMenu"></div><div class="so" id="totMenu"></div></div>
   <div class="so" id="amGoiY" style="display:none"></div>
   <div id="phienBan"></div>
 </div>
-<div class="lop" id="lopQua"><canvas id="quaHinh" width="220" height="220"></canvas><h2 id="quaTieuDe"></h2><p id="quaChu"></p><div class="so" id="quaKC"></div><button class="nut" id="nutTiep"></button></div>
-<div class="lop" id="lopBiBat"><h2 data-t="biBat"></h2><div class="timTo" id="bbTim"></div><p id="bbChu"></p><button class="nut" id="nutLai"></button></div>
+<div class="lop" id="lopQua"><canvas id="quaHinh" width="220" height="220"></canvas><h2 id="quaTieuDe"></h2><p id="quaChu"></p><div class="so" id="quaKC"></div><button class="nut" id="nutTiep"></button><div class="goiY" id="goiYTMH" style="display:none"></div></div>
+<div class="lop" id="lopBiBat"><h2 data-t="biBat"></h2><div class="timTo" id="bbTim"></div><p id="bbChu"></p><div class="so hangTuan" id="bbHang"></div><p class="thach" id="bbThach"></p><button class="nut to" id="nutLai"></button></div>
 <div class="lop" id="lopQC"><h2 data-t="qc"></h2><p data-t="qcChu"></p><h1 id="qcDem">30</h1><button class="nut phu" id="nutBoQuaQC" data-t="qcBoQua"></button></div>
 <div class="lop" id="lopHet"><h2 id="hetTieuDe"></h2><p id="hetChu"></p><div class="so" id="hetMoi"></div>
   <div class="so" id="hetMang"></div>
   <button class="nut" id="nutLai1"></button><button class="nut qc" id="nutQC"></button><button class="nut kc" id="nutDoiKC"></button><button class="nut kc" id="nutDoiKC3"></button><button class="nut phu" id="nutVeMenu1" data-t="veMenu"></button></div>
+<div class="lop" id="lopTop"><h2 data-t="topTieuDe"></h2><p id="topLamMoi"></p><ol id="dsTop"></ol><div class="so" id="topTen"></div><div class="hang"><button class="nut phu be" id="nutDoiTen" data-t="doiTen"></button><button class="nut be" id="nutDongTop" data-t="dong"></button></div></div>
 <div class="lop" id="lopKyLuc"><h2 data-t="kyLucTieuDe"></h2><ol id="dsKyLuc"></ol><button class="nut phu" id="nutDongKL" data-t="dong"></button></div>
 <div class="lop" id="lopShop"><h2 data-t="cuaHangTieuDe"></h2><p data-t="shopChu"></p><div class="so" id="kcShop"></div><div id="dsGoi" style="display:flex;flex-direction:column;gap:8px;align-items:center;width:100%"></div><div id="shopBao"></div><button class="nut phu" id="nutDongShop" data-t="dong"></button></div>
 <div class="lop" id="lopHD"><div class="the"><canvas id="hdHinh" width="260" height="140"></canvas><h3 id="hdTieuDe"></h3><p id="hdChu"></p><div id="hdCham"></div><button class="nut" id="nutHDTiep"></button></div></div>
@@ -212,7 +230,7 @@ B.doLuong=D;
 </script>
 <script>
 {
-const PHIEN_BAN='v0.7';
+const PHIEN_BAN='v0.8';
 BC.ten('doggo');BC.N={get ngu(){return ngu}};
 const MA_GOATCOUNTER='hieu-games';   // mã trang GoatCounter (anh Hiếu tạo), để trống = không đếm
 // Chế độ quay video cho kênh (?quay=1&man=35…): ẩn nút, chữ to, bot tự chơi, không đếm, không lưu, không trừ mạng
@@ -323,6 +341,31 @@ en:{moTa:'Dogs everywhere! Touch and drag anywhere to run. Survive <b>45 seconds
  khu_congvien:'Park',khu_song:'Riverside',khu_truong:'Schoolyard',khu_pho:'Downtown',khu_bien:'Beach',khu_cho:'Market',khu_congtruong:'Construction site',khu_vongxuyen:'Roundabout',
  khu_daiLo:'Boulevard',khu_quangTruong:'Plaza',khu_congVienLon:'Big park',khu_kenh:'Canal',khu_phoDem:'Night street',khu_choDem:'Night market',khu_bienMua:'Rainy beach',khu_hemNho:'Back alley',khu_congVienMua:'Rainy park',khu_benSong:'River dock',khu_truongToi:'School at night',khu_phoHangRong:'Vendor street',khu_bienDem:'Night beach',khu_choChuoi:'Banana market',khu_congTruongMua:'Rainy building site',khu_vongXuyenDem:'Night roundabout',khu_congVienHenHo:'Sweetheart park',khu_songMuaLu:'Monsoon river',khu_phoTanTam:'Rush hour street',khu_truongMua:'Rainy schoolyard',khu_bienDongNguoi:'Crowded beach',khu_choDemMua:'Rainy night market',khu_congTruongDem:'Building site at night',khu_vongXuyenMua:'Rainy roundabout',khu_kenhDem:'Canal at night',khu_phoBao:'Stormy street',khu_phoCongNgam:'Sewer street',khu_congVienDem:'Park at night',khu_choSang:'Morning market',khu_bienBao:'Stormy beach',khu_truongRaChoi:'Recess',khu_vongXuyenTanTam:'Roundabout rush hour',khu_songLeHoi:'River festival',khu_congTruongBuaBon:'Messy building site',khu_phoCo:'Old quarter',khu_congVienBao:'Park in a storm',khu_choTet:'Lunar New Year market',khu_truongBao:'Stormy school night',khu_bienChieu:'Sunset beach',khu_vongXuyenBao:'Roundabout in a storm',khu_kenhNuocLen:'Rising canal',khu_thanhPhoDem:'City by night',troiLen:'Pop up!',chamBatTieng:'🔇 No sound yet — tap here to turn it on',xuongCong:'Into the sewer!',
  diNho:'Free ride!',biDa:'Kicked off!',du3Sao:'All 3 stars! +2 💎',choCaiGian:'She is angry!',nhac:'🎵 Music: {0}',tieng:'🔊 Sound: {0}',bat:'On',tat:'Off',nguoiBan:'Stop right there!',gau:'Woof woof!',choiMan:'Play · Level {0}',hetMangCho:'Lives refill: +1 ❤️ in <b>{0}</b>',choiTiep:'Continue level {0} ▶',xemQC2:'📺 Watch an ad +1 ❤️ ({0} left today)',qcHetLuot:'📺 No more ads today',doiKC1:'💎 Trade 5 💎 for +1 ❤️ (have {0})',doiKC3:'💎 Trade 12 💎 to refill 3 ❤️',thieuKC:'💎 Not enough diamonds (have {0})',dayMang:'❤️ Lives full — let us go!',manDe:'Easy level — catch your breath!',choiLai1:'Play again from level 1'}};
+// v0.8: toàn màn hình, hướng dẫn nhanh màn 1, bảng "Top 1 tuần này là ai?" + câu thách khi bị bắt
+Object.assign(NGU.vi,{toanMH:'Toàn màn hình',
+ goiYTMHios:'💡 Muốn chơi <b>toàn màn hình</b>? Bấm <b>⋯</b> góc trên → <b>Mở bằng trình duyệt</b>, rồi <b>Chia sẻ → Thêm vào MH chính</b>.',
+ goiYTMHand:'💡 Muốn chơi <b>toàn màn hình</b>? Bấm <b>⋮</b> góc trên → <b>Mở bằng trình duyệt</b>, rồi bấm nút vàng <b>⛶ Toàn màn hình</b>.',
+ keoDeChay:'Đè ngón và kéo để chạy',song45:'Sống sót 45 giây là qua màn!',phimDeChay:'(máy tính: WASD / mũi tên)',
+ tipCho:'Chó tới! Kéo ngón để chạy tránh!',tipLao:'Dấu ❗ = chó sắp lao — né sang ngang!',tipChuoi:'Vỏ chuối trơn — dụ chó dẫm vào!',
+ topTuan:'🏆 Top tuần',topTieuDe:'🏆 Top 1 tuần này là ai?',topLamMoi:'Bảng làm mới sau {0} ngày',topLamMoiNay:'Bảng làm mới vào thứ Hai',
+ tenBan:'Tên bạn: <b>{0}</b>',doiTen:'🎲 Đổi tên',ban:'bạn',topChuaCo:'Chơi một ván để lên bảng nào!',
+ hangTuan:'Bạn đang hạng <b>{0}</b> tuần này',diemTuan:'{0} · {1} giây',
+ th1:'Bạn đang là Top 1 tuần! Giữ ngôi đi, {0} đang bám sát.',thMoi10:'Kỷ lục tuần mới! Top 10 chỉ còn cách {0} màn.',thMoi1:'Kỷ lục tuần mới! Top 1 chỉ còn cách {0} màn.',
+ thMoiSat:'Kỷ lục tuần mới! Chỉ còn chút xíu nữa là vượt {0}!',thGan:'Chỉ còn {0} giây nữa thôi! Thử lại là qua!',thVuot:'Sống thêm {0} giây là vượt {1} (hạng {2})!',
+ thSom:'Lũ chó cười bạn kìa 🐶 {0}',thChung:'Top 1 tuần này mới tới màn {0} — bạn làm được!',
+ meo:['Lần này chạy vòng qua nhà xem!','Thấy dấu ❗ thì né sang ngang!','Dụ chó dẫm vỏ chuối!','Đừng chạy vào góc cụt!']});
+Object.assign(NGU.en,{toanMH:'Full screen',
+ goiYTMHios:'💡 Want <b>full screen</b>? Tap <b>⋯</b> at the top → <b>Open in browser</b>, then <b>Share → Add to Home Screen</b>.',
+ goiYTMHand:'💡 Want <b>full screen</b>? Tap <b>⋮</b> at the top → <b>Open in browser</b>, then tap the yellow <b>⛶ Full screen</b> button.',
+ keoDeChay:'Touch and drag to run',song45:'Survive 45 seconds to clear the level!',phimDeChay:'(PC: WASD / arrow keys)',
+ tipCho:'Dogs! Drag to run away!',tipLao:'❗ = the dog is about to lunge — dodge sideways!',tipChuoi:'Banana peels are slippery — lure dogs onto them!',
+ topTuan:'🏆 Weekly top',topTieuDe:"🏆 Who's #1 this week?",topLamMoi:'New board in {0} days',topLamMoiNay:'New board on Monday',
+ tenBan:'Your name: <b>{0}</b>',doiTen:'🎲 New name',ban:'you',topChuaCo:'Play a round to get on the board!',
+ hangTuan:'You are <b>#{0}</b> this week',diemTuan:'{0} · {1} s',
+ th1:'You are #1 this week! Hold on — {0} is right behind you.',thMoi10:'New weekly best! Top 10 is just {0} levels away.',thMoi1:'New weekly best! #1 is just {0} levels away.',
+ thMoiSat:'New weekly best! You are this close to passing {0}!',thGan:'Only {0} seconds to go! Try again and you have it!',thVuot:'Survive {0} more seconds to pass {1} (#{2})!',
+ thSom:'The dogs are laughing at you 🐶 {0}',thChung:'This week\'s #1 only reached level {0} — you can do it!',
+ meo:['Try running around a house this time!','See a ❗? Dodge sideways!','Lure the dogs onto a banana peel!','Do not run into a dead end!']});
 let ngu=doc('ngu',null)||(/^vi/i.test(navigator.language||'')?'vi':'en');
 function t(k,...a){const s=NGU[ngu][k]??NGU.vi[k]??k;return String(s).replace(/\{(\d)\}/g,(_,i)=>a[i])}
 const tenKhu=k=>t('khu_'+(k||MAN[S.man-1].ten));
@@ -859,27 +902,30 @@ function tinhLuong(){
 // ---------- Điều khiển ----------
 const can={on:false,id:null,bx:0,by:0,x:0,y:0};
 const phim={};
-addEventListener('keydown',e=>{phim[e.key.toLowerCase()]=1;if(e.key==='Escape'&&S.che==='choi'&&!QUAY)doiChe('dung')});
+addEventListener('keydown',e=>{phim[e.key.toLowerCase()]=1;if(S.choCham&&S.che==='choi'&&/^(w|a|s|d|arrow)/i.test(e.key))batDongHo();if(e.key==='Escape'&&S.che==='choi'&&!QUAY)doiChe('dung')});
 addEventListener('keyup',e=>{phim[e.key.toLowerCase()]=0});
 function toaDo(e){const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
 cv.addEventListener('pointerdown',e=>{
   if(S.che!=='choi'||can.on)return;
+  if(S.choCham)batDongHo();
   const p=toaDo(e);can.on=true;can.id=e.pointerId;can.bx=can.x=p.x;can.by=can.y=p.y;
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{if(can.on&&e.pointerId===can.id){const p=toaDo(e);can.x=p.x;can.y=p.y}});
 function tha(e){if(e.pointerId===can.id){can.on=false;can.id=null}}
 cv.addEventListener('pointerup',tha);cv.addEventListener('pointercancel',tha);
+// Đo: ván này người chơi có điều khiển không (tách "mở rồi bỏ máy" khỏi "thua thật"); lần đầu điều khiển trong đời máy → cham-dau
+function daDK(){if(S.coDK)return;S.coDK=true;if(!doc('chamDau',0)){ghi('chamDau',1);dl('cham-dau')}}
 function layNhap(){
   if(S.bot)return botNhap();
   if(S.tuChoi)return quayNhap();
   let x=0,y=0;
   if(phim['a']||phim['arrowleft'])x--;if(phim['d']||phim['arrowright'])x++;
   if(phim['w']||phim['arrowup'])y--;if(phim['s']||phim['arrowdown'])y++;
-  if(x||y){const d=Math.hypot(x,y);return{x:x/d,y:y/d}}
+  if(x||y){daDK();const d=Math.hypot(x,y);return{x:x/d,y:y/d}}
   if(can.on){
     const Rr=58,dx=can.x-can.bx,dy=can.y-can.by,d=Math.hypot(dx,dy);
-    if(d<6)return{x:0,y:0};
+    if(d<6)return{x:0,y:0};daDK();
     const m=Math.min(1,d/Rr);return{x:dx/d*m,y:dy/d*m};
   }
   return{x:0,y:0};
@@ -941,6 +987,8 @@ function capNhat(dt){
   if(S.gio<=0){S.gio=0;quaMan();return}
   while(S.choVao.length&&S.tg>=S.choVao[0]){S.choVao.shift();themCho()}
   const be=S.be,cfg=MAN[S.man-1];
+  if(!S.daVaoChoi&&!S.bot&&!QUAY){S.daVaoChoi=1;dl('vao-choi')}   // lần đầu đồng hồ thật sự chạy trong lần mở trang
+  if(S.tip1)meoMan1();
   const n=layNhap(),fBe=heSoCham(be.x,be.y);
   if(be.nhanh>0)be.nhanh-=dt;
   if(be.cuoiCd>0)be.cuoiCd-=dt;
@@ -1077,7 +1125,7 @@ function capNhat(dt){
       const l=kcBe||1,ux=kcBe>1?dx/l:Math.cos(be.huong),uy=kcBe>1?dy/l:Math.sin(be.huong);be.vx=ux*300;be.vy=uy*300;be.bat=Math.max(be.bat,.6);
       chuNoi(d.x,d.y-30,t('choCaiGian'),'#ff6b9a');sfx('sua');setTimeout(()=>sfx('sua'),300)}continue}
     if(d.tt==='gam'||d.tt==='choang'||d.tt==='sua')continue;
-    if(be.bat<=0&&!beAn&&kcBe<11+15*sz){S.tk.chet=(d.nguoi?'nguoi-':d.cai?'cai-':'')+d.tt+(d.truot>0?"-truot":"");if(QUAY)S.quay.boi=d.pit?'pitbull':d.nguoi?'nguoi':'cho';biBat();return}
+    if(be.bat<=0&&!beAn&&!S.quay.khongBat&&kcBe<11+15*sz){S.tk.chet=(d.nguoi?'nguoi-':d.cai?'cai-':'')+d.tt+(d.truot>0?"-truot":"");if(QUAY)S.quay.boi=d.pit?'pitbull':d.nguoi?'nguoi':'cho';biBat();return}
   }
   if(S.cho.some(d=>d.nguoi&&d.song<=0))S.cho=S.cho.filter(d=>!d.nguoi||d.song>0);
   if(!S.bot){
@@ -1129,6 +1177,9 @@ function biBat(){
   S.rung=.4;bui(S.be.x,S.be.y,'#ffffff',22);sfx('can');
   if(QUAY){quayKet('thua');return}
   S.giayChet=Math.floor(45-S.gio);mang.dung();dl('bi-bat-m'+S.man);
+  const gs=S.giayChet;dl('bi-bat-m'+S.man+'-'+(!S.coDK?'bomay':gs<10?'s0-10':gs<20?'s10-20':gs<30?'s20-30':'s30-45'));
+  // lưu ngay lúc bị bắt: thành tích tuần + kỷ lục trên máy (giữ dòng tốt nhất của mỗi lượt chơi)
+  S.thTuan=capNhatTuan(S.man,gs);themKyLuc({m:S.man,s:gs,xong:false,d:Date.now(),van:S.van});
   $('tim').textContent=timChu(mang.con());
   doiChe('batDuoc');
   setTimeout(sauKhiBat,750);
@@ -1137,14 +1188,65 @@ function sauKhiBat(){
   if(S.che!=='batDuoc')return;
   const n=mang.con();
   if(n<=0){dl('het-mang-m'+S.man);ketThucVan(false)}
-  else{$('bbTim').textContent=timChu(n);$('bbChu').textContent=t('conMang',n);$('nutLai').textContent=t('choiLai',S.man);doiChe('bibat')}
+  else{$('bbTim').textContent=timChu(n);$('bbChu').textContent=t('conMang',n);$('nutLai').textContent=t('choiLai',S.man);S.thachKQ=chonThach(S.man,S.giayChet,S.thTuan);hienThach();doiChe('bibat')}
 }
 function keyKL(r){return r.xong?1e7:r.m*1000+r.s}
 function diemChu(r){return r.xong?t('hoanThanh'):t('diem',t('man',r.m),r.s)}
 function themKyLuc(rec){
-  let ds=doc('kyluc',[]);ds.push(rec);ds.sort((a,b)=>keyKL(b)-keyKL(a)||a.d-b.d);ds=ds.slice(0,10);ghi('kyluc',ds);
+  let ds=doc('kyluc',[]);
+  if(rec.van){const cu=ds.find(r=>r.van===rec.van);if(cu){if(keyKL(cu)>=keyKL(rec)){rec.d=cu.d;ds=ds.filter(r=>r!==cu);Object.assign(rec,cu)}else ds=ds.filter(r=>r!==cu)}}
+  ds.push(rec);ds.sort((a,b)=>keyKL(b)-keyKL(a)||a.d-b.d);ds=ds.slice(0,10);ghi('kyluc',ds);
   return ds.findIndex(r=>r.d===rec.d&&r.m===rec.m&&r.s===rec.s);
 }
+// ---------- Bảng "Top 1 tuần này là ai?" (anh chốt 18/12/2026) ----------
+// Chưa có máy chủ: bảng có ~30 đối thủ ảo, điểm tăng dần trong tuần (thứ Hai làm lại), mỗi máy lệch nhau một chút.
+// Thành tích thật của người chơi (lần tốt nhất trong tuần) xếp chen vào. Chỉ ở trên máy, không gửi đi đâu.
+// Khi có máy chủ (Supabase) và người chơi thật: thay dần đối thủ ảo bằng người thật.
+const TEN_DV={vi:['Bé Thỏ','Cún','Mèo','Gấu','Sóc','Cáo','Hổ','Vịt','Nai','Rùa','Khỉ','Ong'],en:['Bunny','Pup','Kitty','Bear','Squirrel','Fox','Tiger','Duck','Deer','Turtle','Monkey','Bee']};
+const TEN_TT={vi:['Nhanh','Lửa','Gió','Sấm','Lém','Liều','Lanh','Tia Chớp','Siêu','Mập'],en:['Swift','Fire','Wind','Thunder','Sly','Bold','Quick','Flash','Super','Chubby']};
+const tenChu=n=>ngu==='en'?TEN_TT.en[n[1]]+' '+TEN_DV.en[n[0]]+' '+n[2]:TEN_DV.vi[n[0]]+' '+TEN_TT.vi[n[1]]+' '+n[2];
+const taoTen=(r=Math.random)=>[r()*12|0,r()*10|0,1000+(r()*9000|0)];
+if(!doc('ten',null))ghi('ten',taoTen());
+let maMay=doc('maMay',0);if(!maMay){maMay=1+(Math.random()*1e9|0);ghi('maMay',maMay)}
+const MUC_TUAN=[24,21,19,17,16,14,13,12,11,10,9,8,8,7,6,6,5,5,4,4,4,3,3,3,2,2,2,1,1,1];
+function tuanNay(){const df=(Date.now()-new Date().getTimezoneOffset()*6e4)/864e5,w=Math.floor((df+3)/7);return{w,f:(df-(w*7-3))/7}}
+const diemTuan=e=>e.m*100+e.s;
+function doiThu(){const {w,f}=tuanNay(),r=taoRng(w*7919+13),rm=taoRng(w*31+maMay),ds=[];
+  MUC_TUAN.forEach((F0,i)=>{const F=Math.max(1,Math.round(F0*(.85+r()*.3))),a=r()*.55+(rm()-.5)*.08,ten=taoTen(r),p=Math.max(0,Math.min(1,(f+.04-a)/(.96-a)));
+    r();if(p<=0)return;const m=Math.max(1,Math.ceil(F*Math.pow(p,.8))),s=1+((w*13+i*7+m*29)%44);ds.push({ten,m,s,ao:1})});
+  return ds}
+function tuanToi(){const e=doc('tuan',null);return e&&e.w===tuanNay().w?e:null}
+// lưu thành tích tuần nếu tốt hơn; trả về {moi:true} khi vừa phá kỷ lục tuần
+function capNhatTuan(m,s){if(QUAY||S.bot)return{moi:false};const cu=tuanToi(),e={w:tuanNay().w,m,s};
+  if(cu&&diemTuan(cu)>=diemTuan(e))return{moi:false};ghi('tuan',e);return{moi:!!cu}}
+function bangTuan(){const ds=doiThu(),toi=tuanToi();if(toi)ds.push({ten:doc('ten',[0,0,1000]),m:toi.m,s:toi.s,toi:1});
+  ds.sort((a,b)=>diemTuan(b)-diemTuan(a)||(a.toi?-1:b.toi?1:0));return ds}
+function hangTuan(){const ds=bangTuan(),i=ds.findIndex(e=>e.toi);return i<0?0:i+1}
+const chuDiemTuan=e=>e.m>SO_MAN?t('hoanThanh'):e.s?t('diemTuan',t('man',e.m),e.s):t('man',e.m);
+function moTop(){
+  const ds=bangTuan(),i=ds.findIndex(e=>e.toi),ol=$('dsTop'),{f}=tuanNay(),con=Math.ceil(7-f*7);
+  $('topLamMoi').textContent=con<=1?t('topLamMoiNay'):t('topLamMoi',con);
+  $('topTen').innerHTML=t('tenBan',tenChu(doc('ten',[0,0,1000])));
+  const hien=new Set();for(let k=0;k<Math.min(10,ds.length);k++)hien.add(k);if(i>=10)[i-1,i,i+1].forEach(k=>k<ds.length&&hien.add(k));
+  ol.innerHTML='';let truoc=-1;
+  for(const k of [...hien].sort((a,b)=>a-b)){if(k>truoc+1){const li=document.createElement('li');li.className='cach';li.textContent='⋯';ol.appendChild(li)}truoc=k;
+    const e=ds[k],li=document.createElement('li');if(e.toi)li.className='toi';
+    li.innerHTML='<span>'+(k<3?['🥇','🥈','🥉'][k]:(k+1)+'.')+' '+tenChu(e.ten)+(e.toi?' ('+t('ban')+')':'')+'</span><span>'+chuDiemTuan(e)+'</span>';ol.appendChild(li)}
+  if(i<0){const li=document.createElement('li');li.className='cach';li.textContent=t('topChuaCo');ol.appendChild(li)}
+  doiChe('top')}
+// câu động viên + thách thức khi bị bắt (chọn theo tình huống, không lặp loại câu với lần trước)
+function chonThach(m,s,th){
+  // mỗi câu: [khóa, hàm trả về tham số] — tham số tính lúc hiện để đổi VI/EN vẫn đúng tên
+  const ds=bangTuan(),i=ds.findIndex(e=>e.toi),r=i+1,ub=[],tren=i>0?ds[i-1]:null,toi=ds[i],meoI=Math.random()*4|0;
+  if(r===1&&ds[1])ub.push(['th1',()=>[tenChu(ds[1].ten)]]);
+  if(th&&th.moi&&r>1){const muc=r>10&&ds[9]?ds[9]:ds[0],cach=muc.m-toi.m;ub.push(cach>0?[r>10?'thMoi10':'thMoi1',()=>[cach]]:['thMoiSat',()=>[tenChu(muc.ten)]])}
+  if(45-s<=10)ub.push(['thGan',()=>[45-s]]);
+  if(tren&&tren.m===m&&tren.s>=s&&tren.s-s+1<=15)ub.push(['thVuot',()=>[tren.s-s+1,tenChu(tren.ten),r-1]]);
+  if(s<10)ub.push(['thSom',()=>[NGU[ngu].meo[meoI]]]);
+  ub.push(['thChung',()=>[Math.min(SO_MAN,ds[0].m)]]);
+  let c=ub[0];if(c[0]===S.thachCu&&ub.length>1)c=ub[1];S.thachCu=c[0];return{r,c}}
+function hienThach(){const k=S.thachKQ;if(!k)return;const e=$('bbHang');e.innerHTML=k.r?t('hangTuan',k.r):'';e.style.display=k.r?'':'none';
+  $('bbThach').textContent=t(k.c[0],...k.c[1]())}
 // Màn hết mạng: đồng hồ hồi mạng + xem quảng cáo / đổi 💎 / chơi tiếp khi đã có mạng
 function capNhatHet(){
   if(S.hetXong){['hetMang','nutQC','nutDoiKC','nutDoiKC3'].forEach(id=>$(id).style.display='none');$('nutLai1').style.display='';$('nutLai1').textContent=t('choiLai1');return}
@@ -1158,10 +1260,11 @@ function capNhatHet(){
 function hienHet(){S.hetXong=false;$('hetTieuDe').textContent=t('hetMang');$('hetChu').innerHTML='';$('hetMoi').style.display='none';capNhatHet();doiChe('het')}
 function ketThucVan(xong,boCuoc){
   S.trongVan=false;S.hetXong=!!xong;
-  const rec={m:xong?SO_MAN:S.man,s:xong?45:S.giayChet,xong,d:Date.now()};
+  const rec={m:xong?SO_MAN:S.man,s:xong?45:S.giayChet,xong,d:Date.now(),van:S.van};
   const hang=themKyLuc(rec);S.kyLucMoiD=hang>=0?rec.d:0;
   if(xong){$('hetTieuDe').textContent=t('xong');$('hetChu').innerHTML=t('xongChu')+'<br><br>'+t('thanhTich',t('hoanThanh'))}
   else{$('hetTieuDe').textContent=t(boCuoc?'boCuocTieuDe':'hetMang');$('hetChu').innerHTML=t('thanhTich',diemChu(rec))}
+  {const r=hangTuan();if(r)$('hetChu').innerHTML+='<br>'+t('hangTuan',r)}
   const m=$('hetMoi');m.textContent=hang===0?t('kyLucMoi'):hang>0?t('hang',hang+1):'';m.style.display=hang>=0?'':'none';
   capNhatHet();doiChe('het');
 }
@@ -1169,9 +1272,9 @@ function quaMan(){
   if(S.bot){S.ket='thang';S.che='het';return}
   if(QUAY){sfx('qua');quayKet('thang');return}
   S.kc++;luuKC();sfx('qua');dl('qua-man-'+S.man);
-  if(S.man>=SO_MAN){dl('xong-game');ghi('manDo',1);ketThucVan(true);return}
-  ghi('manDo',S.man+1);
-  chuQua();S.tQua=0;doiChe('qua');
+  if(S.man>=SO_MAN){dl('xong-game');ghi('manDo',1);capNhatTuan(SO_MAN+1,0);ketThucVan(true);return}
+  ghi('manDo',S.man+1);capNhatTuan(S.man+1,0);
+  chuQua();goiYTMH();S.tQua=0;doiChe('qua');
 }
 function chuQua(){
   $('quaTieuDe').textContent=t('quaMan',S.man);
@@ -1179,7 +1282,7 @@ function chuQua(){
   $('quaKC').textContent=t('thuong',S.kc);
   $('nutTiep').textContent=t('man',S.man+1)+' ▶';
 }
-const LOP={menu:'lopMenu',qua:'lopQua',bibat:'lopBiBat',qc:'lopQC',het:'lopHet',kyluc:'lopKyLuc',shop:'lopShop',hd:'lopHD',dung:'lopDung'};
+const LOP={top:'lopTop',menu:'lopMenu',qua:'lopQua',bibat:'lopBiBat',qc:'lopQC',het:'lopHet',kyluc:'lopKyLuc',shop:'lopShop',hd:'lopHD',dung:'lopDung'};
 let mmY=null;
 function doiChe(c){
   S.che=c;can.on=false;
@@ -1193,10 +1296,21 @@ function batDauMan(){
   S.bang={chu:t('man',S.man)+' · '+tenKhu()+(S.de?' · '+t('manDe'):''),t:S.de?3:2.2};
   const ds=[],cfg=MAN[S.man-1];if(S.man===1)ds.push(...HD_MAN1);if(HD_KHU[M.ten])ds.push(HD_KHU[M.ten]);
   for(const [f,id] of HD_TINH_NANG)if(cfg[f])ds.push(id);
-  const chua=ds.filter(id=>!daXemHD.has(id));
+  S.coDK=false;S.choCham=false;S.tip1=null;
+  // Người mới ở màn 1: không còn 5 thẻ — vào thẳng màn chơi, đồng hồ đứng tới lần chạm đầu, mẹo hiện dần khi gặp (anh chốt 18/12)
+  if(S.man===1&&HD_MAN1.some(id=>!daXemHD.has(id))){HD_MAN1.forEach(id=>daXemHD.add(id));ghi('hd',[...daXemHD]);
+    S.choCham=true;S.dung=true;S.tCho=S.tg;S.tip1={};S.bang=null;doiChe('choi');return}
+  const chua=ds.filter(id=>!daXemHD.has(id)&&!HD_MAN1.includes(id));
   if(chua.length)xemHD(chua,'choi');else doiChe('choi');
 }
-function batDauVan(){if(mang.con()<=0){hienHet();return}S.man=manDo();S.trongVan=true;dl('bat-dau');batDauMan()}
+// lần chạm/phím đầu ở màn có "đè để chạy": đồng hồ chạy, chó vào theo giờ (dời lịch chó vào theo thời gian đã chờ)
+function batDongHo(){if(!S.choCham)return;S.choCham=false;S.dung=false;const k=S.tg-S.tCho;S.choVao=S.choVao.map(x=>x+k);S.bang={chu:t('song45'),t:2.4}}
+// mẹo màn 1 cho người mới: hiện giữa màn hình lúc gặp lần đầu, không dừng game
+function meoMan1(){const p=S.tip1,be=S.be;if(!p||S.bang)return;
+  if(!p.cho&&S.cho.some(d=>nguyHiem(d)&&Math.hypot(d.x-be.x,d.y-be.y)<380)){p.cho=1;S.bang={chu:t('tipCho'),t:2.6};return}
+  if(!p.lao&&S.cho.some(d=>d.tt==='bao')){p.lao=1;S.bang={chu:t('tipLao'),t:2.8};return}
+  if(!p.chuoi&&S.chuoi.some(c=>c.an<=0&&Math.hypot(c.x-be.x,c.y-be.y)<150)){p.chuoi=1;S.bang={chu:t('tipChuoi'),t:2.6}}}
+function batDauVan(){if(mang.con()<=0){hienHet();return}S.man=manDo();S.trongVan=true;S.van=Date.now();dl('bat-dau');batDauMan()}
 function veMenu(){S.trongVan=false;S.be=null;S.cho=[];doiChe('menu')}
 function capNhatMenu(){
   $('kcMenu').textContent='💎 '+S.kc;
@@ -1229,7 +1343,7 @@ function chayQC(){
 }
 function xongQC(){clearInterval(S.qcIt);if(S.che!=='qc')return;mang.them(1);qcDaDung();dl('xem-qc');choiTiep()}
 function huyQC(){clearInterval(S.qcIt);if(S.che==='qc')hienHet()}
-function choiTiep(){S.man=manDo();S.trongVan=true;batDauMan()}
+function choiTiep(){S.man=manDo();S.trongVan=true;S.van=Date.now();batDauMan()}
 // cửa hàng giả lập
 const GOI=[{n:20,gia:['22.000đ','$0.99']},{n:60,gia:['55.000đ','$2.49']},{n:150,gia:['119.000đ','$4.99']}];
 function moShop(ve){
@@ -1258,18 +1372,32 @@ function batTMH(){
   try{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e,{navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{screen.orientation.lock('portrait').catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}
 }
 function doiTMH(){if(dangTMH()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}}else batTMH()}
-if(!coTMH)$('nutTMH').style.display='none';
+// nút ⛶ khó nhìn (anh góp ý 18/12): chưa toàn màn hình thì ghi chữ "Toàn màn hình" nền vàng; đang toàn màn hình thì chỉ còn ⛶
+function capNhatTMH(){const b=$('nutTMH');if(!coTMH){b.style.display='none';return}const on=dangTMH();b.className='nutNho'+(on?'':' chu');b.textContent=on?'⛶':'⛶ '+t('toanMH')}
+for(const ev of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{capNhatTMH();mmY=null});
+// Trình duyệt trong app (Facebook, Messenger, Instagram, TikTok, Zalo): không có toàn màn hình thật trên iPhone
+const UA=navigator.userAgent||'',TRONG_APP=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|musical_ly|BytedanceWebview|Zalo/i.test(UA);
+const IOS=/iPhone|iPad|iPod/i.test(UA)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+// Thử (chưa kiểm trên máy thật): trong app thì trang cao hơn màn hình một chút rồi cuộn xuống khi bấm chơi — trình duyệt của app có thể thu thanh trên/dưới.
+// Game nằm trong khung position:fixed nên cuộn không làm lệch game; touch-action:none nên người chơi không tự cuộn được.
+if(TRONG_APP){const d=document.createElement('div');d.style.cssText='height:calc(100vh + 120px);pointer-events:none';document.body.appendChild(d);document.documentElement.style.overflow='visible';document.body.style.overflow='visible';document.body.style.height='auto'}
+function cuonAnThanh(){if(TRONG_APP)try{window.scrollTo(0,120)}catch(_){}}
+// Gợi ý mở bằng trình duyệt: chỉ hiện một lần, sau khi qua màn 1 (người đã thích game), không hiện lúc mới mở
+function goiYTMH(){const e=$('goiYTMH');if(!TRONG_APP||S.man!==1||doc('goiYTMH',0)){e.style.display='none';return}
+  ghi('goiYTMH',1);e.innerHTML=t(IOS?'goiYTMHios':'goiYTMHand');e.style.display=''}
 // nút
-$('nutChoi').onclick=()=>{batTMH();batDauVan()};
+$('nutChoi').onclick=()=>{batTMH();cuonAnThanh();batDauVan()};
 $('nutTiep').onclick=()=>{S.man++;batDauMan()};
 $('nutLai').onclick=()=>batDauMan();
 $('nutQC').onclick=()=>chayQC();
 $('nutDoiKC').onclick=()=>{if(S.kc>=GIA_1){S.kc-=GIA_1;luuKC();mang.them(1);choiTiep()}};
 $('nutDoiKC3').onclick=()=>{if(S.kc>=GIA_3){S.kc-=GIA_3;luuKC();mang.day();choiTiep()}};
 $('nutBoQuaQC').onclick=()=>huyQC();
-$('nutLai1').onclick=()=>{batTMH();batDauVan()};
+$('nutLai1').onclick=()=>{batTMH();cuonAnThanh();batDauVan()};
 $('nutVeMenu1').onclick=()=>veMenu();
 $('nutKyLuc').onclick=()=>moKyLuc();
+$('nutTop').onclick=()=>moTop();$('nutDongTop').onclick=()=>doiChe('menu');
+$('nutDoiTen').onclick=()=>{ghi('ten',taoTen());moTop()};
 $('nutDongKL').onclick=()=>doiChe('menu');
 $('nutShop').onclick=()=>moShop('menu');
 $('nutDongShop').onclick=()=>doiChe(S.cheTruoc);
@@ -1277,7 +1405,7 @@ $('nutHD').onclick=()=>xemHD(HD_TAT_CA,'menu');
 $('nutDung').onclick=()=>{if(S.che==='choi')doiChe('dung')};
 $('nutTiepTuc').onclick=()=>doiChe('choi');
 $('nutHDDung').onclick=()=>xemHD(HD_TAT_CA,'dung');
-$('nutBoCuoc').onclick=()=>{S.giayChet=Math.floor(45-S.gio);mang.dung();if(mang.con()<=0){dl('het-mang-m'+S.man);ketThucVan(false,true)}else veMenu()};
+$('nutBoCuoc').onclick=()=>{S.giayChet=Math.floor(45-S.gio);mang.dung();capNhatTuan(S.man,S.giayChet);if(mang.con()<=0){dl('het-mang-m'+S.man);ketThucVan(false,true)}else veMenu()};
 $('nutTMH').onclick=()=>doiTMH();
 $('amGoiY').onclick=()=>{amBat();setTimeout(capNhatTrangThaiAm,300)};
 function capNhatAm(){document.querySelectorAll('.nutNhac').forEach(b=>b.textContent=t('nhac',t(AM.cf.nhac?'bat':'tat')));document.querySelectorAll('.nutTieng').forEach(b=>b.textContent=t('tieng',t(AM.cf.hieu?'bat':'tat')))}
@@ -1288,13 +1416,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.che==='c
 function apNgu(){
   document.documentElement.lang=ngu;
   document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));
-  $('nutNgu').textContent=$('nutNguHud').textContent=ngu==='vi'?'EN':'VI';capNhatMenu();capNhatAm();
+  $('nutNgu').textContent=$('nutNguHud').textContent=ngu==='vi'?'EN':'VI';capNhatMenu();capNhatAm();capNhatTMH();
+  if(S.che==='top')moTop();
   // đổi chữ ngay khi đang chơi / đang ở màn khác, không mất ván
   if(S.trongVan&&S.be&&M){capNhatHUD();if(S.bang)S.bang.chu=t('man',S.man)+' · '+tenKhu()}
   if(S.che==='het'){if($('hetTieuDe').textContent)capNhatHet()}
   if(S.che==='hd')hienThe();
   if(S.che==='qua')chuQua();
-  if(S.che==='bibat'){const n=mang.con();$('bbChu').textContent=t('conMang',n);$('nutLai').textContent=t('choiLai',S.man)}
+  if(S.che==='bibat'){const n=mang.con();$('bbChu').textContent=t('conMang',n);$('nutLai').textContent=t('choiLai',S.man);hienThach()}
 }
 // ---------- Vẽ ----------
 const tiLe={s:1,css:1};let vienToi=null;
@@ -1631,7 +1760,7 @@ function ve(){
     g.strokeStyle='rgba(220,235,255,.4)';for(let i=0;i<10;i++){const k=(S.tg*1.5+i*.37)%1,x=((i*311.7)*d)%W,y=((i*197.3+Math.floor(S.tg*1.5+i*.37)*91)*d)%H;g.beginPath();g.ellipse(x,y,k*12*d,k*5*d,0,0,6.28);g.stroke()}}
   if(trongVan&&cfg.toi){const sx=(be.x-camX)*s,sy=(be.y-camY)*s,gr=g.createRadialGradient(sx,sy,110*s,sx,sy,200*s);
     gr.addColorStop(0,'rgba(6,10,30,0)');gr.addColorStop(1,'rgba(6,10,30,.9)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-    for(const c of S.cho){if(!nguyHiem(c)||Math.hypot(c.x-be.x,c.y-be.y)<170)continue;const ex=(c.x+Math.cos(c.goc)*20*(c.co||1)-camX)*s,ey=(c.y+Math.sin(c.goc)*20*(c.co||1)-camY)*s,px=-Math.sin(c.goc)*4*s,py=Math.cos(c.goc)*4*s;
+    for(const c of S.cho){if(!nguyHiem(c)||Math.hypot(c.x-be.x,c.y-be.y)<170)continue;if((S.tg*.8+c.vay)%3.2<.13)continue;const ex=(c.x+Math.cos(c.goc)*20*(c.co||1)-camX)*s,ey=(c.y+Math.sin(c.goc)*20*(c.co||1)-camY)*s,px=-Math.sin(c.goc)*4*s,py=Math.cos(c.goc)*4*s;
       g.fillStyle='rgba(255,230,80,.25)';tron(ex,ey,9*s);g.fillStyle='#fff27a';tron(ex+px,ey+py,2.2*s);tron(ex-px,ey-py,2.2*s)}}
   if(vienToi){g.fillStyle=vienToi;g.fillRect(0,0,W,H)}
   if(trongVan&&!S.toanCanh&&S.che!=='hd'){
@@ -1669,10 +1798,23 @@ function ve(){
     g.arc(can.bx*d+(l?dx/l*m:0),can.by*d+(l?dy/l*m:0),24*d,0,6.28);g.fill();
   }
   if(QUAY)veQuay(W,H,d);
+  if(S.choCham&&S.che==='choi')veChoCham(W,H,d);
   if(S.bang&&S.che==='choi'){
     g.globalAlpha=Math.min(1,S.bang.t*2);g.font='900 '+(26*d*(QUAY?1.35:1))+'px system-ui';g.textAlign='center';
     g.lineWidth=5*d;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(S.bang.chu,W/2,H*.3);g.fillStyle='#fff';g.fillText(S.bang.chu,W/2,H*.3);g.globalAlpha=1;
   }
+}
+function veChoCham(W,H,d){
+  const tt=S.tg-S.tCho,cx=W/2,cy=H*.68,a=Math.sin(tt*2.2);
+  g.fillStyle='rgba(10,16,22,.35)';g.fillRect(0,0,W,H);
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  const vien=(chu,y,px,mau)=>{g.font='900 '+px+'px system-ui';g.lineWidth=px*.18;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(chu,cx,y);g.fillStyle=mau;g.fillText(chu,cx,y)};
+  vien(t('keoDeChay'),H*.3,30*d,'#ffd23f');vien(t('song45'),H*.3+40*d,17*d,'#fff');
+  if(!('ontouchstart' in window))vien(t('phimDeChay'),H*.3+66*d,14*d,'#cfd8dc');
+  // cần ảo mẫu + bàn tay kéo qua lại
+  g.fillStyle='rgba(255,255,255,.16)';g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=3*d;g.beginPath();g.arc(cx,cy,58*d,0,6.28);g.fill();g.stroke();
+  const hx=cx+a*50*d,hy=cy-Math.abs(a)*14*d;g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(hx,hy,24*d,0,6.28);g.fill();
+  g.font=(46*d)+'px "Segoe UI Emoji",system-ui';g.fillText('👆',hx+8*d,hy+34*d);
 }
 function veChuoi(x,y){
   g.save();g.translate(x,y);g.rotate(.6);
@@ -1920,14 +2062,28 @@ function xemMan(n,toanCanh){
 // ---------- Chế độ quay video (kênh Little Family Studio) ----------
 // Tham số: quay=1 · man=N · hat=hạt bản đồ · gio=giây còn lại lúc bắt đầu (mặc định 45) · kich=thuong|hoga|bat|henho|hangrong|xe (henho: dẫn chó đực đang rượt tới gần chó cái; hangrong: sau 3 s đâm vào xe hàng rong một lần; xe: chó tới gần thì bám xe đi nhờ)
 //  · bat=giây (kich=bat: sau bao lâu thì bé chạy thẳng vào chó) · pit=1 (con chó đầu là Pitbull, hiện gần bé)
+//  · kich=ready (+ doi=1, nên chọn màn tối): cả đàn (cho=N) núp sẵn quanh bé, chỉ thấy mắt sáng; DD.quayChay() = "GO!" cả đàn cùng lao. dung=giây (bé đứng sững), bat=giây (bé lao vào chó). quayKQ().tGan = giây con đầu tới sát bé
+//  · satnut=giây (từ giây đó bé không bị bắt, chạy chậm giữa đàn) · satKc=px (110), satN=số chó (3): quayKQ().satNut=[{t,n,kc}] mốc ≥ satN chó cách bé < satKc
 //  · gan=1 (một con chó xuất phát sát sau bé) · ngu=vi|en · doi=1 (dựng màn rồi đứng chờ DD.quayChay(), cho công cụ quay)
 const QT=new URLSearchParams(location.search);
-S.quay={ket:null,tKet:0,hoGa:[],me:[],hr:[],xe:[],t0:0,chay:false};
+S.quay={ket:null,tKet:0,hoGa:[],me:[],hr:[],xe:[],t0:0,chay:false,ready:0,tGan:null,satNut:[],satDang:false,khongBat:false};
 function quayGhi(k){if(S.quay.chay)S.quay[k].push(+(S.tg-S.quay.t0).toFixed(2))}
 function quayKet(k){if(S.quay.ket)return;S.quay.ket=k;S.quay.tKet=+(S.tg-S.quay.t0).toFixed(2);S.tQua=0;S.che='quayHet';S.bang=null;S.be.vx=S.be.vy=0}
 function quayNhap(){
   const be=S.be,kich=QT.get('kich')||'thuong',tg=S.tg-S.quay.t0;
+  if(S.quay.chay&&S.quay.tGan==null&&S.cho.some(d=>nguyHiem(d)&&Math.hypot(d.x-be.x,d.y-be.y)<70))S.quay.tGan=+tg.toFixed(2);
+  // mốc "sát nút" (video kết bỏ lửng): ≥ satN con (mặc định 3) cách bé dưới satKc px (mặc định 110); ghi {t, n, kc} lúc bắt đầu mỗi đợt
+  if(S.quay.chay){const K=+(QT.get('satKc')||110),N=+(QT.get('satN')||3);let n=0,gn=1e9;
+    for(const d of S.cho)if(nguyHiem(d)){const k=Math.hypot(d.x-be.x,d.y-be.y);if(k<K)n++;gn=Math.min(gn,k)}
+    if(n>=N){if(!S.quay.satDang){S.quay.satDang=true;S.quay.satNut.push({t:+tg.toFixed(2),n,kc:Math.round(gn)})}}else S.quay.satDang=false}
+  // satnut=giây: từ giây này bé không bị bắt, chạy chậm vòng quanh giữa đàn để bị dí sát lâu (công cụ dừng hình ở mốc satNut)
+  if(QT.get('satnut')&&tg>=+QT.get('satnut')){S.quay.khongBat=true;
+    const gan=S.cho.filter(d=>nguyHiem(d)).sort((a,b)=>Math.hypot(a.x-be.x,a.y-be.y)-Math.hypot(b.x-be.x,b.y-be.y)).slice(0,3);
+    if(gan.length){const cx=gan.reduce((a,d)=>a+d.x,0)/gan.length,cy=gan.reduce((a,d)=>a+d.y,0)/gan.length,dx=be.x-cx,dy=be.y-cy,l=Math.hypot(dx,dy)||1;
+      const r=Math.min(1,l/90);return{x:(-dy/l*.8+dx/l*(1-r))*.55,y:(dx/l*.8+dy/l*(1-r))*.55}}}
+  if(kich==='ready'&&tg<+(QT.get('dung')||0))return{x:0,y:0};   // dung=giây: bé đứng sững sau GO bao lâu rồi mới chạy
   const huong=(x,y)=>{const dx=x-be.x,dy=y-be.y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}};
+  if(kich==='ready'&&QT.get('bat')&&tg>=+QT.get('bat')){let tot=null,m=1e9;for(const d of S.cho){if(!nguyHiem(d))continue;const k=Math.hypot(d.x-be.x,d.y-be.y);if(k<m){m=k;tot=d}}if(tot)return huong(tot.x,tot.y)}
   if(kich==='bat'&&tg>=+(QT.get('bat')||8)){
     // diễn cảnh bị bắt: chạy thẳng vào con Pitbull gần nhất (không có Pitbull thì con chó gần nhất)
     const coPit=S.cho.some(d=>d.pit&&nguyHiem(d));let tot=null,m=1e9;for(const d of S.cho){if(!nguyHiem(d)||d.nguoi||coPit&&!d.pit)continue;const k=Math.hypot(d.x-be.x,d.y-be.y);if(k<m){m=k;tot=d}}
@@ -1968,12 +2124,23 @@ function quayDung(){
   S.trongVan=true;S.man=man;S.quay.hat=hat;dungMan(man,hat);
   const gio=kep(+(QT.get('gio')||45),5,45);S.gio=gio;
   if(gio<45){const n=S.choVao.length;S.choVao=[];for(let i=0;i<n;i++)themCho()}   // màn rút ngắn: chó vào đủ ngay
+  if(QT.get('kich')==='ready')quayReady(+(QT.get('cho')||MAN[man-1].cho));
   if(QT.get('pit')==='1')quayThemCho(1,230);
   if(QT.get('gan')==='1')quayThemCho(0,300);
   botT=0;botDich=null;botHuong={x:0,y:-1};S.tuChoi=true;
   capNhatHUD();doiChe('choi');S.dung=true;S.bang=null;   // tên màn đã có ở HUD vẽ trên canvas; chữ mở đầu do công cụ quay chèn
 }
-function quayChay(){S.choVao=S.choVao.map(x=>x+S.tg);S.dung=false;S.quay.chay=true;S.quay.t0=S.tg;amBat();return{hat:S.quay.hat,man:S.man}}
+function quayChay(){S.choVao=S.choVao.map(x=>x+S.tg);S.dung=false;S.quay.chay=true;S.quay.t0=S.tg;amBat();
+  if(S.quay.ready)for(const d of S.cho){if(d.cai||d.nguoi)continue;d.tt='bao';d.t=.35+Math.random()*.25;d.lao2=0}   // "GO!": cả đàn cùng gừ "!" rồi lao
+  return{hat:S.quay.hat,man:S.man}}
+// kich=ready: cả đàn núp sẵn thành vòng quanh bé, ngoài vùng sáng (màn tối chỉ thấy mắt sáng chớp), đứng im tới DD.quayChay()
+function quayReady(n){
+  const be=S.be;S.choVao=[];S.cho=S.cho.filter(d=>d.cai);S.quay.ready=1;let dat=0;
+  for(let i=0;i<n;i++){const a0=i/n*6.283+Math.random()*.4;let p=null;
+    for(let k=0;k<50&&!p;k++){const a=a0+(Math.random()-.5)*.6,r=215+Math.random()*90,x=be.x+Math.cos(a)*r,y=be.y+Math.sin(a)*r*1.15;
+      if(x>40&&x<RONG-40&&y>40&&y<CAO-40&&!chanO(x/LUOI|0,y/LUOI|0)&&!lanVat({x,y},14))p={x,y}}
+    if(!p)continue;const d=taoCho(p);d.goc=Math.atan2(be.y-p.y,be.x-p.x);d.cd=99;S.cho.push(d);dat++}
+  return dat}
 function veQuay(W,H,d){g.save();try{veQuay0(W,H,d)}finally{g.restore()}}
 function veQuay0(W,H,d){
   if(!S.be)return;const k=d*1.15;
@@ -2002,7 +2169,9 @@ apNgu();
 nenMenu();
 requestAnimationFrame(khung);
 const q=new URLSearchParams(location.search);
+capNhatTMH();
 if(QUAY){quayDung();if(q.get('doi')!=='1')setTimeout(quayChay,700)}
+else if(q.get('ref')&&!q.get('bot')&&!daXemHD.has('chay')&&manDo()===1&&mang.con()>0)batDauVan();   // người mới bấm link từ kênh: bỏ menu, vào thẳng màn 1
 else if(q.get('bot')){setTimeout(()=>{const bc=chayBot(+q.get('bot')||10);const el=$('baoCao');el.style.display='block';el.textContent=JSON.stringify(bc,null,1)},50)}
 }
 </script></body></html>
