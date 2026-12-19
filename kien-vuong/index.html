@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Kiến Vương</title>
+<title>Kiến Chúa Tể</title>
 <meta name="theme-color" content="#1d130b">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Kiến Vương">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Kiến Chúa Tể">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="claude:search" content="Game nhẹ nuôi đàn kiến trên điện thoại: kiến chúa đẻ kiến, kiến thợ kiếm ăn và lấy nước, nâng hang, học kỹ năng rồi đi đánh các loài khác để lên đầu chuỗi thức ăn. Cảnh tổ kiến cắt ngang dưới đất có ngày đêm, mưa nắng. Kiểu game nhàn rỗi kết hợp chiến thuật.">
 <style>
@@ -117,7 +117,7 @@ canvas{touch-action:none}
 </script>
 </head>
 <body>
-<header><b>🐜 Kiến Vương</b><div class="res"><span onclick="if(coDoi())moDoi()" style="cursor:pointer">🍖<span id="food">0</span></span><span onclick="if(coDoi())moDoi()" style="cursor:pointer">💧<span id="water">0</span></span><span id="matW" style="display:none">🍯<span id="mat">0</span></span><span onclick="shop()" style="cursor:pointer;background:#5a3d22;border-radius:6px;padding:2px 6px">💎<span id="gem">0</span> ➕</span><span id="clk"></span><span id="amic" onclick="amCaiDat()" style="cursor:pointer;font-size:15px">⚙️</span><span id="fsb" onclick="toanMan()" style="display:none;cursor:pointer;font-size:15px">⛶</span></div></header>
+<header><b>🐜 Kiến Chúa Tể</b><div class="res"><span onclick="if(coDoi())moDoi()" style="cursor:pointer">🍖<span id="food">0</span></span><span onclick="if(coDoi())moDoi()" style="cursor:pointer">💧<span id="water">0</span></span><span id="matW" style="display:none">🍯<span id="mat">0</span></span><span onclick="shop()" style="cursor:pointer;background:#5a3d22;border-radius:6px;padding:2px 6px">💎<span id="gem">0</span> ➕</span><span id="clk"></span><span id="amic" onclick="amCaiDat()" style="cursor:pointer;font-size:15px">⚙️</span><span id="fsb" onclick="toanMan()" style="display:none;cursor:pointer;font-size:15px">⛶</span></div></header>
 <div id="fbx" style="display:none;background:#e0563f;color:#fff;font-size:12.5px;padding:5px 32px 5px 10px;position:relative;line-height:1.35"><span id="fbt"></span><b onclick="this.parentNode.style.display='none'" style="position:absolute;right:10px;top:6px;font-size:18px;cursor:pointer">✕</b></div>
 <div id="scene" style="position:relative"><canvas id="cv"></canvas><div id="zb"><button onclick="zoomBy(1/1.25)">−</button><button onclick="zoomBy(1.25)">＋</button><button onclick="veTo()" style="font-size:14px">🏠</button></div><div id="tranNut" style="display:none;position:absolute;right:8px;bottom:10px;z-index:3;gap:6px"><button class="b" id="nutRut" onclick="rutTran()" style="background:#8a2a1a;color:#fff">🏳️ Rút lui</button><button class="b" onclick="doiGocTran()">🔄 Góc nhìn</button><button class="b" id="nutTua" onclick="doiTua()">▶️ ×1</button></div></div>
 
@@ -131,7 +131,7 @@ canvas{touch-action:none}
 <button data-t="kn">🌳 Kỹ năng</button>
 <button data-t="tc">⚔️ Tấn công</button>
 </nav>
-<div id="chao" style="display:none"><div class="lg">🐜👑</div><h1>Kiến Vương</h1><div class="small" style="margin-bottom:22px">Nuôi đàn kiến từ một ổ nhỏ thành vương quốc</div>
+<div id="chao" style="display:none"><div class="lg">🐜👑</div><h1>Kiến Chúa Tể</h1><div class="small" style="margin-bottom:22px">Nuôi đàn kiến từ một ổ nhỏ thành vương quốc</div>
 <div style="margin-bottom:8px">Đặt tên cho đế chế kiến của bạn</div><input id="tenChao" maxlength="22" placeholder="VD: Đế chế Lá Xanh" autocomplete="off">
 <button class="b" onclick="batDau()">Bắt đầu</button></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
@@ -215,7 +215,7 @@ B.doLuong=D;
 </script>
 <script>
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.18.2';
+const PHIEN_BAN='0.18.3';
 // v0.17.2: đo lường (GoatCounter, chỉ trên GitHub Pages) + chế độ quay video cho kênh (?quay=1)
 const QT=new URLSearchParams(location.search),QUAY=QT.get('quay')==='1';
 const DEM=!QUAY&&/github\.io$/.test(location.hostname);   // localhost / trang thử claude.ai / bot: không đếm
@@ -344,7 +344,7 @@ const WEA={
 
 // Hướng dẫn ngắn: mỗi thứ mới xuất hiện lần đầu thì hiện 1 lần (nhớ trong S.hd)
 const HD={
- chao:['👑 Chào mừng tới Kiến Vương','Kiến chúa đẻ kiến (tab 🏠 Tổ). Kiến thợ tự ra ngoài tha 🍖 và 💧 về kho. Kéo cảnh tổ sang hai bên để xem, chụm 2 ngón hoặc nút ＋ − để phóng to.'],
+ chao:['👑 Chào mừng tới Kiến Chúa Tể','Kiến chúa đẻ kiến (tab 🏠 Tổ). Kiến thợ tự ra ngoài tha 🍖 và 💧 về kho. Kéo cảnh tổ sang hai bên để xem, chụm 2 ngón hoặc nút ＋ − để phóng to.'],
  xem:['🗺️ Tổ rộng hơn rồi','Tổ giờ lan ra hai bên. Kéo cảnh tổ để xem, nút ＋ − phóng to, 🏠 về cửa chính.'],
  dao:['⛏️ Kiến thợ đào buồng','Hết chỗ thì kiến thợ tự đào buồng mới, mỗi buồng thêm 24 chỗ. Càng nhiều thợ đào càng nhanh; vội thì bấm "Đào gấp".'],
  hangday:['🏠 Chạm trần hang','Cấp hang quyết định số chỗ tối đa. Nâng hang để đào thêm buồng và mở kỹ năng nấc cao.'],
@@ -1001,7 +1001,7 @@ function rTo(){
  for(const k in TRAPS){const t=TRAPS[k];if(!has(t.req))continue;
   const dem=bayDem(k),day=dem>=trapMax(),cho=(S.bayQ||[]).filter(x=>x==k).length,dl=S.bay&&S.bay.k==k;
   h+=`<div class="card"><div class="row"><div><b>${t.ic} ${t.n}</b> × ${S.traps[k]}<span class="small"> / tối đa ${trapMax()}</span><div class="small">Mang theo khi săn thú lớn · làm mỗi cái ${fmtT(bayT(k))}${cho?` · ${cho} cái đang chờ`:''}</div></div><button class="b" ${day||S.food<t.f||S.water<t.w?'disabled':''} onclick="buildTrap('${k}')">${day?`Đã đầy (${dem}/${trapMax()})`:`${bayOk(k)?'<i class="cham">!</i> ':''}Làm ${fw(t.f,t.w)}`}</button></div>${dl?`<div class="small" style="margin-top:6px">🔨 Đang làm… còn <span data-con="bay">${fmtT((S.bay.end-S.clock)/1000)}</span></div>${bar(S.bay,'bay')}${jobBtns('bay')}`:''}</div>`}
- h+=`<div class="small" style="text-align:center;margin-top:8px">Kiến Vương v${PHIEN_BAN}</div>`;
+ h+=`<div class="small" style="text-align:center;margin-top:8px">Kiến Chúa Tể v${PHIEN_BAN}</div>`;
  datHtml('t-to',h);
 }
 function diCard(d){if(d.res&&!daBiet(d)){const xem=SC.battle&&SC.battle.r===d.res;return `<div class="card"><div class="row"><b>⚔️ Quân đã tới ${ENEMIES[d.i].ic} ${ENEMIES[d.i].n} — đang giao chiến…</b>${conRut(d)&&!xem?`<button class="b" onclick="rutDoan(${S.dis.indexOf(d)})">🏳️ Rút lui</button>`:''}</div>${conRut(d)?`<div class="small">❤️ Máu địch còn ${Math.round(hpAt(d.res,qTran(d))*100)}% · trận còn khoảng ${fmtT((d.t0+d.res.log.length*ptOf(d.res.e)*1000-S.clock)/1000)}</div>`:''}</div>`}const e=ENEMIES[d.i],qs=SEL.filter(k=>d.army[k]).map(k=>ANTS[k].ic+d.army[k]).join(' ');
@@ -1211,7 +1211,7 @@ function showResult(r){
  const back=Object.values(r.back).reduce((a,b)=>a+b,0);
  if(back&&r.ve>S.clock)msg+=`<br>🚶 ${back} con đang trên đường về (còn ${fmtT((r.ve-S.clock)/1000)})${r.win?' — về tới tổ mới cộng chiến lợi phẩm vào kho':''}`;
  if(!r.win&&!r.rut)msg+=`<div class="small" style="margin-top:6px">Gợi ý: đọc lại lời trinh sát — chọn đúng chiến thuật, đúng loại kiến, đúng lúc ngày/đêm, mang bẫy nếu cần.</div>`;
- const top=r.rung?'<div class="top">🌲👑</div><p><b>Hạ được tê tê — '+tenTa('đàn kiến của bạn')+' là CHÚA TỂ RỪNG XANH!</b></p>':r.king?'<div class="top">👑</div><p><b>'+tenTa('Đàn kiến của bạn')+' đã lên đầu chuỗi thức ăn. Bạn là KIẾN VƯƠNG!</b></p><p class="ok">🌲 Nhưng xa kia còn cả một khu rừng…</p>':'';
+ const top=r.rung?'<div class="top">🌲👑</div><p><b>Hạ được tê tê — '+tenTa('đàn kiến của bạn')+' là CHÚA TỂ RỪNG XANH!</b></p>':r.king?'<div class="top">👑</div><p><b>'+tenTa('Đàn kiến của bạn')+' đã lên đầu chuỗi thức ăn. Bạn là KIẾN CHÚA TỂ!</b></p><p class="ok">🌲 Nhưng xa kia còn cả một khu rừng…</p>':'';
  const zoneDone=r.win&&r.gem&&!r.rung&&ZONES[e.z+1]?`<p class="ok">🗺️ Đã mở vùng mới: ${ZONES[e.z+1].ic} ${ZONES[e.z+1].n}</p>`:'';
  openM(`<h3>⚔️ ${e.ic} ${e.n}</h3>${h}<div style="margin-top:10px"><b>${msg}</b></div><div class="small">Mất: ${ls}</div>${zoneDone}${top}`,()=>{ui()});
  if(r.land){hd('dat');if(!anToan())hd('don')}if(r.thu!=null)hd('thu');
