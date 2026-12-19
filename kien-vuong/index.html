@@ -24,7 +24,11 @@ body.bdMo #scene,body.bdMo #qs{display:none}
 .bdSong{transform-box:fill-box;transform-origin:center;animation:bdSong 1.6s ease-out infinite;pointer-events:none}@keyframes bdSong{0%{transform:scale(1);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .bdMui{animation:bdMui .7s ease-in-out infinite alternate;pointer-events:none}@keyframes bdMui{to{transform:translateY(-6px)}}
 body.tranMo #bdKhung,body.tranMo #tcInfo{display:none}
-#nutGoc{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:66px;z-index:8;font-size:17px;padding:12px 24px;border-radius:26px;border:3px solid #1d130b;box-shadow:0 3px 12px #000a;white-space:nowrap}
+/* v0.18.6 mục 16: nút "⚔️ Xem trận / 🗺️ Bản đồ" nằm trên một dải riêng ngay trên thanh tab (không nổi đè chữ); trang chừa chỗ cho dải */
+#nutGoc{display:none;position:fixed;left:0;right:0;max-width:480px;margin:auto;bottom:50px;height:64px;z-index:8;background:#1d130b;border-top:2px solid #5a3d22;align-items:center;justify-content:center}
+#nutGoc button{font-size:17px;padding:10px 24px;border-radius:26px;border:3px solid #1d130b;box-shadow:0 3px 12px #000a;white-space:nowrap}
+html.coNut body{padding-bottom:calc(134px + env(safe-area-inset-bottom))}
+html.coNut{scroll-padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 #cv{width:100%;height:60vh;display:block;touch-action:none}
 #zb{position:absolute;left:8px;bottom:10px;display:flex;gap:5px;z-index:3}
 #zb button{width:34px;height:34px;border-radius:8px;border:0;background:#1d130bcc;color:#ffd27a;font-size:17px;font-weight:bold}
@@ -91,6 +95,9 @@ table.qt{width:100%;font-size:12px;border-collapse:collapse;text-align:left}tabl
 .dt-dau{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px}.dt-dau b{color:#ffd27a;font-size:18px}
 .dt-buoc{display:flex;gap:6px;margin-bottom:9px}.dt-buoc div{flex:1;padding:8px 6px;border-radius:10px;border:1px solid #4a3420;background:#2b1d12;color:#c9b39a;font-size:12px;text-align:center;cursor:pointer}
 .dt-buoc .on{background:#ffd27a;color:#1d130b;font-weight:bold;border-color:#ffd27a;cursor:default}.dt-buoc .xong{opacity:.75}
+/* v0.18.6 mục 19: ô ② gọn theo chữ, ô ① lấy phần còn lại, cả hai 1 dòng (nhiều loài quá thì "…") → cao bằng nhau */
+.dt-buoc div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dt-buoc .on{flex:0 0 auto;padding:8px 12px}
 .dt-the{background:#2b1d12;border:1px solid #4a3420;border-radius:12px;padding:10px 12px;margin-bottom:9px;color:#f3e6cf}
 .dt-tde{font-weight:bold;color:#ffd27a;margin-bottom:6px;font-size:14px}
 .dt-tac{display:flex;gap:6px}.dt-tac button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 3px;border-radius:10px;border:2px solid #4a3420;background:#1d130b;color:#f3e6cf;font-size:12px}
@@ -146,7 +153,7 @@ canvas{touch-action:none}
 <div id="fbx" style="display:none;background:#e0563f;color:#fff;font-size:12.5px;padding:5px 32px 5px 10px;position:relative;line-height:1.35"><span id="fbt"></span><b onclick="this.parentNode.style.display='none'" style="position:absolute;right:10px;top:6px;font-size:18px;cursor:pointer">✕</b></div>
 <div id="scene" style="position:relative"><canvas id="cv"></canvas><div id="zb"><button onclick="zoomBy(1/1.25)">−</button><button onclick="zoomBy(1.25)">＋</button><button onclick="veTo()" style="font-size:14px">🏠</button></div><div id="tranNut" style="display:none;position:absolute;right:8px;bottom:10px;z-index:3;gap:6px"><button class="b" id="nutRut" onclick="rutTran()" style="background:#8a2a1a;color:#fff">🏳️ Rút lui</button><button class="b" onclick="doiGocTran()">🔄 Góc nhìn</button><button class="b" id="nutTua" onclick="doiTua()">▶️ ×1</button></div></div>
 
-<div id="qs" onclick="bangQuan()"></div><button id="nutGoc" class="b" onclick="doiGoc()"></button>
+<div id="qs" onclick="bangQuan()"></div><div id="nutGoc"><button class="b" onclick="doiGoc()"></button></div>
 <div id="t-to" class="tab on"></div>
 <div id="t-kn" class="tab"></div>
 <div id="t-tc" class="tab"></div>
@@ -258,7 +265,7 @@ var BAL={
 };
 // ===== [src/du_lieu.js] =====
 // ================= DỮ LIỆU =================
-const PHIEN_BAN='0.18.5';
+const PHIEN_BAN='0.18.6';
 // v0.17.2: đo lường (GoatCounter, chỉ trên GitHub Pages) + chế độ quay video cho kênh (?quay=1)
 const QT=new URLSearchParams(location.search),QUAY=QT.get('quay')==='1';
 const DEM=!QUAY&&/github\.io$/.test(location.hostname);   // localhost / trang thử claude.ai / bot: không đếm
@@ -958,9 +965,10 @@ function jobBtns(type){const j=S[type];return `<div class="btns"><button class="
 const khoDayK=k=>k=='f'?S.food>=khoF()*BAL.khoDay:S.water>=khoW()*BAL.khoDay;
 function bamTaiNguyen(k){if(khoDayK(k))moKho(k);else if(coDoi())moDoi()}
 function moKho(k){const f=k=='f',ic=f?'🍖':'💧',X=f?khoF():khoW(),nb=roomsOf(f?'food':'water').length;let sau='';
- {const n0=S.nest;for(let n=n0+1;n<=HANG_MAX&&!sau;n++){S.nest=n;const Y=f?khoF():khoW();if(Y>X)sau=` (lên cấp ${n} chứa ${fmt(Y)} ${ic})`}S.nest=n0}
+ let xa=1;{const n0=S.nest;for(let n=n0+1;n<=HANG_MAX&&!sau;n++){S.nest=n;const Y=f?khoF():khoW();if(Y>X){sau=` (lên cấp ${n} chứa ${fmt(Y)} ${ic})`;xa=n-n0>2}}S.nest=n0}   // v0.18.6 (mục 15): cấp tăng chứa còn xa (> 2 cấp) hoặc hết cấp thì đưa đào buồng kho lên đầu
+ const nang=`🏠 Nâng hang${sau}`,dao=`⛏️ Tổ đông thêm thì kiến đào thêm buồng ${f?'kho ăn':'kho nước'}: mỗi buồng +15%`;
  sfx('bam');openM(`<h3>📦 Kho ${f?'thức ăn':'nước'} ${ic} đầy</h3><p>Hang cấp <b>${S.nest}</b> với ${nb} buồng ${f?'kho ăn':'kho nước'} chỉ chứa tối đa <b>${fmt(X)} ${ic}</b>. Kiếm thêm hay cướp thêm lúc này đều <b>bỏ phí</b>.</p>
- <div class="small" style="text-align:left"><b>Cách tăng sức chứa:</b><br>🏠 Nâng hang${sau}<br>⛏️ Tổ đông thêm thì kiến đào thêm buồng ${f?'kho ăn':'kho nước'}: mỗi buồng +15%<br>🛒 Tiêu bớt: đẻ kiến, học kỹ năng, nâng hang, làm bẫy</div>${coDoi()?'<button class="b g" style="margin-top:10px;width:100%" onclick="closeM();moDoi()">🔁 Đổi 💧 ⇄ 🍖</button>':''}`)}
+ <div class="small" style="text-align:left"><b>Cách tăng sức chứa:</b><br>${(xa?[dao,nang]:[nang,dao]).join('<br>')}<br>🛒 Tiêu bớt: đẻ kiến, học kỹ năng, nâng hang, làm bẫy</div>${coDoi()?'<button class="b g" style="margin-top:10px;width:100%" onclick="closeM();moDoi()">🔁 Đổi 💧 ⇄ 🍖</button>':''}`)}
 function hdr(){const ai=document.getElementById('amic');if(ai&&ai.textContent!='⚙️')ai.textContent='⚙️';
  document.getElementById('food').textContent=fmt(S.food);{const ef=document.getElementById('food'),ew=document.getElementById('water'),df=khoDayK('f'),dw=khoDayK('w');if(df!=ef.classList.contains('khoDay'))ef.classList.toggle('khoDay',df);if(ew&&dw!=ew.classList.contains('khoDay'))ew.classList.toggle('khoDay',dw)}   // v0.18.4 (mục 5): kho đầy thì số chớp
  document.getElementById('water').textContent=fmt(S.water);
@@ -1064,7 +1072,7 @@ function rTo(){
   h+=gon('gac',`🛡️ Đội gác tổ: ${G} con`,`${gs.map((g,k)=>`Cửa ${k+1} ${'🪖'.repeat(g)}${'⬜'.repeat(2-g)}`).join(' · ')}${thieu?' · <span class="hate">⚠ thiếu gác</span>':''}`,0,b)}
  for(const k in TRAPS){const t=TRAPS[k];
   if(!bayMo(k)){if(tabOk('kn')){const e=EBY[BAY_GAP[k]];h+=`<div class="small" style="margin:4px 2px 8px">${t.ic} ${t.n}: chưa cần — lần đầu dùng ở ${e.ic} ${e.n}</div>`}continue}   // v0.18.4 (mục 3)
-  if(!has(t.req))continue;
+  if(!has(t.req)){const e=EBY[BAY_GAP[k]];h+=`<div class="small" style="margin:4px 2px 8px">${t.ic} ${t.n}: cần cho ${e.ic} — học nấc Tổ ${t.req.slice(2)} ở tab Kỹ năng</div>`;continue}   // v0.18.6 (mục 14): loài cần bẫy đã lộ mà chưa học nấc mở bẫy
   const dem=bayDem(k),day=dem>=trapMax(),cho=(S.bayQ||[]).filter(x=>x==k).length,dl=S.bay&&S.bay.k==k;
   h+=`<div class="card"><div class="row"><div><b>${t.ic} ${t.n}</b> × ${S.traps[k]}<span class="small"> / tối đa ${trapMax()}</span><div class="small">Dùng cho: ${bayDung(k).join(' ')||'thú lớn'} · làm mỗi cái ${fmtT(bayT(k))}${cho?` · ${cho} cái đang chờ`:''}</div></div><button class="b" ${day||S.food<t.f||S.water<t.w?'disabled':''} onclick="buildTrap('${k}')">${day?`Đã đầy (${dem}/${trapMax()})`:`${bayOk(k)?'<i class="cham">!</i> ':''}Làm ${fw(t.f,t.w)}`}</button></div>${dl?`<div class="small" style="margin-top:6px">🔨 Đang làm… còn <span data-con="bay">${fmtT((S.bay.end-S.clock)/1000)}</span></div>${bar(S.bay,'bay')}${jobBtns('bay')}`:''}</div>`}
  h+=`<div class="small" style="text-align:center;margin-top:8px">Kiến Chúa Tể v${PHIEN_BAN}</div>`;
@@ -1317,7 +1325,8 @@ function showResult(r){
   :`<span class="hate">💀 THUA.</span>`;
  if(r.rut)msg=`<span class="hate">🏳️ RÚT LUI.</span> ${r.duongMat?`Trên đường chạy về mất thêm ${r.duongMat} con. `:''}Không có chiến lợi phẩm. ${e.n} còn khoảng <b>${Math.round(r.hp*100)}% máu</b> — quay lại trong 10 phút thì nó còn yếu.`;
  if(r.thoat)msg=`<span class="hate">💨 ${e.n} CHẠY THOÁT!</span> Hai cánh quá mỏng, không chặn được. Chỉ nhặt được ${fw(r.lf,r.lw)}, không chiếm được đất và <b>chưa tính là đã hạ — phải đánh lại</b>. Lần sau xếp thêm quân ở ↔️ hai cánh.`;
- if(!r.win&&!r.rut)msg+=` Cả đàn đã ngã xuống. Quân ta quyết phục thù: lần sau đánh hăng hơn 💢`;
+ const back=Object.values(r.back||{}).reduce((a,b)=>a+b,0);
+ if(!r.win&&!r.rut)msg+=`${back?` Đàn kiến bị đánh bật, chỉ ${back} con sống sót.`:' Cả đàn đã ngã xuống.'} Quân ta quyết phục thù: lần sau đánh hăng hơn 💢`;   // v0.18.6 vòng 2: thua mà còn quân sống thì không ghi "cả đàn ngã xuống"
  if(r.xac)msg+=`<br>🍖 ${e.id=='ong'?'Khuân sáp và nhộng ong':'Kéo xác '+e.n} về tổ: +${fmt(r.xac)} thức ăn`;
  if(r.mat)msg+=`<br>🍯 Khiêng sáp mật về: +${r.mat} mật`;
  if(r.batTrung)msg+=`<br>🥚 Bắt trứng về: +${r.batTrung} kiến thợ`;
@@ -1325,7 +1334,6 @@ function showResult(r){
  if(r.land)msg+=`<br><span class="ok">🚩 Chiếm được đất ${e.n}${e.id=='ong'?': kiến thợ đi lấy 🍯 mật được rồi (thẻ chia việc)':''}</span>`;
  if(r.thu!=null)msg+=`<br><span class="hate">😡 Thù hận của ${e.n}: ${r.thu}%${r.thu>=100?' — đầy rồi, nó sẽ kéo cả đàn tới đánh tổ!':anToan()&&r.thu>=90?' (chưa hạ 🔥 Tổ kiến lửa thì chưa kéo tới)':''}</span>`;
  if(0&&r.threat)msg+=r.win?`<br><span class="hate">🔥 Hận thù với loài ${thuongTen(e.n)} — ${TO_KIEN.includes(e.id)?'tàn quân':'đồng loại'} của nó sắp kéo tới báo thù!</span>`:`<br><span class="hate">⚠️ ${e.n} đang tức giận… có thể sẽ đánh trả!</span>`;
- const back=Object.values(r.back).reduce((a,b)=>a+b,0);
  if(back&&r.ve>S.clock)msg+=`<br>🚶 ${back} con đang trên đường về (còn ${fmtT((r.ve-S.clock)/1000)})${r.win?' — về tới tổ mới cộng chiến lợi phẩm vào kho':''}`;
  if(!r.win&&!r.rut)msg+=`<div class="small" style="margin-top:6px">Gợi ý: đọc lại lời trinh sát — chọn đúng chiến thuật, đúng loại kiến, đúng lúc ngày/đêm, mang bẫy nếu cần.</div>`;
  const top=r.rung?'<div class="top">🌲👑</div><p><b>Hạ được tê tê — '+tenTa('đàn kiến của bạn')+' là CHÚA TỂ RỪNG XANH!</b></p>':r.king?'<div class="top">👑</div><p><b>'+tenTa('Đàn kiến của bạn')+' đã lên đầu chuỗi thức ăn. Bạn là KIẾN CHÚA TỂ!</b></p><p class="ok">🌲 Nhưng xa kia còn cả một khu rừng…</p>':'';
@@ -2142,27 +2150,36 @@ const COLONY={den:{c:'#151515'},do:{c:'#ee4a20',h:'#ff7a3a'},lua:{c:'#ff6a22',h:
 const FLY={se:1,gokien:1};
 function bfx(B,x,y,c,n=4,sp=60,g=200,s=1.8){for(let i=0;i<n;i++)B.fx.push({x,y,vx:(Math.random()-.5)*sp*2*B.k,vy:-Math.random()*sp*B.k,l:.3+Math.random()*.35,c,g:g*B.k,s:s*B.k})}
 function mv(o,tx,ty,sp,dt){const dx=tx-o.x,dy=ty-o.y,d=Math.hypot(dx,dy);o.ph+=dt*14;if(d>1){o.ang=Math.atan2(dy,dx);const s=Math.min(d,sp*dt);o.x+=dx/d*s;o.y+=dy/d*s}return d}
-function startBattle(r,army,trap){BD_TRAN=0;
+function startBattle(r,army,trap){BD_TRAN=0;datCao(1);   // v0.18.6 mục 18: khung cảnh cao lên trước khi dựng quân theo H
+
  const e=r.e,doc=H>W*1.3,k=doc?W/340:Math.min(W,H)/400,{ts,m}=armyList(army,MAX_TRAN);   // v0.18: màn dọc → cỡ theo bề ngang
  const B={r,e,trap,m,k,PT:ptOf(e),d:S.dis.find(x=>x.res===r),t:0,ph:0,phT:0,ants:[],foes:[],fx:[],rings:[],bursts:[],cracks:[],swoosh:[],bees:[],stop:0,slow:0,speed:0,speedDir:-1,zoom:1,zoomTo:1,zx:W/2,zy:H/2,zT:0,shake:0,flash:0,banner:'',bannerT:0,col:COLONY[e.id],fly:!!FLY[e.id]};
  B.gy=H*(doc?.3:.34);B.ey=H*(doc?.6:.64);B.sz=(40+Math.log10(e.str+1)*18)*(e.boss?(doc?1.45:1.25):1)*k;B.ex=Math.min(W*.7,W-B.sz*.6);
+ B.y0=B.gy+22*k;B.y1=H-46-8*k;   // v0.18.6 mục 17: dải đứng của quân trên mặt đất: dưới đường chân trời, trên dải nút Rút lui / Góc nhìn / ×1 (cao ~46 px)
+
  const vt0=r.vt||{},soL={},thuL={};ts.forEach(t=>soL[t]=(soL[t]||0)+1);
  const vtCon=t=>{const i=thuL[t]=(thuL[t]||0)+1,ph=vtPhan(t,vt0);let a=0;for(const [p,fr] of ph){a+=fr*soL[t];if(i<=a+1e-9)return p}return ph[ph.length-1][0]};   // v0.18.4: loài chia nhiều vị trí
- B.ants=ts.map((t,id)=>({id,type:t,pos:vtCon(t),x:-20-Math.random()*W*.4,y:H*(.46+Math.random()*.48),alive:1,dieAt:-1,fling:0,vx:0,vy:0,rot:0,ang:0,ph:Math.random()*6,a:1,th:0,rr:.8+Math.random()*.4}));
+ B.ants=ts.map((t,id)=>({id,type:t,pos:vtCon(t),x:-20-Math.random()*W*.4,y:Math.min(B.y1,H*(.46+Math.random()*.48)),alive:1,dieAt:-1,fling:0,vx:0,vy:0,rot:0,ang:0,ph:Math.random()*6,a:1,th:0,rr:.8+Math.random()*.4}));
  if(B.col){const n=Math.max(12,Math.min(44,Math.round(8+Math.sqrt(e.str)*2.4)));
   for(let i=0;i<n;i++)B.foes.push({type:e.boss&&i<4?'to':'linh',col:B.col.c,hc:B.col.h,x:B.ex+(Math.random()-.5)*16*k,y:B.ey,alive:1,dieAt:-1,a:1,ph:Math.random()*6,ang:Math.PI,rot:0,out:.3+Math.random()*2.2,
-   hx:B.ex-20*k-Math.random()*W*.5,hy:B.gy+40*k+Math.random()*(H*.95-B.gy-40*k),vis:0})}
+   hx:B.ex-20*k-Math.random()*W*.5,hy:B.y0+18*k+Math.random()*(B.y1-B.y0-18*k),vis:0})}
  else B.cr={x:B.fly?W*1.05:W+B.sz,y:B.fly?B.gy*.25:B.ey,bx:B.ex,by:e.id=='ong'?B.ey-B.sz*1.05:B.ey,lunge:0,lx:0,ly:0,sink:0,web:0,trapped:0,rot:0,a:1,hurt:0,up:0};
  if(e.id=='ong')B.tree={x:Math.min(W-6*k,B.ex+B.sz*.95),w:B.sz*.34,by:B.cr.by-B.sz*.7,bw:B.sz*.1};   // v0.18.2: tổ ong treo trên cành cây
  setupPhase(B,0);SC.battle=B;nutTran();document.getElementById('zb').style.display='none';
 }
+// v0.18.6 vòng 2: đổi cỡ khung giữa trận → co giãn mọi tọa độ theo tỉ lệ khung mới, tính lại dải đứng B.y0 / B.y1, kẹp lại quân; bỏ hiệu ứng đang bay
+function tranDoiCo(B,Wo,Ho){if(!Wo||!Ho||(Wo==W&&Ho==H))return;const sx=W/Wo,sy=H/Ho,X=/^(x|sx|hx|lx|bx|ex)$/,Y=/^(y|sy|hy|ly|by|fy|ty)$/;
+ const co=o=>{if(!o)return;for(const k in o)if(typeof o[k]=='number'){if(X.test(k))o[k]*=sx;else if(Y.test(k))o[k]*=sy}};
+ B.ants.forEach(co);B.foes.forEach(co);co(B.cr);if(B.cr)B.cr.tr=[];if(B.tree){B.tree.x*=sx;B.tree.by*=sy}B.gy*=sy;B.ey*=sy;B.ex*=sx;B.zx*=sx;B.zy*=sy;
+ B.fx=[];B.bursts=[];B.rings=[];B.cracks=[];B.swoosh=[];B.bees=[];B.y0=B.gy+22*B.k;B.y1=H-46-8*B.k;
+ for(const o of [...B.ants,...B.foes])if(o.alive&&!o.clb&&!(B.cr&&o.type=='bay')){o.y=Math.min(B.y1,B.cr?o.y:Math.max(B.y0,o.y));if(o.sy!=null)o.sy=Math.min(B.y1,B.cr?o.sy:Math.max(B.y0,o.sy));if(o.hy!=null)o.hy=Math.max(B.y0,Math.min(B.y1,o.hy))}}
 function setupPhase(B,p){const l=B.r.log[p],k=B.k;B.ph=p;B.phT=0;B.tac=l.tac;B.surp=0;
  const al=B.ants.filter(a=>a.alive),n=al.length;
  const R0=B.cr?B.sz*.7:B.sz*.9,gr={dau:[],sau:[],canh:[]};al.forEach(a=>{a.via=null;a.tg=null;gr[a.pos||'dau'].push(a)});   // v0.17: dàn quân theo đội hình
  for(const p of ['dau','sau']){const g=gr[p],nr=Math.min(8,Math.max(1,Math.ceil(Math.sqrt(g.length*1.5))));
   g.forEach((a,i)=>{const row=i%nr,col=Math.floor(i/nr);a.sx=Math.max(14*k,B.ex-R0-(p=='dau'?40:115)*k-col*13*k);a.sy=B.ey-(nr-1)*9*k+row*18*k;a.th=Math.PI+(row/Math.max(1,nr-1)-.5)*(p=='dau'?1.5:1.1)})}
- gr.canh.forEach((a,i)=>{const s=i%2?1:-1,j=i>>1;a.sx=B.ex-R0*.4-(j%6)*13*k;a.sy=s<0?B.gy+12*k+(j%3)*11*k:H*.97-(j%3)*11*k;a.th=s*(Math.PI/2-(l.tac=='vay'?.4+(j%4)*.3:0))});
- if(l.tac=='len')al.forEach(a=>{a.sy=Math.min(H*.99,a.sy+H*.1)});
+ gr.canh.forEach((a,i)=>{const s=i%2?1:-1,j=i>>1;a.sx=B.ex-R0*.4-(j%6)*13*k;a.sy=s<0?B.y0+(j%3)*11*k:B.y1-(j%3)*11*k;a.th=s*(Math.PI/2-(l.tac=='vay'?.4+(j%4)*.3:0))});
+ if(l.tac=='len')al.forEach(a=>{a.sy=Math.min(B.y1,a.sy+H*.1)});
  let dead=0;for(const kk in l.lost)dead+=l.lost[kk];
  const nd=l.ok?Math.min(n,Math.round(dead/B.m)):n;
  B.pre=(l.tac=='len'?2.2:l.tac=='vay'?1.4:1)+(p==0?2:0);const s0=p==0?4.6:2.6;   // v0.17.1: đợt 1 dàn quân lâu hơn để thấy đội hình
@@ -2238,9 +2255,10 @@ function bHit(B,x,y,m){B.bursts.push({x,y,t:0,s:(.5+m)*B.sz*.5,n:7+Math.round(m*
  if(m>=.5){B.zoomTo=1+m*.2;B.zx=x;B.zy=y;B.zT=.45}}
 function bCrack(B,x,y){const k=B.k,pts=[];for(let i=0;i<7;i++){const a=i/7*Math.PI*2+Math.random()*.5,l=B.sz*(.35+Math.random()*.45),seg=[];for(let j=1;j<=4;j++)seg.push([x+Math.cos(a)*l*j/4+(Math.random()-.5)*6*k,y+Math.sin(a)*l*j/4*.35+(Math.random()-.5)*3*k]);pts.push(seg)}
  B.cracks.push({x,y,t:0,pts});for(let i=0;i<12;i++)B.fx.push({x:x+(Math.random()-.5)*B.sz*.4,y,vx:(Math.random()-.5)*280*k,vy:-(120+Math.random()*240)*k,l:.6+Math.random()*.4,c:Math.random()<.5?'#6b5030':'#9a8060',g:700*k,s:(2+Math.random()*2.5)*k})}
-function bDon(B,x,y,R,max,m,hg){const k=B.k;let n=0;const gan=B.ants.filter(a=>a.alive&&!a.lung).map(a=>[a,Math.hypot(a.x-x,a.y-y)]).filter(p=>p[1]<R).sort((p,q)=>p[1]-q[1]).slice(0,max).map(p=>p[0]);
+function bDon(B,x,y,R,max,m,hg,hp){const k=B.k;let n=0;const gan=B.ants.filter(a=>a.alive&&!a.lung).map(a=>[a,Math.hypot(a.x-x,a.y-y)]).filter(p=>p[1]<R).sort((p,q)=>p[1]-q[1]).slice(0,max).map(p=>p[0]);
  for(const a of B.ants){if(!a.alive||!(gan.includes(a)||a.lung)||(B.e.id=='ong'&&a.cl))continue;const dx=a.x-x,dy=a.y-y,d=Math.hypot(dx,dy)||1,f=(1-Math.min(1,d/R))*.7+.3,s=1+m*.8;
   a.kvx=(dx/d*260*f+(hg||0)*220*f)*k*s+(a.lung?140*k:0);a.kvy=(dy/d*110*f-80*f)*k*s-(a.lung?60*k:0);a.lung=0;a.lungCd=1.4;n++}
+ if(hp){x=hp[0];y=hp[1]}   // v0.18.6 mục 21: hp = chỗ đặt tia nổ riêng (gà)
  B.rings.push({x,y,t:0,s:.6+m*.9});if(n)bfx(B,x,y,'rgba(150,115,70,.8)',8+Math.round(m*10),90+m*60,120,2.4);bHit(B,x,y,n?m:m*.5);if(n)sfx('vang');return n}
 function veCay(B){const T=B.tree;if(!T)return;const k=B.k,sz=B.sz,c=B.cr,G=B.ey+sz*.28,x=T.x,w=T.w,top=T.by-sz*.45;   // v0.18.2: cây có cành ngang, tổ ong treo dưới cành
  cx.fillStyle='rgba(0,0,0,.18)';ell(x,G+4*k,w*1.3,w*.22);
@@ -2272,7 +2290,7 @@ function updBattle(dt){const B=SC.battle,k=B.k;dt*=QUAY?QTOC:S.tua>1?2:1;
  B.phT+=dt;
  const last=B.ph==B.r.log.length-1&&B.phT>B.PT,won=last&&B.r.win,lost=last&&!B.r.win,c=B.cr;
  if(last&&!B.het){B.het=1;nutTran()}
- const pre=B.phT<B.pre,melee=!pre&&!last;
+ const pre=B.phT<B.pre,melee=!pre&&!last;if(last&&B.txt&&B.txt.s=='XÔNG LÊN!')B.txt=null;   // v0.18.6 vòng 2: trận đã phân thắng thua thì tắt chữ XÔNG LÊN (không hiện cùng 💀 THUA)
  if(B.tac=='len'&&!B.surp&&B.phT>=B.pre){B.surp=1;B.flash=.3;B.shake=.3;sfx('batngo')}
  // con thú
  if(c){const TINH=B.e.id=='ong';
@@ -2288,42 +2306,43 @@ function updBattle(dt){const B=SC.battle,k=B.k;dt*=QUAY?QTOC:S.tua>1?2:1;
   {let hv=isFinite(c.hv)?c.hv:0,ho=isFinite(c.ho)?c.ho:0;const M=B.sz*.18;for(let r=dt;r>0;r-=.016){const h=Math.min(.016,r);hv+=(-ho*90-hv*12)*h;ho+=hv*h}c.ho=Math.max(-M,Math.min(M,ho));c.hv=Math.max(-M*8,Math.min(M*8,hv))}   // v0.18.1: lò xo giật lùi tính từng bước nhỏ + giới hạn (trước NaN/văng xa làm trùm biến mất)
   {if(TINH)c.vx=c.wx=0;const am=(c.sink||c.web?.04:c.trapped?.22:.05)*B.sz*(won||lost||TINH?0:1),tg=(Math.sin(B.t*.55)*.6+Math.sin(B.t*.21+1.3)*.4)*am;   // đi lại qua lại có quán tính
    c.vx=(c.vx||0)+((tg-(c.wx||0))*3-(c.vx||0)*2.2)*dt;c.wx=(c.wx||0)+c.vx*dt;c.wp=(c.wp??B.t)+dt*(1+Math.abs(c.vx)/(B.sz*.12))}
-   if(melee&&!c.up&&c.trapped&&(c.lt??1)>=1&&Math.random()<dt*.7){const al=B.ants.filter(a=>a.alive);if(al.length){const a=al[Math.floor(Math.random()*al.length)],sz=B.sz,x0=c.x+(c.wx||0);   // v0.18.2: 4 kiểu đòn
+   if(melee&&!c.up&&c.trapped&&(c.lt??1)>=1&&Math.random()<dt*.7){let al=B.ants.filter(a=>a.alive);if(B.e.id=='ga'){const x0=c.x+(c.wx||0),p=gaPhe(B,x0),m=al.filter(a=>a.type!='bay'&&(a.x<x0?-1:1)==p);if(m.length)al=m}   // v0.18.6 mục 21: gà vồ kiến phía đàn chính
+   if(al.length){const a=al[Math.floor(Math.random()*al.length)],sz=B.sz,x0=c.x+(c.wx||0);   // v0.18.2: 4 kiểu đòn
     const A=TINH?'ong':['vo','dap','quet','huc','vo'][Math.floor(Math.random()*5)];c.atk=A;c.lt=0;c.hit=0;
     if(A=='dap'){c.lx=x0-sz*.5;c.ly=c.y+sz*.25}else if(A=='quet'){c.lx=x0-sz*.55;c.ly=c.y+sz*.05;sfx('vut')}else if(A=='huc'){c.lx=x0-sz*1.3;c.ly=c.y;B.speed=.6;B.speedDir=-1;sfx('vut')}else{c.lx=a.x;c.ly=a.y;if(A=='ong')sfx('ong')}}}
    if(c.atk=='ong'&&(c.lt??1)<.7&&B.bees.length<70&&Math.random()<dt*45)B.bees.push({x:c.x,y:c.y+B.sz*.15,tx:c.lx+(Math.random()-.5)*B.sz*.5,ty:c.ly+(Math.random()-.5)*B.sz*.25,t:0,d:.3+Math.random()*.25,w:(Math.random()-.5)*B.sz*.7,h:B.sz*(.2+Math.random()*.35),ph:Math.random()*6});
-   if((c.lt??1)<1&&!c.hit&&c.lw>.85){c.hit=1;const A=c.atk||'vo',sz=B.sz;
-    if(A=='dap'){bDon(B,c.lx,c.ly,sz*.8,18,1);bCrack(B,c.lx,c.ly);sfx('dap')}
-    else if(A=='quet'){bDon(B,c.lx,c.ly,sz*.8,14,.65);B.swoosh.push({x:c.x+(c.wx||0)-sz*.1,y:c.y,r:sz*.85,a0:Math.PI+1.1,a1:Math.PI-1.1,t:0})}
-    else if(A=='huc')bDon(B,c.lx,c.ly,sz*.6,14,.85,-1);
+   if((c.lt??1)<1&&!c.hit&&c.lw>.85){c.hit=1;const A=c.atk||'vo',sz=B.sz,hp=B.e.id=='ga'?gaTia(B,c,{dap:.25,huc:.85,quet:.2}[A]||.45):undefined;
+    if(A=='dap'){bDon(B,c.lx,c.ly,sz*.8,18,1,0,hp);bCrack(B,c.lx,c.ly);sfx('dap')}
+    else if(A=='quet'){bDon(B,c.lx,c.ly,sz*.8,14,.65,0,hp);B.swoosh.push({x:c.x+(c.wx||0)-sz*.1,y:c.y,r:sz*.85,a0:Math.PI+1.1,a1:Math.PI-1.1,t:0})}
+    else if(A=='huc')bDon(B,c.lx,c.ly,sz*.6,14,.85,-1,hp);
     else if(A=='ong'){bDon(B,c.lx,c.ly,sz*.45,9,.4);const lv=B.ants.filter(a=>a.alive&&a.cl>=1);for(let i=0;i<2&&lv.length;i++){const a=lv.splice(Math.floor(Math.random()*lv.length),1)[0];a.cl=-1;a.vx=(Math.random()-.5)*90*k;a.vy=-60*k;a.lung=0;a.fy=B.ey+(Math.random()-.3)*B.sz*.4;bfx(B,a.x,a.y,'#ffe066',5,60,120,1.6)}}
-    else{bDon(B,c.lx,c.ly,sz*.45,10,.55);sfx('quat')}}
+    else{bDon(B,c.lx,c.ly,sz*.45,10,.55,0,hp);sfx('quat')}}
   if(won){const q=B.phT-B.PT;if(TINH){const G=B.ey-c.by+B.sz*.02;if(q>.15&&!c.vo){B.gay=1;c.fv=(c.fv||0)+dt*B.sz*7;c.dy=(c.dy||0)+c.fv*dt;c.rot=Math.min(1.2,(c.rot||0)+dt*1.4);if(c.dy>=G){c.dy=G;c.vo=1;c.fv=0;const y=c.by+G;bHit(B,c.x,y,.9);bCrack(B,c.x,y+B.sz*.2);sfx('dap');B.shake=.5;bfx(B,c.x,y,'#f2b233',26,150,260,3);bfx(B,c.x,y,'#a8621a',14,110,240,3.4)}}}else{c.rot=Math.min(1.5,q*2.2);if(q>.9)c.x-=55*k*dt}}
   if(lost&&c.lt>=1){c.atk=TINH?'ong':'vo';c.lt=0;c.lx=c.x-B.sz*.8;c.ly=c.y;c.hit=0}
  }
  // v0.18.2: kiến xông lên đồng loạt theo đợt; đòn cuối quay chậm
  if(melee&&!(B.xung>0)){B.xungT=(B.xungT??(2.5+Math.random()*2))-dt;if(B.xungT<=0){B.xung=.55;B.xungT=3.5+Math.random()*2.5;B.speed=Math.max(B.speed,.45);B.speedDir=1;sfx('xung');B.txt={s:'XÔNG LÊN!',t:0,d:.9,px:.085,c:'#fff',y:.86}}}
  if(B.r.win&&B.ph==B.r.log.length-1&&!B.xko&&B.phT>B.PT-.75&&B.phT<B.PT){B.xko=1;B.xung=.6;B.speed=.5;B.speedDir=1;sfx('xung')}
- if(B.xung>0){B.xung-=dt;if(B.xung<=0){B.xung=0;const fv=B.foes.filter(f=>f.alive&&f.vis);let x,y;if(c){x=c.x+(c.wx||0)-B.sz*.25;y=c.y}else if(fv.length){x=fv.reduce((s,f)=>s+f.x,0)/fv.length;y=fv.reduce((s,f)=>s+f.y,0)/fv.length}
+ if(B.xung>0){B.xung-=dt;if(B.xung<=0){B.xung=0;const fv=B.foes.filter(f=>f.alive&&f.vis);let x,y;if(c){x=c.x+(c.wx||0)-B.sz*.25;y=c.y;if(B.e.id=='ga'){x=c.x+(c.wx||0)-(Math.cos(c.gH||Math.PI)<0?-1:1)*B.sz*.25;y=c.y+B.sz*.12}}else if(fv.length){x=fv.reduce((s,f)=>s+f.x,0)/fv.length;y=fv.reduce((s,f)=>s+f.y,0)/fv.length}   // v0.18.6 mục 21: kiến xông trúng gà: tia nổ ở thân sau, không ở đầu
   if(x!=null){bHit(B,x,y,.7);if(c)c.hurt=.9;bfx(B,x,y,'#fff6c0',10,120,160,2)}}}
  if(won&&!B.ko){B.ko=1;B.slow=1.6;const x=c?c.x+(c.wx||0):B.ex+20*k,y=c?c.y:B.ey;bHit(B,x,y,1);B.zoomTo=1.35;B.zT=1.8;B.stop=.14;sfx('ko');B.txt={s:c&&B.e.id!='ong'?'HẠ GỤC!':'PHÁ TỔ!',t:0,d:2.4,px:.15,c:'#ffd23f',y:.62}}
  // phe địch: cả đàn kiến / mối tràn ra từ tổ
  const alA=B.ants.filter(a=>a.alive);
  for(const f of B.foes){
   if(!f.alive){if(f.fl){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=520*k*dt;f.rot+=9*dt;if(f.y>f.fy){f.y=f.fy;f.vy*=-.3;f.vx*=.5;if(Math.abs(f.vy)<40*k){f.fl=0;f.rot=Math.PI}}}f.a=Math.max(0,f.a-dt*.3);continue}
-  if(f.dieAt>=0&&B.phT>=f.dieAt){f.alive=0;f.rot=Math.PI;f.fl=1;f.vx=(70+Math.random()*150)*k;f.vy=-(160+Math.random()*150)*k;f.fy=f.y+12*k;bHit(B,f.x,f.y,Math.random()<.2?.35:.2);sfx('dich');bfx(B,f.x,f.y,'#ffb070',5,50);continue}
+  if(f.dieAt>=0&&B.phT>=f.dieAt){f.alive=0;f.rot=Math.PI;f.fl=1;f.vx=(70+Math.random()*150)*k;f.vy=-(160+Math.random()*150)*k;f.fy=Math.min(B.y1,f.y+12*k);if(!c)f.vy=Math.max(f.vy,-Math.sqrt(2*520*k*Math.max(0,f.y-B.y0)));bHit(B,f.x,f.y,Math.random()<.2?.35:.2);sfx('dich');bfx(B,f.x,f.y,'#ffb070',5,50);continue}
   if(B.ph==0&&B.phT<f.out){f.vis=0;continue}f.vis=1;
   let tx=f.hx,ty=f.hy;
   if(lost){tx=-80;ty=f.y}
-  const d=mv(f,tx,ty,(lost?110:85)*k,dt);if(melee&&d<5*k){f.ang=Math.PI+Math.sin(B.t*6+f.ph)*.5;f.x+=Math.sin(B.t*22+f.ph)*.6}}
+  const d=mv(f,tx,ty,(lost?110:85)*k,dt);f.y=Math.max(B.y0,Math.min(B.y1,f.y));if(melee&&d<5*k){f.ang=Math.PI+Math.sin(B.t*6+f.ph)*.5;f.x+=Math.sin(B.t*22+f.ph)*.6}}
  // quân ta
  const alF=B.foes.filter(f=>f.alive&&f.vis);
  const TI=c&&B.e.id=='ong';
  for(const a of B.ants){
   if(!a.alive){if(a.fling){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=520*k*dt;a.rot+=9*dt;if(a.y>a.fy){a.y=a.fy;a.vy*=-.3;a.vx*=.5}}a.a=Math.max(0,a.a-dt*.4);continue}
   if(a.dieAt>=0&&B.phT>=a.dieAt){a.alive=0;a.dead=1;sfx(c?'quat':'chet');if(a.fling)sfx('vang');
-   if(c){if((c.lt??1)>=.8){c.atk=B.e.id=='ong'?'ong':'vo';c.lt=0;c.lx=a.x;c.ly=a.y;c.hit=0}B.shake=Math.max(B.shake,.18)}
-   if(TI&&a.cl>0){a.fling=1;a.vx=(Math.random()-.5)*120*k;a.vy=-80*k;a.fy=B.ey+(Math.random()-.3)*B.sz*.4}else if(a.fling){a.vx=(a.x<(c?c.x:B.ex)?-1:1)*(90+Math.random()*150)*k;a.vy=-(230+Math.random()*150)*k;a.fy=a.y+20*k}else a.rot=Math.PI;
+   if(c){if((c.lt??1)>=.8&&(B.e.id!='ga'||(a.x<c.x+(c.wx||0)?-1:1)==gaPhe(B,c.x+(c.wx||0)))){c.atk=B.e.id=='ong'?'ong':'vo';c.lt=0;c.lx=a.x;c.ly=a.y;c.hit=0}B.shake=Math.max(B.shake,.18)}
+   if(TI&&a.cl>0){a.fling=1;a.vx=(Math.random()-.5)*120*k;a.vy=-80*k;a.fy=B.ey+(Math.random()-.3)*B.sz*.4}else if(a.fling){a.vx=(a.x<(c?c.x:B.ex)?-1:1)*(90+Math.random()*150)*k;a.vy=-(230+Math.random()*150)*k;a.fy=Math.min(B.y1,a.y+20*k);if(!c)a.vy=Math.max(a.vy,-Math.sqrt(2*520*k*Math.max(0,a.y-B.y0)))}else a.rot=Math.PI;
    bfx(B,a.x,a.y,'#ff5a3a',4,40);continue}
    if(a.kvx||a.kvy){a.x+=a.kvx*dt;a.y+=a.kvy*dt;const dm=Math.exp(-5*dt),v=Math.hypot(a.kvx,a.kvy);a.kvx*=dm;a.kvy*=dm;a.rot=(a.rot||0)+(v>40*k?12*dt:0);if(v<15*k){a.kvx=a.kvy=0;a.rot=0}}
    if(a.lungCd>0)a.lungCd-=dt;
@@ -2350,7 +2369,7 @@ function updBattle(dt){const B=SC.battle,k=B.k;dt*=QUAY?QTOC:S.tua>1?2:1;
    if(a.tg){const g=a.id*2.399;tx=a.tg.x+Math.cos(g)*12*k;ty=a.tg.y+Math.sin(g)*7*k}else{tx=B.ex-28*k+Math.cos(a.th)*24*k;ty=B.ey+Math.sin(a.th)*16*k}
    if(won&&B.phT>B.PT+.5){a.carry='e';tx=-60;ty=a.y;sp=120*k}}
   if(B.xung>0){sp*=2.6;if(TI){if(!a.clb)tx=lerp(tx,c.x,.3)}else if(c){tx=lerp(tx,c.x,.3);ty=lerp(ty,c.y,.3)}else{tx+=18*k}}
-  const d=mv(a,tx,ty,sp,dt);if(a.clb&&d<4*k&&a.cl<4)a.cl++;
+  const d=mv(a,tx,ty,sp,dt);if(!c)a.y=Math.max(B.y0,Math.min(B.y1,a.y));else if(!a.clb&&a.type!='bay')a.y=Math.min(B.y1,a.y);if(a.clb&&d<4*k&&a.cl<4)a.cl++;
   if(melee&&d<5*k&&(!TI||a.cl==4||a.type=='bay')){
    if(c)a.ang=Math.atan2(c.y-a.y,c.x-a.x);else if(a.tg)a.ang=Math.atan2(a.tg.y-a.y,a.tg.x-a.x);
    a.x+=Math.sin(B.t*25+a.ph)*.5;
@@ -2369,7 +2388,7 @@ function doiTua(){S.tua=S.tua>1?1:2;sfx('bam');nutTran();save()}
 function doiGocTran(){S.gocT=S.gocT=='tren'?'ngang':'tren';sfx('bam');save()}
 function rutTran(){const B=SC.battle;if(!B||!B.d||B.r.ap||B.rut||B.het)return;B.r.daXem=1;const ph=B.e.seq?2:1,q=Math.min(B.r.log.length/ph,(B.ph+Math.min(1,B.phT/B.PT))/ph);rutLui(B.d,q);B.rut=1;B.rutT=0;B.banner='🏳️ RÚT LUI!';B.bannerT=2;sfx('bam');for(const a of B.ants)if(a.alive)a.dieAt=-1;nutTran();save()}
 function endBattle(){const B=SC.battle;if(!B||QUAY)return;   // chế độ quay: giữ cảnh cuối (quân khiêng chiến lợi phẩm về)
-SC.battle=null;B.r.daXem=1;if(B.d&&B.d.res===B.r&&!B.r.ap){ketTran(B.d);save()}nutTran();document.getElementById('zb').style.display='';showResult(B.r)}
+SC.battle=null;datCao(0);B.r.daXem=1;if(B.d&&B.d.res===B.r&&!B.r.ap){ketTran(B.d);save()}nutTran();document.getElementById('zb').style.display='';showResult(B.r)}
 // ===== [src/sprite_ga.js] =====
 // ===== GÀ TRỐNG BẰNG SPRITE ĐÃ DUYỆT (v0.18.5 mục 20; ảnh mẫu "ga-sprite-v2") =====
 // Ảnh: ANH.ga do cong_cu/xay.js nhúng (src/anh/ga_sprite.webp + .json, đóng gói bằng cong_cu/dong_goi_anh.js).
@@ -2377,7 +2396,22 @@ SC.battle=null;B.r.daXem=1;if(B.d&&B.d.res===B.r&&!B.r.ap){ketTran(B.d);save()}n
 // Ảnh chưa giải mã xong hoặc trình duyệt không đọc được WebP -> vẽ tạm bằng code cũ (gaMoi, src/hoat_canh_tran.js).
 // Chỉ đổi hình: không gọi Math.random, không đổi trạng thái trận ngoài c.gH (góc quay mặt để làm mượt).
 const GA_SP=(()=>{if(typeof ANH=='undefined'||!ANH.ga)return null;const o={im:new Image(),m:ANH.ga.meta,ok:0};o.im.src=ANH.ga.src;
- o.cho=(o.im.decode?o.im.decode():new Promise((ok,loi)=>{o.im.onload=ok;o.im.onerror=loi})).then(()=>{o.ok=1},()=>{o.ok=o.im.naturalWidth?1:-1});return o})();
+ o.cho=(o.im.decode?o.im.decode():new Promise((ok,loi)=>{o.im.onload=ok;o.im.onerror=loi})).then(()=>{let c=null;try{c=gaNetDuoi(o.im,o.m)}catch(e){}if(!c)return;   // lỗi xử lý: giữ ảnh gốc
+  // vòng 2 ý 4: canvas xử lý (willReadFrequently, nằm ở bộ nhớ thường) → ImageBitmap để vẽ mỗi khung; không có / lỗi thì chép sang canvas thường
+  const thuong=()=>{const d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);o.im=d};
+  if(typeof createImageBitmap=='function')return createImageBitmap(c).then(b=>{o.im=b},thuong);thuong()}).then(()=>{o.ok=1},()=>{o.ok=o.im.naturalWidth||o.im.width?1:-1});return o})();
+// v0.18.6 mục 21: các hàng dáng mổ — đuôi giữ độ đậm như khung đứng: vùng đuôi (điểm xám ngả xanh, nửa trên ô, giảm dần từ 45% tới 62% chiều cao ô)
+// tối đi còn 80%, rồi làm đậm khe giữa các lông (chỉ tối đi ở điểm tối hơn xung quanh) — vòng 2: trước chỉ làm đậm khe, đuôi vẫn nhạt.
+// Làm một lần lúc tải ảnh (~2,3 triệu điểm), ra canvas dùng thay ảnh. Lỗi (canvas bị khóa…) thì giữ ảnh gốc.
+function gaNetDuoi(im,m){const W=im.naturalWidth||im.width,Hh=im.naturalHeight||im.height,cv2=document.createElement('canvas');cv2.width=W;cv2.height=Hh;const g=cv2.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+ const oh=m.o[1],R=2,AMT=3,K=.8,n=2*R+1;for(const hang of Object.values(m.dang.mo.hang)){const y0=hang*oh,w=W,h=Math.min(oh,Hh-y0);if(h<=0)continue;const D=g.getImageData(0,y0,w,h),p=D.data,L=new Float32Array(w*h),T=new Float32Array(w*h),du=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++){const yy=Math.floor(i/w)/h,wt=yy<.45?1:yy>.62?0:(.62-yy)/.17,r=p[i*4],gg=p[i*4+1],bb=p[i*4+2],mx=Math.max(r,gg,bb);
+   if(wt>0&&p[i*4+3]>200&&mx-Math.min(r,gg,bb)<=50&&mx<=215&&bb>=r-6){du[i]=1;const k=1-(1-K)*wt;p[i*4]=r*k;p[i*4+1]=gg*k;p[i*4+2]=bb*k}
+   L[i]=(p[i*4]*.3+p[i*4+1]*.59+p[i*4+2]*.11)*p[i*4+3]/255}
+  for(let y=0;y<h;y++){const r=y*w;let s=0;for(let x=-R;x<=R;x++)s+=L[r+Math.min(w-1,Math.max(0,x))];for(let x=0;x<w;x++){T[r+x]=s/n;s+=L[r+Math.min(w-1,x+R+1)]-L[r+Math.max(0,x-R)]}}
+  for(let x=0;x<w;x++){let s=0;for(let y=-R;y<=R;y++)s+=T[Math.min(h-1,Math.max(0,y))*w+x];for(let y=0;y<h;y++){const i=y*w+x,b=s/n;s+=T[Math.min(h-1,y+R+1)*w+x]-T[Math.max(0,y-R)*w+x];
+   if(!du[i])continue;const dl=Math.min(0,L[i]-b)*AMT;p[i*4]+=dl;p[i*4+1]+=dl;p[i*4+2]+=dl}}
+  g.putImageData(D,0,y0)}return cv2}
 const GA_HUONG=[['ngang',0],['cheo_truoc',40],['truoc',75],['cheo_sau',-55],['sau',-75]];   // độ: + là quay về phía người xem
 const GA_NEN=2;   // vòng 2: 1 px dọc trên màn ≈ 0,5 px chiều sâu -> chỉ quay chéo sau / sau khi đàn kiến ở hẳn phía trên (dáng nghiêng dễ đọc hơn)
 // Gọi từ drawCr (src/ve_tran.js): thêm dáng + hướng vào st. x = vị trí ngang hiện tại của gà (đã cộng đi lại).
@@ -2393,7 +2427,7 @@ function gaSt(B,c,st){const sz=B.sz,x=c.x+(c.wx||0),dt=Math.min(.1,B.rd||0);
  const lat=Math.cos(c.gH)<0,deg=Math.atan2(Math.sin(c.gH),Math.abs(Math.cos(c.gH)))*180/Math.PI;
  let h=GA_HUONG[0];for(const g of GA_HUONG)if(Math.abs(g[1]-deg)<Math.abs(h[1]-deg))h=g;
  c.gCd=(c.gCd||0)-dt;if(c.hurt>(c.gHu||0)+.05&&c.gCd<=0){c.gFl=.07;c.gFm=c.hurt>=.5?.6:.25;c.gCd=.3}else c.gFl=(c.gFl||0)-dt;c.gHu=c.hurt;   // vòng 2: chớp ~1–2 khung, cách nhau ≥ 0,3 giây
- if(GA_SP&&GA_SP.ok===1)st.fl=c.gFl>0?c.gFm:0;   // veDo trộn .6*fl: đòn nặng 36%, bị cắn 15% (bản vẽ code giữ như cũ)
+ if(GA_SP&&GA_SP.ok===1){st.fl=c.gFl>0?c.gFm:0;st.flc='255,248,225'}   // v0.18.6 mục 21: chớp sáng màu kem thay đỏ (vẫn thấy lông); veDo trộn .6*fl: đòn nặng 36%, bị cắn 15% (bản vẽ code giữ như cũ)
  st.dang=danh?'mo':di&&!(st.ngu&&!vao)?'di':'dung';st.huong=h[0];st.lat=lat;st.lt=c.lt??1;return st}
 // Cùng chữ ký VE: (c, s, st). Không tự vẽ bóng (bóng dưới chân do drawCr vẽ một lần). Điểm chạm đất đặt ở (±4k, 43k) như chân gà vẽ code cũ (k = s/100), cao gà ≈ s.
 function gaSprite(c,s,st){const G=GA_SP;if(!G||G.ok!==1)return gaMoi(c,s,st);
@@ -2403,6 +2437,10 @@ function gaSprite(c,s,st){const G=GA_SP;if(!G||G.ok!==1)return gaMoi(c,s,st);
  const [ow,oh]=m.o,[gx,gy]=m.diem_cham_dat,sc=s/m.px_moi_don_vi_cao,lat=st.lat??true;
  c.save();c.translate((lat?4:-4)*k,43*k);if(lat)c.scale(-1,1);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
  c.drawImage(G.im,f*ow,hang*oh,ow,oh,-gx*sc,-gy*sc,ow*sc,oh*sc);c.restore()}
+// v0.18.6 mục 21 (chỉ hoạt cảnh): phía có đàn kiến chính trên mặt đất (-1 trái, 1 phải) — cùng cách gaSt chọn hướng nhìn
+const gaPhe=(B,x)=>{let L=0,R=0;for(const a of B.ants)if(a.alive&&!a.lung&&!(a.cl>0)&&a.type!='bay'&&a.x>-10)a.x<x?L++:R++;return L>=R?-1:1};
+// điểm đặt tia nổ khi gà ra đòn: trước mỏ thêm 0,35 thân, sát mặt đất (trước đặt ngay chỗ kiến = trùm lên đầu gà)
+function gaTia(B,c,mx){const sz=B.sz,x0=c.x+(c.wx||0),f=Math.cos(c.gH||Math.PI)<0?-1:1,lw=Math.max(0,c.lw||0);return [x0+(c.lx-x0)*mx*lw+f*sz*.85,c.y+(c.ly-c.y)*.3*lw+sz*.4]}
 VE.ga=gaSprite;   // v0.18.5: sprite đã duyệt; gaMoi giữ làm đường lui
 // ===== [src/ve_tran.js] =====
 // v0.11: trùm vẽ mượt — không dùng cx.filter mỗi khung (rất nặng trên điện thoại); nháy đỏ bằng lớp phủ trên canvas phụ
@@ -2410,7 +2448,7 @@ const OFC=document.createElement('canvas'),OFX=OFC.getContext('2d');
 function veDo(c,ve,sz,st,fl){const m=c.getTransform(),sc=Math.min(4,Math.hypot(m.a,m.b)||1),hw=sz*1.7,px=Math.ceil(hw*2*sc);
  if(OFC.width!=px){OFC.width=OFC.height=px}else{OFX.setTransform(1,0,0,1,0,0);OFX.clearRect(0,0,px,px)}
  OFX.globalCompositeOperation='source-over';OFX.globalAlpha=1;OFX.setTransform(sc,0,0,sc,px/2,px/2);ve(OFX,sz*1.05,st);
- OFX.setTransform(1,0,0,1,0,0);OFX.globalCompositeOperation='source-atop';OFX.fillStyle=`rgba(255,45,30,${.6*fl})`;OFX.fillRect(0,0,px,px);OFX.globalCompositeOperation='source-over';
+ OFX.setTransform(1,0,0,1,0,0);OFX.globalCompositeOperation='source-atop';OFX.fillStyle=`rgba(${st&&st.flc||'255,45,30'},${.6*fl})`;OFX.fillRect(0,0,px,px);OFX.globalCompositeOperation='source-over';
  c.drawImage(OFC,-hw,-hw,hw*2,hw*2)}
 // thú vẽ bằng emoji: viền tối / đỏ vẽ sẵn một lần rồi dùng lại (trước vẽ 9 lần + filter mỗi khung)
 const EMO={};
@@ -2433,14 +2471,16 @@ function drawCr(B){const c=B.cr,k=B.k,sz=B.sz,lw=c.lw||0,wx=(c.wx||0)+(c.ho||0);
  let fl=c.hurt>0?Math.min(1,c.hurt/.45):0;const ve=VE[B.e.id],th=Math.sin(B.t*2.2);
  const st=ve?{t:wp,hurt:c.hurt,lunge:c.lunge,up:c.up,ph2:B.e.id=='tete'?(B.ph==0&&B.phT>2.5&&B.phT<B.PT):B.ph>0,ngu:B.tac=='len'&&!B.surp&&B.ph==0}:null;if(st&&B.e.id=='ga'){gaSt(B,c,st);fl=st.fl??fl}   // v0.18.5: dáng + hướng cho sprite gà (src/sprite_ga.js)
  c.tr=c.tr||[];c.tr.unshift([x,y]);if(c.tr.length>9)c.tr.length=9;
- if(ve&&!TINH&&lw>.15&&A!='quet'){const GA=B.e.id=='ga'&&GA_SP&&GA_SP.ok===1;for(const i of GA?[3,1]:[8,5,2]){const p=c.tr[i];if(!p)continue;cx.save();cx.globalAlpha=GA?.1+.05*(3-i)/2:.12+.07*(8-i)/3;cx.translate(p[0],p[1]);cx.rotate(c.rot+rq);ve(cx,sz*1.05,st);cx.restore()}}cx.globalAlpha=1;   // vệt bóng khi lao (sprite gà vòng 2: 2 bóng gần, đậm 10–15%)
+ const GA_=B.e.id=='ga'&&GA_SP&&GA_SP.ok===1,dich=GA_&&c.tr[3]?Math.hypot(c.tr[0][0]-c.tr[3][0],c.tr[0][1]-c.tr[3][1]):0;c.gTr=0;   // v0.18.6 mục 21: sprite gà chỉ có bóng mờ khi thật sự lao / dời chỗ (> 0,3 thân trong 3 khung ≈ 0,15 giây: cú lao / húc thật), mổ tại chỗ thì không
+ if(ve&&!TINH&&lw>.15&&A!='quet'&&(!GA_||dich>sz*.3)){const GA=GA_;c.gTr=1;for(const i of GA?[3,1]:[8,5,2]){const p=c.tr[i];if(!p)continue;cx.save();cx.globalAlpha=GA?.1+.05*(3-i)/2:.12+.07*(8-i)/3;cx.translate(p[0],p[1]);cx.rotate(c.rot+rq);ve(cx,sz*1.05,st);cx.restore()}}cx.globalAlpha=1;   // vệt bóng khi lao (sprite gà vòng 2: 2 bóng gần, đậm 10–15%)
  cx.save();cx.translate(x,y);
  if(ve){cx.rotate(c.rot+rq+th*.015-vx/sz*.12-(c.ho||0)/sz*.5);cx.scale(1+th*.025+sq,1-th*.025-sq);   // thở + nghiêng theo hướng đi, bị cắn thì ngửa ra
   if(fl>.02)veDo(cx,ve,sz,st,fl);else ve(cx,sz*1.05,st);cx.restore();cx.globalAlpha=1}
  else{cx.rotate(Math.sin(B.t*(B.phT>2.2?11:2.5))*(B.phT>2.2?.1:.04)+c.rot+(c.ho||0)/sz*.4);
   const im=emojiVien(B.e.ic,sz,c.hurt>0&&Math.sin(B.t*20)>0),w=im.width/im.sc;cx.drawImage(im,-w/2,-w/2,w,w);cx.restore();cx.globalAlpha=1}
  if(c.sink){cx.fillStyle='#d8bd7c';cx.beginPath();cx.ellipse(c.bx,c.by+sz*.34,sz*.75,sz*.15,0,0,Math.PI);cx.fill()}
- if(c.web){cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=1.1*k;cx.beginPath();
+ if(c.web){cx.strokeStyle='rgba(255,255,255,.45)';cx.lineWidth=.8*k;   // v0.18.6 vòng 2: lưới keo trước thân thú mảnh / mờ hơn (trước .7, 1,1k)
+ cx.beginPath();
   for(let i=0;i<10;i++){const a=i/10*Math.PI*2;cx.moveTo(x+Math.cos(a)*sz*.55,y+Math.sin(a)*sz*.4);cx.lineTo(x+Math.cos(a+2.3)*sz*.5,y+Math.sin(a+2.3)*sz*.38)}
   for(const s of[-1,1]){cx.moveTo(x+s*sz*.3,y-sz*.2);cx.lineTo(c.bx+s*sz*.75,c.by-sz*.65);cx.moveTo(x+s*sz*.3,y+sz*.2);cx.lineTo(c.bx+s*sz*.8,c.by+sz*.35)}cx.stroke();
   cx.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<5;i++)if(Math.sin(B.t*4+i*1.3)>.6)ell(x+Math.cos(i*1.9)*sz*.4,y+Math.sin(i*1.9)*sz*.3,1.4*k,1.4*k)}
@@ -2522,9 +2562,15 @@ function drawBattle(dt){updBattle(dt);const B=SC.battle;if(!B)return;
 // v0.17.2: thanh địa chỉ co/giãn khi cuộn làm chiều cao đổi liên tục → chỉ đo lại khi đổi chiều ngang hoặc cao đổi trên 25% (cảnh tổ không giật, kiến không biến mất)
 let W0=0,H0=0;
 function resize(){if(!cv.clientWidth&&W)return;DPR=devicePixelRatio||1;const w=cv.clientWidth||400,vh=Math.round(QUAY?innerHeight:(window.visualViewport&&visualViewport.height)||innerHeight||720);
- if(!QUAY&&W0&&w==W0&&Math.abs(vh-H0)<H0*.25)return;W0=w;H0=vh;W=w;
- H=QUAY?vh:Math.max(260,Math.round(vh*.6));cv.style.height=H+'px';
- cv.width=W*DPR;cv.height=H*DPR;SC.wk=[];SC.ft={};SC.army=[]}
+ if(!QUAY&&W0&&w==W0&&Math.abs(vh-H0)<(SC.battle?3:H0*.25))return;const Wo=W,Ho=H;W0=w;H0=vh;W=w;   // v0.18.6 vòng 2: đang có trận thì đo lại cả khi cao đổi ít (khung trận vừa sát dải nút)
+ H=caoCv(vh,!!SC.battle);cv.style.height=H+'px';
+ cv.width=W*DPR;cv.height=H*DPR;SC.wk=[];SC.ft={};SC.army=[];if(SC.battle)tranDoiCo(SC.battle,Wo,Ho);datNutGoc()}
+// v0.18.6 mục 18: đang có trận thì khung cảnh cao tới sát dải nút "🗺️ Bản đồ" (trước 60% màn → mảng nâu trống ~40% bên dưới)
+function caoCv(vh,tran){if(QUAY)return vh;if(!tran)return Math.max(260,Math.round(vh*.6));
+ const q=document.getElementById('qs'),n=document.querySelector('nav'),hd=document.querySelector('header'),fb=document.getElementById('fbx'),top=(hd?hd.offsetHeight:0)+(fb&&fb.offsetParent?fb.offsetHeight:0);   // vòng 2: đo theo thanh trên (khung cảnh bị ẩn lúc đang xem Bản đồ thì đo cv ra 0)
+ return Math.max(260,Math.round(vh-top-(q&&q.offsetHeight||31)-(n&&n.offsetHeight||50)-64-6))}   // 64 = dải #nutGoc, 6 = viền; #qs ẩn thì tạm lấy 31, khung đầu xem trận đo lại (frame)
+function datCao(tran){if(!W0||QUAY)return;const h=caoCv(H0,tran);if(h==H)return;const Ho=H;H=h;cv.style.height=H+'px';cv.width=W*DPR;cv.height=H*DPR;SC.wk=[];SC.ft={};SC.army=[];if(SC.battle)tranDoiCo(SC.battle,W,Ho)}   // gọi lúc vào / ra trận, khung đầu xem trận
+function datNutGoc(){const b=document.getElementById('nutGoc'),n=document.querySelector('nav');if(b&&n&&b.style.display!='none')b.style.bottom=n.getBoundingClientRect().height+'px'}
 addEventListener('resize',resize);resize();
 let lf=performance.now();
 let BD_TRAN=0,lfD=0,nutG='';
@@ -2532,8 +2578,8 @@ function doiGoc(){BD_TRAN=BD_TRAN?0:1;sfx('bam');if(BD_TRAN){BD_KEY='';rTc()}}
 function frame(t){requestAnimationFrame(frame);if(t-lf<28)return;const dt=Math.min(.1,(t-lf)/1000);lf=t;
  const dg=SC.battle||SC.raid;if(!dg)BD_TRAN=0;const coBd=tab=='tc'&&(sel.i<0||sel.buoc==2),m=coBd&&(!dg||BD_TRAN);
  if(m!=document.body.classList.contains('bdMo'))document.body.classList.toggle('bdMo',m);
- const tm=coBd&&dg&&!BD_TRAN;if(tm!=document.body.classList.contains('tranMo'))document.body.classList.toggle('tranMo',tm);
- const ng=coBd&&dg?(BD_TRAN?'⚔️ Xem trận':'🗺️ Bản đồ'):'';if(ng!=nutG){nutG=ng;const b=document.getElementById('nutGoc');b.textContent=ng;b.style.display=ng?'block':'none'}
+ const tm=coBd&&dg&&!BD_TRAN;if(tm!=document.body.classList.contains('tranMo')){document.body.classList.toggle('tranMo',tm);if(tm&&SC.battle)datCao(1)}   // vòng 2: khung cảnh vừa hiện lại → đo lại cao
+ const ng=coBd&&dg?(BD_TRAN?'⚔️ Xem trận':'🗺️ Bản đồ'):'';if(ng!=nutG){nutG=ng;const b=document.getElementById('nutGoc');b.firstChild.textContent=ng;b.style.display=ng?'flex':'none';document.documentElement.classList.toggle('coNut',!!ng);datNutGoc()}   // v0.18.6 mục 16: dải nút ngay trên thanh tab
  if(m&&t-lfD>100){lfD=t;bdDoan()}
  if(window.DUNG)return;if(QUAY&&QQ.chon&&!SC.battle){veChon(dt);return}if(!m)draw(QUAY&&QQ.canh=='tapkich'?dt*QTOC_R:dt);else if(SC.battle)updBattle(dt);else if(SC.raid)draw(dt);if(QUAY)veQuay()}   // DUNG: kiểm thử dừng hoạt cảnh để chụp
 requestAnimationFrame(frame);
